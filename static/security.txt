@@ -1,5 +1,6 @@
 Contact: mailto:security@antoniofeijao.com
-Expires: 2030-01-31T11:59:00Z
-Encryption: https://keybase.io/antoniofeijaouk/pgp_keys.asc 
+Expires: 2027-12-01T00:00:00Z
+Encryption: https://keybase.io/antoniofeijaouk/pgp_keys.asc
 Hiring: https://careers.smartrecruiters.com/genomicsengland
 Preferred-Languages: en
+Canonical: https://www.antoniofeijao.com/.well-known/security.txt
