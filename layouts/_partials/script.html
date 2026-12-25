@@ -1,0 +1,2 @@
+{{- /* Loads a script from assets/ with a versioned name and an integrity hash. */ -}}
+{{- with resources.Get . | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end -}}

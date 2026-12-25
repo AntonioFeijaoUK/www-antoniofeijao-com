@@ -1,0 +1,18 @@
+{{ define "main" }}
+<main id="content" class="wrap">
+<article class="page">
+  <h1>{{ .Title }}</h1>
+  {{- range .Pages.ByWeight }}
+  <section>
+    <h2 id="{{ path.Base .RelPermalink }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Description }}</p>
+    <ul>{{ range first 4 .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+    {{- if gt (len .Pages) 4 }}
+    <p><a href="{{ .RelPermalink }}">All {{ len .Pages }} articles on {{ .Title }}</a></p>
+    {{- end }}
+  </section>
+  {{- end }}
+  {{ .Content }}
+</article>
+</main>
+{{ end }}

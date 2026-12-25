@@ -1,0 +1,37 @@
+{{- $dark := .dark -}}
+{{- with .page -}}
+{{- $article := partial "is-article.html" . -}}
+{{- $desc := partial "description.html" . -}}
+{{- $image := .Params.image | default site.Params.socialImage | absURL -}}
+{{- $noindex := eq .Kind "404" -}}
+{{- $title := printf "%s | %s" .Title site.Title -}}
+{{- if .IsHome }}{{ $title = printf "%s | %s" site.Title site.Params.tagline }}{{ end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author.name }}">
+{{ if $noindex }}<meta name="robots" content="noindex, follow">{{ else }}<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="{{ .Permalink }}">{{ end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="{{ if $article }}article{{ else }}website{{ end }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $image }}">
+{{ if and $article (not .Date.IsZero) }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{ end -}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ "feed.xml" | absURL }}">
+{{ if not $dark }}<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>{{ end }}
+{{ partial "style.html" "css/site.css" }}
+{{ with .Params.stylesheet }}{{ partial "style.html" . }}{{ end }}
+{{ if not $noindex }}{{ partial "structured-data.html" (dict "page" . "article" $article "desc" $desc "image" $image) }}{{ end }}
+{{- end -}}

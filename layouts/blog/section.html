@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main id="content" class="wrap">
+<article class="page">
+  <h1>{{ .Title }}</h1>
+  <div class="prose">{{ .Content }}</div>
+  {{- range .RegularPagesRecursive.GroupByDate "2006" }}
+  <h2 id="{{ .Key }}">{{ .Key }}</h2>
+  {{ partial "item-list.html" (dict "items" .Pages "dates" true) }}
+  {{- end }}
+</article>
+</main>
+{{ end }}

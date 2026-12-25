@@ -1,0 +1,84 @@
+baseURL = "https://www.antoniofeijao.com/"
+title = "Antonio Feijao UK"
+locale = "en-GB"
+timeZone = "Europe/London"
+enableRobotsTXT = true
+
+# Only topics get their own pages. Tags are metadata, so hundreds of near-empty tag pages are not created.
+[taxonomies]
+  topic = "topics"
+
+# The date and address of a post come from its file name: 2026-01-31-my-post.md becomes /blog/my-post/.
+[frontmatter]
+  date = [":filename", ":default"]
+
+[permalinks.page]
+  blog = "/blog/:slugorcontentbasename/"
+  cyber = "/cyber/:slugorcontentbasename/"
+  crypto = "/crypto/:slugorcontentbasename/"
+  pages = "/:slugorcontentbasename/"
+
+[params]
+  tagline = "Cloud security architecture and practical AI security"
+  description = "Practical guides on cloud security architecture, AI security, AWS, Linux and networking, written from hands-on work by security architect Antonio Feijao UK."
+  socialImage = "/assets/images/social-default.png"
+
+  # Used by the byline, the RSS feed and the structured data.
+  [params.author]
+    name = "Antonio Feijao UK"
+    alternateName = "Antonio Feijao"
+    jobTitle = "Security Architect"
+    employer = "Genomics England"
+    employerURL = "https://www.genomicsengland.co.uk/"
+    bio = "Security and infrastructure architect with 18 years of experience across Linux, networking, cloud platforms and cybersecurity."
+    photo = "/assets/images/Antonio-Feijao-Genomics-headshot-35-square_small-640x640.jpeg"
+    avatar = "/assets/images/antonio-feijao-uk-320.webp"
+    profiles = [
+      "https://www.linkedin.com/in/antoniofeijaouk",
+      "https://github.com/AntonioFeijaoUK",
+      "https://keybase.io/antoniofeijaouk",
+      "https://www.credly.com/users/antoniofeijaouk",
+    ]
+
+[menus]
+  main = [
+    { name = "Articles", pageRef = "/blog", weight = 1 },
+    { name = "Topics", pageRef = "/topics", weight = 2 },
+    { name = "About", pageRef = "/pages/about", weight = 3 },
+    { name = "Contact", pageRef = "/pages/contact", weight = 4 },
+    { name = "Search", pageRef = "/search", weight = 5 },
+  ]
+  footer = [
+    { name = "Cyber", pageRef = "/cyber", weight = 1 },
+    { name = "Crypto", pageRef = "/crypto", weight = 2 },
+    { name = "Reference pages", pageRef = "/pages", weight = 3 },
+    { name = "Utilities", pageRef = "/utilities", weight = 4 },
+    { name = "Licence", pageRef = "/licence", weight = 5 },
+    { name = "RSS", url = "/feed.xml", weight = 6 },
+  ]
+
+[markup.goldmark.renderer]
+  unsafe = true # Allow HTML inside Markdown. All content is written by the site owner.
+[markup.highlight]
+  noClasses = false # Colours come from assets/css/site.css.
+[markup.tableOfContents]
+  endLevel = 2
+
+# The home page also produces the feed, the search index and llms.txt.
+[outputs]
+  home = ["html", "rss", "search", "llms"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]
+
+[outputFormats.rss]
+  baseName = "feed"
+[outputFormats.search]
+  baseName = "search"
+  mediaType = "application/json"
+  notAlternative = true
+[outputFormats.llms]
+  baseName = "llms"
+  mediaType = "text/plain"
+  isPlainText = true
+  notAlternative = true

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<main id="content" class="wrap"><div id="main_content" class="tool {{ .Params.main_class }}">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</div></main>
+{{ end }}
+{{ define "scripts" }}{{ with .Params.script }}{{ partial "script.html" . }}{{ end }}{{ end }}

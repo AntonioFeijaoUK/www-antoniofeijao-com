@@ -1,0 +1,52 @@
+{{- /* JSON-LD: one Person entity, referenced by @id from every page. */ -}}
+{{- $a := site.Params.author -}}
+{{- $url := .page.Permalink -}}
+{{- $me := dict "@id" ("about/#person" | absURL) -}}
+{{- $site := dict "@id" ("#website" | absURL) -}}
+{{- $person := merge $me (dict
+  "@type" "Person"
+  "name" $a.name
+  "alternateName" $a.alternateName
+  "url" ("about/" | absURL)
+  "image" ($a.photo | absURL)
+  "jobTitle" $a.jobTitle
+  "worksFor" (dict "@type" "Organization" "name" $a.employer "url" $a.employerURL)
+  "description" $a.bio
+  "sameAs" $a.profiles) -}}
+{{- $website := merge $site (dict
+  "@type" "WebSite"
+  "url" site.Home.Permalink
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" "en-GB"
+  "publisher" $me) -}}
+{{- $graph := slice $person $website -}}
+{{- if not .page.IsHome -}}
+  {{- $node := dict
+    "@type" "WebPage"
+    "@id" (printf "%s#page" $url)
+    "url" $url
+    "name" .page.Title
+    "description" .desc
+    "inLanguage" "en-GB"
+    "isPartOf" $site -}}
+  {{- if .article -}}
+    {{- $node = merge $node (dict
+      "@type" (cond (eq .page.Section "blog") "BlogPosting" "Article")
+      "headline" .page.Title
+      "author" $me
+      "publisher" $me
+      "image" .image
+      "license" "https://creativecommons.org/licenses/by/4.0/") -}}
+    {{- if not .page.Date.IsZero -}}
+      {{- $node = merge $node (dict
+        "datePublished" (.page.Date.Format "2006-01-02T15:04:05Z07:00")
+        "dateModified" (.page.Lastmod.Format "2006-01-02T15:04:05Z07:00")) -}}
+    {{- end -}}
+    {{- with .page.Params.tags }}{{ $node = merge $node (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- else if eq .page.RelPermalink "/about/" -}}
+    {{- $node = merge $node (dict "@type" "ProfilePage" "mainEntity" $me) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $node -}}
+{{- end -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
