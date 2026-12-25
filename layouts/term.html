@@ -1,0 +1,11 @@
+{{ define "main" }}
+<main id="content" class="wrap">
+<article class="page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/topics/">Topics</a></nav>
+  <h1>{{ .Title }}</h1>
+  <p class="lede">{{ .Description }}</p>
+  {{ .Content }}
+  {{ partial "item-list.html" (dict "items" .Pages "dates" true) }}
+</article>
+</main>
+{{ end }}

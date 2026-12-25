@@ -1,0 +1,12 @@
+{{ define "main" }}
+<main id="content" class="wrap"><article class="page">
+  <h1>{{ .Title }}</h1>
+  <div class="search-panel">
+    <label for="search-input">Search articles, cyber and crypto notes, and reference pages</label>
+    <input id="search-input" type="search" placeholder="For example: raspberry pi vpn" autocomplete="off">
+    <p id="search-meta" class="small-note" role="status">Start typing to see ranked results.</p>
+    <div id="search-results" class="search-results"></div>
+  </div>
+</article></main>
+{{ end }}
+{{ define "scripts" }}{{ partial "script.html" "js/search.js" }}{{ end }}

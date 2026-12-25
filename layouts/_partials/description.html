@@ -1,0 +1,2 @@
+{{- $d := .Description | default site.Params.description | plainify | htmlUnescape | truncate 300 -}}
+{{- return $d -}}

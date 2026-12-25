@@ -1,0 +1,14 @@
+{{- $dark := eq .Section "utilities" | and .IsPage -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}"{{ if $dark }} data-theme="dark"{{ end }}>
+<head>
+{{ partial "head.html" (dict "page" . "dark" $dark) }}
+</head>
+<body>
+{{ partial "header.html" (dict "page" . "dark" $dark) }}
+{{ block "main" . }}{{ end }}
+{{ partial "footer.html" . }}
+{{ partial "script.html" "js/site.js" }}
+{{ block "scripts" . }}{{ end }}
+</body>
+</html>

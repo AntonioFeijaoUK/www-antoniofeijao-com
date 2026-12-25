@@ -10,18 +10,10 @@
 *.swo
 *~
 
-# Jekyll / GitHub Pages build artefacts
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
-.bundle/
-vendor/
-docs/_site/
-
-# Ruby / Bundler
-.bundle-cache/
-vendor/bundle/
+# Hugo build output
+/public/
+/resources/
+.hugo_build.lock
 
 # Logs
 *.log

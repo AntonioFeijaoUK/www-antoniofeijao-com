@@ -1,0 +1,6 @@
+{{- $items := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "blog" "cyber" "crypto" "pages") -}}
+  {{- $date := cond .Date.IsZero "" (.Date.Format "2006-01-02") -}}
+  {{- $items = $items | append (dict "title" .Title "url" .RelPermalink "collection" .Section "date" $date "description" .Description "content" (.Plain | htmlUnescape | strings.TrimSpace)) -}}
+{{- end -}}
+{{- $items | jsonify -}}

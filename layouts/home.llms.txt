@@ -1,0 +1,11 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+Author: {{ site.Params.author.name }}, {{ site.Params.author.jobTitle }}. Profile: {{ "about/" | absURL }}
+Licence: CC BY 4.0. Please cite the page URL and the author.
+{{ range (site.GetPage "/topics").Pages.ByWeight }}
+## {{ .Title }}
+
+{{ range .Pages }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}{{ end -}}

@@ -1,0 +1,31 @@
+{{ define "main" }}
+<main id="content" class="wrap home">
+  <section class="hero">
+    <div>
+      <h1>{{ site.Params.tagline }}</h1>
+      <p class="lede">{{ .Params.intro }}</p>
+      <p class="actions"><a class="button" href="/blog/">Read the articles</a> <a href="/about/">About me</a></p>
+    </div>
+    <img src="{{ site.Params.author.avatar }}" alt="Portrait of {{ site.Params.author.name }}" width="220" height="230">
+  </section>
+  <section><h2>Start here</h2>
+    <div class="cards">
+    {{- range .Params.featured }}
+      {{- $path := . }}
+      {{- with site.GetPage . }}
+      {{- $words := split .Description " " }}
+      <a class="card" href="{{ .RelPermalink }}">{{ range first 1 (.GetTerms "topics") }}<span class="tag">{{ .Title }}</span>{{ end }}<strong>{{ .Title }}</strong><span>{{ delimit (first 22 $words) " " }}{{ if gt (len $words) 22 }}…{{ end }}</span></a>
+      {{- else }}{{ errorf "content/_index.md: featured article %q does not exist" $path }}{{ end }}
+    {{- end }}
+    </div>
+  </section>
+  <section><h2>Topics</h2>
+    <ul class="topic-links">{{ range (site.GetPage "/topics").Pages.ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span>{{ len .Pages }}</span></li>{{ end }}</ul>
+  </section>
+  <section><h2>Latest articles</h2>
+    {{ partial "item-list.html" (dict "items" (first 6 (where site.RegularPages "Section" "blog")) "dates" true) }}
+    <p><a href="/blog/">All articles</a></p>
+  </section>
+  {{ .Content }}
+</main>
+{{ end }}

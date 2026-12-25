@@ -1,0 +1,8 @@
+{{- if eq .Type "alert" -}}
+{{- $warn := in (slice "warning" "caution" "important") .AlertType -}}
+<div class="note {{ if $warn }}note-warning{{ else }}note-info{{ end }}" role="note"><p><strong>{{ .AlertTitle | default (title .AlertType) }}</strong></p>
+{{ .Text }}</div>
+{{- else -}}
+<blockquote>
+{{ .Text }}</blockquote>
+{{- end }}

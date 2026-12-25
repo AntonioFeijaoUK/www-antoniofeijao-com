@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="More sections">
+      {{- range site.Menus.footer }}
+      <a href="{{ .URL }}">{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    <p>© {{ now.Year }} {{ site.Params.author.name }}. Content licensed under <a href="/licence/">CC BY 4.0</a> unless stated otherwise. The views here are my own. Use at your own risk.</p>
+  </div>
+</footer>

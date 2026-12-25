@@ -1,0 +1,2 @@
+{{- $a := and .IsPage (in (slice "blog" "cyber" "crypto") .Section) -}}
+{{- return $a -}}

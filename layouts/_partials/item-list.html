@@ -1,0 +1,16 @@
+{{- /* Expects: items (pages), dates (true to show dates) */ -}}
+{{- $dates := .dates -}}
+<ul class="item-list">
+  {{- range .items }}
+  <li>
+    {{- if and $dates (not .Date.IsZero) }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+    {{- end }}
+    <div>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{- $words := split .Description " " }}
+      <p>{{ delimit (first 32 $words) " " }}{{ if gt (len $words) 32 }}…{{ end }}</p>
+    </div>
+  </li>
+  {{- end }}
+</ul>

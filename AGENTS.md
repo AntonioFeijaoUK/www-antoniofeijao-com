@@ -18,36 +18,28 @@
 - Show or describe the intended change before making large edits.
 - Preserve existing URLs, permalinks, and working navigation unless explicitly asked to change them.
 - Do not overwrite working layouts, includes, or content structures with speculative alternatives.
-- Do not remove front matter fields unless they are clearly obsolete for Jekyll and the change is intentional.
-- Preserve `layout`, `permalink`, `redirect_from`, and collection-specific front matter unless intentionally changing page behaviour.
+- Do not remove front matter fields unless they are clearly obsolete for Hugo and the change is intentional.
+- Preserve `aliases`, `slug` and `topics` front matter unless intentionally changing page behaviour.
 - Do not make hidden assumptions; state them clearly.
 
 ## Architecture expectations
 
-- This is a Jekyll site with source root in `docs/`.
+- This is a Hugo site. It has no theme, modules or package dependencies: keep it that way.
+- The Hugo version and its checksum are pinned in `hugo.env`. Change them only as a deliberate, tested update.
 - GitHub Actions builds, checks and deploys the site from `main` (`.github/workflows/site.yml`).
-- Keep templates compatible with both Jekyll 4 and GitHub Pages' own Jekyll 3.10, so "Deploy from a branch" stays available as a fallback.
-- Prefer built-in Jekyll capabilities over plugins.
-- Keep the current architecture:
-  - `_posts/` = blog posts
-  - `_cyber/` = cyber collection
-  - `_crypto/` = crypto collection
-  - `_pages/` = pages collection
-  - `_data/topics.yml` = topics; every post sets `topic: <key>`
-- The timeline is parked on the `www-standalone-theme-v01` branch. Do not add it to `main`.
-- Landing pages live in normal folders, for example:
-  - `docs/blog/index.md`
-  - `docs/cyber/index.md`
-  - `docs/crypto/index.md`
-  - `docs/pages/index.md`
-- Shared layout:
-  - `docs/_layouts/default.html` (articles and pages), on top of `docs/_layouts/base.html`
-- Shared list include:
-  - `docs/_includes/item-list.html`
-- Metadata and structured data:
-  - `docs/_includes/head.html` and `docs/_includes/structured-data.html`
-- Navigation is data-driven:
-  - `docs/_data/navigation.yml`
+- Prefer Hugo's built-in features over scripts or third-party components.
+- Content:
+  - `content/blog/<year>/<date>-<slug>.md` = blog posts, published at `/blog/<slug>/`
+  - `content/cyber/` = cyber notes
+  - `content/crypto/` = crypto notes
+  - `content/pages/` = reference pages, published at `/<name>/`
+  - `content/topics/<key>/_index.md` = topics; every post sets `topics: [<key>]`
+- When an address changes, add the old one to `aliases` so that it redirects.
+- The timeline and games are parked on the `www-standalone-theme-v01` branch. Do not add them to `main`.
+- Layouts are in `layouts/`: `baseof.html` is the shell, `page.html` is articles and pages.
+- Metadata and structured data: `layouts/_partials/head.html` and `layouts/_partials/structured-data.html`
+- Navigation, author details and site settings: `hugo.toml`
+- CSS and JavaScript are in `assets/`. Images and files served as they are go in `static/`.
 
 ## Coding and markup preferences
 
@@ -56,15 +48,13 @@
 - Preserve existing formatting unless there is a reason to normalise it.
 - For Markdown front matter, prefer stable and explicit keys such as:
   - `title` (required, unique)
-  - `date`, and `last_modified_at` when the content really changes
+  - `date`, and `lastmod` when the content really changes
   - `description` (required)
-  - `topic` (posts)
+  - `topics` (posts)
   - `ai_assisted: true` when an AI model generated or summarised the content
-  - `cover`
+  - `image` (social preview)
   - `tags`
-- Do not use reserved Jekyll keys incorrectly.
-- Do not convert collection source folders into normal folders.
-- Keep collection source in underscore-prefixed folders and landing pages in normal folders.
+- Do not use reserved Hugo keys incorrectly.
 
 ## CSS and UI preferences
 
@@ -78,28 +68,23 @@
 
 ## Validation expectations
 
-- After changes, validate that the site still builds with Jekyll.
+- After changes, validate that the site still builds with Hugo.
 - Prefer checking the smallest relevant surface first.
 - For build-only validation, prefer:
 
-  `bundle exec jekyll build --source docs --destination docs/_site`
+  `hugo --panicOnWarning`
 
 - Then run the same check that gates deployment:
 
-  `python3 scripts/check_site.py docs/_site`
+  `python3 scripts/check_site.py public`
 
 - Do not claim something works unless it has been verified from the available evidence.
 - If something cannot be verified, say so explicitly.
 
 ## Local build context
 
-- Local testing is done with Docker.
-- The Jekyll command used in-container is:
-
-  `bundle exec jekyll serve --source docs --destination docs/_site --host 0.0.0.0 --livereload`
-
-- Treat `docs/_site/` as build output, not source.
-- Never edit `docs/_site/`; regenerate it via Jekyll when needed.
+- `./serve.sh` previews the site with Docker at `http://localhost:1313`, using the pinned Hugo version.
+- `public/` is build output, not source. Never edit or commit it.
 
 ## Preferred workflow for complex tasks
 

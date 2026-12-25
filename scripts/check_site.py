@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Check the built site before it is deployed. Standard library only.
 
-Usage: python3 scripts/check_site.py docs/_site
+Usage: python3 scripts/check_site.py public
 
 Fails on: broken internal links, anchors or files; pages without exactly one
 <h1>, a title, a description or a canonical URL; duplicate titles; invalid
-JSON-LD; images without alt text; images over 500 KB; unconverted MkDocs syntax.
+JSON-LD; images without alt text; images over 500 KB; leftover MkDocs, Jekyll or kramdown syntax.
 External links are not checked, because other sites' outages must not block a deploy.
 """
 import json
@@ -19,6 +19,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 HOSTS = {"www.antoniofeijao.com", "antoniofeijao.com"}
 BASE = "https://www.antoniofeijao.com"
 MAX_IMAGE_BYTES = 500 * 1024
+LEFTOVER = re.compile(r"<p>(!!!|\?\?\?|\{%|\{:)|^\{: ", re.M)
 
 
 class Page(HTMLParser):
@@ -104,20 +105,20 @@ def main(root):
             errors.append(f"{name}: canonical is {page.canonical!r}")
         if page.no_alt:
             errors.append(f"{name}: {page.no_alt} image(s) without alt")
-        if not page.jsonld:
+        if not page.jsonld and name != "/404.html":
             errors.append(f"{name}: no JSON-LD")
         for block in page.jsonld:
             try:
                 json.loads(block)
             except ValueError as error:
                 errors.append(f"{name}: invalid JSON-LD ({error})")
-        if re.search(r"<p>(!!!|\?\?\?)", path.read_text(encoding="utf-8")):
-            errors.append(f"{name}: unconverted MkDocs admonition")
+        if LEFTOVER.search(path.read_text(encoding="utf-8")):
+            errors.append(f"{name}: leftover MkDocs, Jekyll or kramdown syntax")
 
     errors += [f"duplicate title {t!r}: {', '.join(n)}" for t, n in titles.items() if len(n) > 1]
     for url in re.findall(r"<loc>([^<]+)</loc>", (root / "sitemap.xml").read_text(encoding="utf-8")):
         check("sitemap.xml", url, BASE)
-    json.loads((root / "search/search.json").read_text(encoding="utf-8"))
+    json.loads((root / "search.json").read_text(encoding="utf-8"))
     for path in root.rglob("*"):
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".gif"} and path.stat().st_size > MAX_IMAGE_BYTES:
             errors.append(f"{path.relative_to(root)}: {path.stat().st_size // 1024} KB image, limit is 500 KB")
