@@ -2,6 +2,7 @@
 title: "AWS Lambda: email a notification when a file is uploaded to S3"
 description: "Python AWS Lambda sample for processing S3 object-created events and sending email-style upload notifications."
 date: 2022-07-25
+lastmod: 2026-12-25
 topics: [aws]
 aliases:
   - "/blog/2022/07/25/aws-lambda-function-to-email-notification-for-new-file-uploaded/"
@@ -44,7 +45,7 @@ def lambda_handler(event, context):
         url = s3_client.generate_presigned_url(
             ClientMethod='get_object',
             Params={'Bucket': bucket, 'Key': key},
-            ExpiresIn='25200' #7 days
+            ExpiresIn=25200 # 7 hours. The link stops working earlier if the credentials of the Lambda role expire first.
         )
         
         #print('This is the result URL - {} '.format(url))
@@ -54,8 +55,8 @@ def lambda_handler(event, context):
         
         response = sns_client.publish(
              TopicArn=sns_topic_arn,
-             Message='Notification for bucket {}. \nA new file name {} was added. \n\nHere is the link for download: \n\n {} \n\nPlease let us know if you need a new link as for security they expire after 1 hour. \nThank you. \nThe fantastic staff.'.format(bucket, key, url),
-             Subject='Bucket notification - new file {}'.format(key)
+             Message='Notification for bucket {}. \nA new file named {} was added. \n\nHere is the link for download: \n\n {} \n\nPlease let us know if you need a new link as for security they expire after 7 hours. \nThank you. \nThe fantastic staff.'.format(bucket, key, url),
+             Subject='Bucket notification - new file {}'.format(key)[:99] # SNS subjects must be under 100 characters
         )
         
         return 0

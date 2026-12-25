@@ -2,7 +2,7 @@
 title: "AWS IAM Policy Simulator"
 description: "Practical guide to AWS IAM Policy Simulator for validating least-privilege access, testing policy changes safely, and troubleshooting denied permissions before production rollout."
 date: 2024-11-14
-lastmod: 2024-11-14
+lastmod: 2026-12-25
 topics: [aws]
 tags: ["aws", "iam", "policy", "simulator"]
 aliases:
@@ -10,90 +10,93 @@ aliases:
   - "/aws/iam/policy/aws-iam-policy-simulator/"
 ---
 
-How to Validate AWS IAM Policies with the AWS Policy Simulator. A Deep Dive
+How to validate AWS IAM policies with the IAM Policy Simulator.
 
 ## Introduction
 
-Brief overview of the AWS Policy Simulator
+The IAM Policy Simulator is an underutilised yet powerful tool that helps verify the impact of IAM policies before deployment.
 
-An underutilised yet powerful tool that helps verify the impact of IAM policies before deployment.
-
-Highlight the importance of policy validation to ensure the principle of least privilege, especially in environments with strict compliance requirements.
+Policy validation helps to enforce the principle of least privilege, especially in environments with strict compliance requirements.
 <!--more-->
+
+> [!NOTE]
+> Update, December 2026: the simulator [moved to the IAM console in July 2026](https://aws.amazon.com/about-aws/whats-new/2026/07/iam-policy-simulator-iam-console/). AWS no longer maintains the standalone site at `policysim.aws.amazon.com`, so open it from the navigation pane of the IAM console instead.
 
 ---
 
 ## Key Use Cases
 
-Testing Policy Changes
+**Testing policy changes**
 
-Demonstrate how the Policy Simulator can be used to validate updated policies for roles or users without affecting the actual environment.
+Validate updated policies for roles or users without affecting the actual environment.
 
-Access Validation
+**Access validation**
 
 Confirm which resources a user or role can access, especially when integrating with services that have complex permission structures.
 
-Debugging Permission Denied Issues
+**Debugging permission denied issues**
+
 Useful for troubleshooting access issues quickly, reducing the time to resolution.
 
 ---
 
 ## Practical Walkthrough
 
-Accessing the Policy Simulator
+**Accessing the Policy Simulator**
 
-Navigate to the AWS Policy Simulator at [AWS Policy Simulator](https://policysim.aws.amazon.com/home/index.jsp?#roles/insitro-user-sso-role).
+Open the [IAM console](https://console.aws.amazon.com/iam/) and choose the policy simulator in the navigation pane.
 
-* url <https://policysim.aws.amazon.com/home/index.jsp?#roles/insitro-user-sso-role>
+You need permission to run simulations (`iam:SimulatePrincipalPolicy`), and the console also needs permission to list identities and read their policies. See [the permissions required to use the policy simulator](https://docs.aws.amazon.com/IAM/latest/UserGuide/permissions-required_policy-simulator.html).
 
-Explain the need for appropriate permissions (iam:SimulatePrincipalPolicy) to access the simulator.
+## Setting Up a Simulation
 
-## Setting Up a Simulation:
+**Select the IAM role**
 
-Select the IAM Role
+Choose the role you want to test, for example `my-user-sso-role`.
 
-Choose the insitro-user-sso-role (or relevant role).
+**Simulate permissions**
 
-Simulate Permissions
+Add the actions you want to test (e.g., `s3:ListBucket`, `ec2:StartInstances`).
 
-Add actions you want to test (e.g., s3:ListBucket, ec2:StartInstances).
+**Select resources**
 
-Select Resources
-If needed, specify resources to check permissions granularity.
+If needed, specify resource ARNs to check resource-level permissions.
 
-Interpreting Results
+**Interpreting results**
 
-Explain the results: how to read the ‘Allowed’ vs ‘Denied’ outcomes.
+Each action comes back as allowed or denied. A denial is either explicit (a `Deny` statement matched) or implicit (nothing allowed the action).
 
-Highlight how the results can indicate misconfigured policies, such as over-permissive access or unnecessary denials.
+The results can point to misconfigured policies, such as over-permissive access or unnecessary denials.
+
+The simulator evaluates policies; it does not make the real request. Results can differ from your live environment, so still test the actual access.
 
 ---
 
-## Common Scenarios:
+## Common Scenarios
 
 Validating access for federated SSO users.
 
 Testing policies during infrastructure deployments (e.g., ensuring least privilege access for CI/CD pipelines).
 
-Tips for Best Practices
+## Tips for Best Practices
 
-Version Control Policies
+**Version control policies**
 
-Always test changes in the simulator before applying them to live environments.
+Keep policies in version control, and always test changes in the simulator before applying them to live environments.
 
-Use Tags and Conditions
+**Use tags and conditions**
 
 Optimise policies by testing with tag-based conditions for fine-grained access.
 
-Incorporate into Automation
+**Incorporate into automation**
 
-Use the AWS CLI to automate policy simulations as part of your CI/CD pipelines for policy checks.
+Use the AWS CLI (`aws iam simulate-principal-policy` and `aws iam simulate-custom-policy`) to automate policy checks in your CI/CD pipelines.
 
 ## Conclusion
 
-Reiterate the value of using the AWS Policy Simulator to prevent misconfigurations and potential security breaches.
+The IAM Policy Simulator helps to prevent misconfigurations and potential security breaches.
 
-Encourage readers to integrate this tool into their routine access management workflow.
+Consider making it part of your routine access management workflow.
 
 ---
 

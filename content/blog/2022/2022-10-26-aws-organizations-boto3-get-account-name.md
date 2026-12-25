@@ -1,5 +1,5 @@
 ---
-title: "AWS Organisation get only the account name from the account id"
+title: "AWS Organizations: get only the account name from the account ID"
 description: "Boto3 snippet for AWS Organizations to retrieve account name details from account identifiers."
 date: 2022-10-26
 topics: [aws]
@@ -9,7 +9,7 @@ aliases:
   - "/aws/boto3/organizations/aws-organisation-get-only-the-account-name-from-the-account-id/"
 ---
 
-AWS Organisation get only the account name from the account id
+AWS Organizations: get only the account name from the account ID.
 
 ```python
 import boto3
@@ -22,4 +22,5 @@ account_name = organizations.describe_account(AccountId='123456789012')['Account
 
 print(account_name)
 ```
-source: <https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/organizations.html#Organizations.Client.describe_account>
+
+Source: <https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/organizations.html#Organizations.Client.describe_account>

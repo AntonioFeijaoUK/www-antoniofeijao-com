@@ -2,6 +2,7 @@
 title: "Run AWS CLI Commands Across Multiple AWS Organization Accounts"
 description: "AWS CLI automation approach to execute commands across multiple AWS Organization accounts with parallelised operational workflows."
 date: 2022-03-14
+lastmod: 2026-12-25
 topics: [aws]
 tags: ["aws", "cli", "commands", "aws organizations", "linux", "bash", "scripting", "coding"]
 aliases:
@@ -9,21 +10,21 @@ aliases:
   - "/aws/cli/commands/aws-run-multiple-commands-in-multiple-aws-accounts-in-the-aws-organizations-at-the-same-time/"
 ---
 
-AWS run multiple commands in multiple AWS accounts in the AWS Organizations at the same time
+Run multiple commands in multiple AWS accounts in AWS Organizations at the same time.
 
-** USE AT YOUR OWN RESPONSABILITY **
+**USE AT YOUR OWN RESPONSIBILITY**
 
 I needed to run the same [AWS CLI](https://aws.amazon.com/cli/) command in multiple accounts within an [AWS Organization](https://aws.amazon.com/organizations/).
 
-I like code that is easy to read, does what is meant to do, is quick to run, is "safe" and efficient.
+I like code that is easy to read, does what it is meant to do, is quick to run, is "safe" and efficient.
 
-Might not be perfect for everyone, but it does well what I need it to do, and might be useful for others or for me again in the feature.
+Might not be perfect for everyone, but it does well what I need it to do, and might be useful for others or for me again in the future.
 
 So, I built a script to do what I need in a way that can be re-used for multiple commands in multiple accounts at the same time.
 
-If you have, for example `+100 AWS Accounts`, you might want to "slow down" this script.
+If you have, for example `100+ AWS accounts`, you might want to "slow down" this script.
 
-for example, I sometimes use the for-loop below to "slow down" my script :)
+For example, I sometimes use the for-loop below to "slow down" my script :)
 
 ```bash
 for NUMBER in $(seq 0 9); do
@@ -32,13 +33,13 @@ done
 ```
 
 
-## Script to run command multiple AWS account within the organisation
+## Script to run a command in multiple AWS accounts within the organisation
 
 > [!IMPORTANT]
 > You need to assume a role first that can assume roles in the other accounts.
 
 
-`cat 99-run-this-command-on-this-account.txt`
+`cat 99-run-this-command-on-this-account.sh`
 
 ```bash
 #!/bin/bash
@@ -55,6 +56,12 @@ run_this_command () {
     # assume a role in the account
     new_role=$(aws sts assume-role --role-arn "arn:aws:iam::${account_id}:role/${role_name}" --role-session-name ${account_id}-${role_name})
 
+    # stop here if the role was not assumed, otherwise the commands would run with your original credentials, in the wrong account
+    if [ -z "${new_role}" ]; then
+        echo "Could not assume the role ${role_name} in ${account_id}, ${account_name}. Skipping."
+        return 1
+    fi
+
     AWS_ACCESS_KEY_ID=$(echo ${new_role} | jq -r '.Credentials.AccessKeyId' )
     AWS_SECRET_ACCESS_KEY=$(echo ${new_role} | jq -r '.Credentials.SecretAccessKey' )
     AWS_SESSION_TOKEN=$(echo ${new_role} | jq -r '.Credentials.SessionToken' )
@@ -65,7 +72,7 @@ run_this_command () {
     export AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
     export AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN}
 
-    export ACCOUNT_ID={ACCOUNT_ID}
+    export ACCOUNT_ID=${ACCOUNT_ID}
 
     echo "Got key_id >>${AWS_ACCESS_KEY_ID}<< for account_id >>${account_id}, ${account_name}<< "
 
@@ -100,23 +107,23 @@ run_this_command () {
 
 
 number=$1
-role_name=<ROLE_NAME_IN_HERE>
+role_name="<ROLE_NAME_IN_HERE>"
 filter_name="prod"
 
 # DO I NEED to filter by account name?
 #
 # DO I NEED a specific list of accounts?  >> command to list account - 'aws organizations list-accounts'
 #
-# Below, sample filter to list account by creation date.
+# Below, sample filter to list accounts by creation date.
 # cat ./results/00-list-of-accounts-in-org.txt
 # jq -r '.Accounts[] | "\(.JoinedTimestamp);\(.Id);\(.Name)" ' ./results/00-list-of-accounts-in-org.txt  | sort | grep '2022-03' | awk -F ';' '{print $2 ";" $3}'
 # jq -r '.Accounts[] | "\(.JoinedTimestamp);\(.Id);\(.Name)" ' ./results/00-list-of-accounts-in-org.txt  | sort | grep '2022-03' | awk -F ';' '{print $2 ";" $3}' > work-on-this-list-of-accounts.txt
 #
-# pick your for-loop
+# pick your for-loop. Account names with spaces will break it, so replace the spaces first.
 #
 #for account in $(jq '.Accounts[] | .Id + ";" + .Name' ./results/00-list-of-accounts-in-org.txt | tr -d '"' | sort | grep ^${number} | grep -v ${filter_name} ); do
 #for account in $(jq '.Accounts[] | .Id + ";" + .Name' ./results/00-list-of-accounts-in-org.txt | tr -d '"' | sort | grep ^${number} ); do
- for account in $(cat ./work-on-this-list-of-acocunts.txt | tr -d '"' | sort | grep ^${number} ); do
+ for account in $(cat ./work-on-this-list-of-accounts.txt | tr -d '"' | sort | grep ^${number} ); do
 
     #sample account result: "000123456789;my-super-aws-account-name"
     account_id=$(  echo ${account} | cut -f1 -d ';' )
@@ -128,4 +135,8 @@ filter_name="prod"
 
 done
 
+# wait for all the background jobs to finish
+wait
 ```
+
+The Security Hub controls in this example (CIS 1.13, CIS 1.14 and IAM.6) check for MFA on the root user. SCPs do not restrict the management account, so keep these controls enabled there.

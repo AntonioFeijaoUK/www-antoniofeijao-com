@@ -9,7 +9,7 @@ aliases:
   - "/training/websites/2019-01-10-fonts-awesome/"
 ---
 
-Fonts Awesome install
+Install Font Awesome for Markdown
 
 - [https://pypi.org/project/fontawesome-markdown/](https://pypi.org/project/fontawesome-markdown/)
 
@@ -17,21 +17,26 @@ Fonts Awesome install
 
 `pip install fontawesome-markdown`
 
+> [!NOTE]
+> Update, December 2026: `fontawesome-markdown` 0.2.6 no longer works with current versions of Python-Markdown. The import below fails with `cannot import name 'etree' from 'markdown.util'` (tested with Markdown 3.11). The icon names on this page are from Font Awesome 4, and some changed in later versions.
+
 ---
 
 
-## List Fonts Awesome icons working with mkdocs
+## List of Font Awesome icons working with MkDocs
 
 <details>
 <summary>Click to reveal command used to create the list below</summary>
 
-`cat font-awesome.css | tr '.' '\n' | grep before | awk -F ":" '{ print ":" $1 ": - `" $1 "` \n" }'`
-  
-As I am using the mkdocs-material theme, so the css file with the icons is in this folder `(...python version..)/site-packages/material/assets/fonts`
+```bash
+cat font-awesome.css | tr '.' '\n' | grep before | awk -F ":" '{ print ":" $1 ": - `" $1 "` \n" }'
+```
+
+I am using the mkdocs-material theme, so the CSS file with the icons is in this folder `(...python version..)/site-packages/material/assets/fonts`
 
 </details>
 
-Using python
+Using Python
 
 ```python
 import fontawesome_markdown
@@ -57,7 +62,7 @@ fontawesome_markdown.icon_list.icons
 
 
 > [!NOTE]
-> The below list took me quite a while to find and then to create. Do you know a better way?
+> The list below took me quite a while to find and then to create. Do you know a better way?
 
 
 - <https://fontawesome.com/icons?d=gallery&s=fab-,fas-&m=free>
@@ -1275,7 +1280,7 @@ fontawesome_markdown.icon_list.icons
 
 :fa-battery-4: - `fa-battery-4`
 
-`:fa-battery: - `fa-battery``
+:fa-battery: - `fa-battery`
 
 :fa-battery-full: - `fa-battery-full`
 
@@ -1529,112 +1534,112 @@ fontawesome_markdown.icon_list.icons
 
 :fa-font-awesome: - `fa-font-awesome`
 
-`:fa-handshake-o: - `fa-handshake-o``
+:fa-handshake-o: - `fa-handshake-o`
 
-`:fa-envelope-open: - `fa-envelope-open``
+:fa-envelope-open: - `fa-envelope-open`
 
-`:fa-envelope-open-o: - `fa-envelope-open-o``
+:fa-envelope-open-o: - `fa-envelope-open-o`
 
-`:fa-linode: - `fa-linode``
+:fa-linode: - `fa-linode`
 
-`:fa-address-book: - `fa-address-book``
+:fa-address-book: - `fa-address-book`
 
-`:fa-address-book-o: - `fa-address-book-o``
+:fa-address-book-o: - `fa-address-book-o`
 
-`:fa-vcard: - `fa-vcard``
+:fa-vcard: - `fa-vcard`
 
-`:fa-address-card: - `fa-address-card``
+:fa-address-card: - `fa-address-card`
 
-`:fa-vcard-o: - `fa-vcard-o``
+:fa-vcard-o: - `fa-vcard-o`
 
-`:fa-address-card-o: - `fa-address-card-o``
+:fa-address-card-o: - `fa-address-card-o`
 
-`:fa-user-circle: - `fa-user-circle``
+:fa-user-circle: - `fa-user-circle`
 
-`:fa-user-circle-o: - `fa-user-circle-o``
+:fa-user-circle-o: - `fa-user-circle-o`
 
-`:fa-user-o: - `fa-user-o``
+:fa-user-o: - `fa-user-o`
 
-`:fa-id-badge: - `fa-id-badge``
+:fa-id-badge: - `fa-id-badge`
 
-`:fa-drivers-license: - `fa-drivers-license``
+:fa-drivers-license: - `fa-drivers-license`
 
-`:fa-id-card: - `fa-id-card``
+:fa-id-card: - `fa-id-card`
 
-`:fa-drivers-license-o: - `fa-drivers-license-o``
+:fa-drivers-license-o: - `fa-drivers-license-o`
 
-`:fa-id-card-o: - `fa-id-card-o``
+:fa-id-card-o: - `fa-id-card-o`
 
-`:fa-quora: - `fa-quora``
+:fa-quora: - `fa-quora`
 
-`:fa-free-code-camp: - `fa-free-code-camp``
+:fa-free-code-camp: - `fa-free-code-camp`
 
-`:fa-telegram: - `fa-telegram``
+:fa-telegram: - `fa-telegram`
 
-`:fa-thermometer-4: - `fa-thermometer-4``
+:fa-thermometer-4: - `fa-thermometer-4`
 
-`:fa-thermometer: - `fa-thermometer``
+:fa-thermometer: - `fa-thermometer`
 
-`:fa-thermometer-full: - `fa-thermometer-full``
+:fa-thermometer-full: - `fa-thermometer-full`
 
-`:fa-thermometer-3: - `fa-thermometer-3``
+:fa-thermometer-3: - `fa-thermometer-3`
 
-`:fa-thermometer-three-quarters: - `fa-thermometer-three-quarters``
+:fa-thermometer-three-quarters: - `fa-thermometer-three-quarters`
 
-`:fa-thermometer-2: - `fa-thermometer-2``
+:fa-thermometer-2: - `fa-thermometer-2`
 
-`:fa-thermometer-half: - `fa-thermometer-half``
+:fa-thermometer-half: - `fa-thermometer-half`
 
-`:fa-thermometer-1: - `fa-thermometer-1``
+:fa-thermometer-1: - `fa-thermometer-1`
 
-`:fa-thermometer-quarter: - `fa-thermometer-quarter``
+:fa-thermometer-quarter: - `fa-thermometer-quarter`
 
-`:fa-thermometer-0: - `fa-thermometer-0``
+:fa-thermometer-0: - `fa-thermometer-0`
 
-`:fa-thermometer-empty: - `fa-thermometer-empty``
+:fa-thermometer-empty: - `fa-thermometer-empty`
 
-`:fa-shower: - `fa-shower``
+:fa-shower: - `fa-shower`
 
-`:fa-bathtub: - `fa-bathtub``
+:fa-bathtub: - `fa-bathtub`
 
-`:fa-s15: - `fa-s15``
+:fa-s15: - `fa-s15`
 
-`:fa-bath: - `fa-bath``
+:fa-bath: - `fa-bath`
 
-`:fa-podcast: - `fa-podcast``
+:fa-podcast: - `fa-podcast`
 
-`:fa-window-maximize: - `fa-window-maximize``
+:fa-window-maximize: - `fa-window-maximize`
 
-`:fa-window-minimize: - `fa-window-minimize``
+:fa-window-minimize: - `fa-window-minimize`
 
-`:fa-window-restore: - `fa-window-restore``
+:fa-window-restore: - `fa-window-restore`
 
-`:fa-times-rectangle: - `fa-times-rectangle``
+:fa-times-rectangle: - `fa-times-rectangle`
 
-`:fa-window-close: - `fa-window-close``
+:fa-window-close: - `fa-window-close`
 
-`:fa-times-rectangle-o: - `fa-times-rectangle-o``
+:fa-times-rectangle-o: - `fa-times-rectangle-o`
 
-`:fa-window-close-o: - `fa-window-close-o``
+:fa-window-close-o: - `fa-window-close-o`
 
-`:fa-bandcamp: - `fa-bandcamp``
+:fa-bandcamp: - `fa-bandcamp`
 
-`:fa-grav: - `fa-grav``
+:fa-grav: - `fa-grav`
 
-`:fa-etsy: - `fa-etsy``
+:fa-etsy: - `fa-etsy`
 
-`:fa-imdb: - `fa-imdb``
+:fa-imdb: - `fa-imdb`
 
-`:fa-ravelry: - `fa-ravelry``
+:fa-ravelry: - `fa-ravelry`
 
-`:fa-eercast: - `fa-eercast``
+:fa-eercast: - `fa-eercast`
 
-`:fa-microchip: - `fa-microchip``
+:fa-microchip: - `fa-microchip`
 
-`:fa-snowflake-o: - `fa-snowflake-o``
+:fa-snowflake-o: - `fa-snowflake-o`
 
-`:fa-superpowers: - `fa-superpowers``
+:fa-superpowers: - `fa-superpowers`
 
-`:fa-wpexplorer: - `fa-wpexplorer``
+:fa-wpexplorer: - `fa-wpexplorer`
 
-`:fa-meetup: - `fa-meetup``
+:fa-meetup: - `fa-meetup`

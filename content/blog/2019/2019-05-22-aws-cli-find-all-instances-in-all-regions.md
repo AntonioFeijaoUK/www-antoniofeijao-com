@@ -9,7 +9,7 @@ aliases:
   - "/aws/linux/aws-cli-find-all-instances-in-all-regions/"
 ---
 
-Lists all ec2 instances in all regions including account owner, instance id, instance type, statues and region.
+Lists all EC2 instances in all regions, including the account owner, Availability Zone, VPC ID, instance ID, instance type and state.
 
 ```bash
 

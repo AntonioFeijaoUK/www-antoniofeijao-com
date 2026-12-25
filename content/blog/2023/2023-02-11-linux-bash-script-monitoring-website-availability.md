@@ -9,11 +9,11 @@ aliases:
   - "/linux/bash/script/linux-bash-script-basic-script-that-records-the-website-availability-http-code-200s-300s-400s-500s/"
 ---
 
-Linux bash script, basic script that records the website availability HTTP code 200s, 300s, 400s, 500s
+Linux bash script, a basic script that records the website availability HTTP code 200s, 300s, 400s, 500s
 
 !["Linux bash script, basic script that records the website availability HTTP code 200s, 300s, 400s, 500s"](/assets/images/linux-bash-script-monitor-website-availability.jpg)
 
-To do next... color coding alerts maybe?!
+To do next... colour coding alerts maybe?!
 
 <!--more-->
 

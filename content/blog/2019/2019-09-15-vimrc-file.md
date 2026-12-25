@@ -2,6 +2,7 @@
 title: "Useful .vimrc options"
 description: "Practical .vimrc configuration notes covering useful Vim options, editor behaviour tweaks, and customisation tips for daily terminal editing."
 date: 2019-09-15
+lastmod: 2026-12-25
 topics: [linux]
 tags: ["linux", "coding", "vim"]
 aliases:
@@ -13,17 +14,17 @@ vimrc file options
 
 `vimrc` file options
 
-- Remember, if you are using a `colorscheme`, you need to download that scheme. Example, check the link for the
-`happy_hacking`
+- Remember, if you are using a `colorscheme`, you need to download that scheme. For example, check the link for
+`happy_hacking`. The active one below is `yozakura`; without it, vim shows a "Cannot find color scheme" error
 
-- If you use this `.vimrc` suggestion file, it enables `vim` `visual` mode, so `mouse` support is enable on vim.
+- If you use this `.vimrc` suggestion file, it enables `mouse` support in vim, so selecting text with the mouse starts `visual` mode.
 
-- Basic commands in `visual mode` are :
-    - `shift+y` to `copy`
-    - `shift+p` to `paste`
+- Basic commands in `visual mode` are:
+    - `y` to `copy` the selection (`shift+y` copies whole lines)
+    - `p` to `paste` after the cursor (`shift+p` pastes before it)
 
 
-- Below, suggestion for file `.vimrc` ...
+- Below, a suggestion for the file `.vimrc` ...
 
 ```sh
 
@@ -57,9 +58,9 @@ set autoindent
 set tabstop=4        " tab width is 4 spaces
 set shiftwidth=4     " indent also with 4 spaces
 set expandtab        " expand tabs to spaces
-""" wrap lines at 120 chars. 80 is somewaht antiquated with nowadays displays.
+""" wrap lines at 120 chars. 80 is somewhat antiquated with nowadays displays.
 set textwidth=120
-""" turn syntax highlighting on
+""" use 256 colours
 set t_Co=256
 "syntax on
 """ colorscheme wombat256
@@ -85,7 +86,7 @@ set mouse=a
 
 """ https://gist.github.com/benjiao/08432d1377e768c2c4e9
 
-" Use case insesitive search
+" Use case insensitive search
 set ignorecase
 set smartcase
 

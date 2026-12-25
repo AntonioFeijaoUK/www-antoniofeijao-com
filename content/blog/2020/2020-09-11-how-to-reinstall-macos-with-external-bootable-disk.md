@@ -1,5 +1,5 @@
 ---
-title: How to reinstall MacOS with an external bootable disk
+title: How to reinstall macOS with an external bootable disk
 description: "Step-by-step guidance for reinstalling macOS using an external bootable installer, with update notes and official Apple references."
 date: 2020-09-11
 lastmod: 2022-10-26
@@ -11,13 +11,13 @@ aliases:
 ---
 
 * Update 2022-10
-    > Apple now has a page with download to all versions in here [https://support.apple.com/en-gb/HT211683](https://support.apple.com/en-gb/HT211683)
+    > Apple now has a page with downloads for many versions here [https://support.apple.com/en-gb/HT211683](https://support.apple.com/en-gb/HT211683)
     > "Apple recommends using the latest (newest) macOS that is compatible with your Mac"
 
 
-How to reinstall MacOS with an external bootable disk installer for Mac operating system. **macOS Catalina, macOS Mojave, or macOS High Sierra**. You can use an external drive or secondary volume as a startup disk from which to install the Mac operating system.
+How to reinstall macOS with an external bootable disk installer for the Mac operating system: **macOS Catalina, macOS Mojave, or macOS High Sierra**. You can use an external drive or secondary volume as a startup disk from which to install the Mac operating system.
 
-This article was inspired after I helped a friend recover their Mac operating system and documents. Having an external drive with macOS help and did a quick install. ![external-disk-with-various-macOS-versions](/assets/images/external-disk-with-various-macOS-versions.webp "external-disk-with-various-macOS-versions")
+This article was inspired by when I helped a friend recover their Mac operating system and documents. Having an external drive with macOS helped and made for a quick install. ![external-disk-with-various-macOS-versions](/assets/images/external-disk-with-various-macOS-versions.webp "external-disk-with-various-macOS-versions")
 
 
 After installing from an offline version, do run the Apple software update to get the latest updates and versions. You can also run from the command line `sudo softwareupdate -ai`.
@@ -47,7 +47,7 @@ The purpose of this post is to share the links from [support.apple.com](https://
 
 ## How to upgrade to macOS Mojave
 
-* https://support.apple.com/en-gb/HT210190
+* <https://support.apple.com/en-gb/HT210190>
 
 ---
 

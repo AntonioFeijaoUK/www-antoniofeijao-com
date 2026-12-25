@@ -1,7 +1,8 @@
 ---
-title: "List all AWS VPCs or subnets with theirs tags and list them using jquery"
+title: "List all AWS VPCs or subnets with their tags and list them using jq"
 description: "AWS CLI and jq examples to list VPCs and subnets with tags for inventory and infrastructure visibility."
 date: 2024-05-29
+lastmod: 2026-12-25
 topics: [aws]
 tags: ["aws", "ec2", "describe", "vpcs", "subnets", "tags", "jq"]
 aliases:
@@ -9,49 +10,51 @@ aliases:
   - "/aws/ec2/describe/list-all-aws-vpcs-or-subnets-with-theirs-tags-and-list-them-using-jquery/"
 ---
 
-Example AWS cli command with listing using [.jq(https://jqlang.github.io/jq/)].
+Example AWS CLI commands, with the output formatted using [jq](https://jqlang.github.io/jq/).
 
-This commands list all AWS VPCs within the account with their `VpcId`, `CidrBlock` and their `Tags`.
+This command lists all AWS VPCs within the account with their `VpcId`, `CidrBlock` and their `Tags`, one line per tag.
 <!--more-->
+
+The `?` in `.Tags[]?` stops `jq` from failing when a VPC or subnet has no tags. Resources without the selected tag are left out of the output.
+
 ```bash
 
-aws ec2 describe-vpcs | jq -r '.Vpcs[] | "\(.VpcId) \t \(.CidrBlock) \t \(.Tags[])" '
+aws ec2 describe-vpcs | jq -r '.Vpcs[] | "\(.VpcId) \t \(.CidrBlock) \t \(.Tags[]?)" '
 
 ```
 
-It is also possible to "select" a specific Tags.
-
+It is also possible to "select" a specific tag.
 
 ```bash
-aws ec2 describe-vpcs | jq -r '.Vpcs[] | "\(.VpcId) \t \(.CidrBlock) \t \(.Tags[] | select(.Key == "Application") | .Value)" '
+aws ec2 describe-vpcs | jq -r '.Vpcs[] | "\(.VpcId) \t \(.CidrBlock) \t \(.Tags[]? | select(.Key == "Application") | .Value)" '
 
 ```
 
-example, select VPC name and sort by VPC name.
+For example, select the VPC name and sort by VPC name.
 
 ```bash
-aws ec2 describe-vpcs | jq -r '.Vpcs[] | "\(.VpcId) \t \(.CidrBlock) \t \(.Tags[] | select(.Key == "Name")| .Value)" ' | sort -nk2
+aws ec2 describe-vpcs | jq -r '.Vpcs[] | "\(.VpcId) \t \(.CidrBlock) \t \(.Tags[]? | select(.Key == "Name")| .Value)" ' | sort -k3
 ```
 
-documentation for <https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/describe-vpcs.html>
+Documentation: <https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/describe-vpcs.html>
 
 ---
 
-List all Subnets with filter .key, .value data that I picked.
+List all subnets with the `.key`, `.value` data that I picked.
 
-the `sort -nk5` at the end, put on put the subnet with the least number of available IPs, taken from `.AvailableIpAddressCount`.
+The `sort -nk5` at the end puts the subnet with the least number of available IPs at the top, taken from `.AvailableIpAddressCount`.
 
 ```bash
-aws ec2 describe-subnets | jq -r '.Subnets[] | "\(.AvailabilityZone); \(.AvailabilityZoneId); \(.VpcId); \(.CidrBlock); \t \(.AvailableIpAddressCount); \t \(.Tags[] | select(.Key == "Name")| .Value)  "  ' | sort -nk5
+aws ec2 describe-subnets | jq -r '.Subnets[] | "\(.AvailabilityZone); \(.AvailabilityZoneId); \(.VpcId); \(.CidrBlock); \t \(.AvailableIpAddressCount); \t \(.Tags[]? | select(.Key == "Name")| .Value)  "  ' | sort -nk5
 ```
 
-documentation for <https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/describe-subnets.html>
+Documentation: <https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/describe-subnets.html>
 
 ---
 
 Next, why not rotate through other AWS accounts in the Org if you have them?! and rotate through regions?! :)
 
-I have been there, done that, so leave the challenge for you :)
+I have been there, done that, so I leave the challenge for you :)
 
 ---
 

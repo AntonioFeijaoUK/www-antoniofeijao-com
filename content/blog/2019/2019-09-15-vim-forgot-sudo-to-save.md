@@ -9,14 +9,14 @@ aliases:
   - "/linux/vim-forgot-sudo-to-save/"
 ---
 
-vim and forgot to sudo and now?
+Opened a file in vim and forgot to sudo, and now?
 
-`vim` forgot to `sudo`
-
-Forgot to `sudo vim` before opening the file and now cannot save the file within vim.
+I forgot to use `sudo vim` to open the file and now cannot save it within vim.
 
 Here is the solution:
 
 `:w !sudo tee %`
+
+This sends the contents of the buffer to `sudo tee`, which writes to the current file (`%`). Vim then warns that the file has changed outside the editor; press `L` to load it.
 
 - source <https://intelligentbee.com/2017/06/08/save-file-vim-forgetting-use-sudo/>

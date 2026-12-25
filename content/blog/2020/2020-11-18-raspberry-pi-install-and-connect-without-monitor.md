@@ -2,7 +2,7 @@
 title: "Install and connect to a Raspberry Pi without monitor"
 description: "Headless Raspberry Pi setup guide showing OS installation, Wi-Fi preconfiguration, and SSH access without attaching a monitor."
 date: 2020-11-18
-lastmod: 2021-08-02
+lastmod: 2026-12-25
 topics: [raspberry-pi]
 tags: ["linux", "raspberry-pi", "ssh", "dd"]
 aliases:
@@ -10,21 +10,24 @@ aliases:
   - "/linux/raspberry-pi/install-and-connect-to-a-raspberry-pi-without-monitor/"
 ---
 
-The purpose of this post is to briefly show how to install the [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/) into a new microSD card using a laptop or desktop. Then boot the `Raspberry Pi` with this microSD card.
+The purpose of this post is to briefly show how to install the [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/) onto a new microSD card using a laptop or desktop. Then boot the `Raspberry Pi` with this microSD card.
 
 The `Raspberry Pi` will automatically connect to your wifi and the `ssh tcp/22` service should be running, which will allow you to connect via `ssh`.
 
 No need for a monitor to be connected to the `Raspberry Pi`.
 
-Using the laptop or desktop, in the command line, the `dd` command will copy the [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/) into the microSD card.
+Using the laptop or desktop, in the command line, the `dd` command will copy the [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/) onto the microSD card.
+
+> [!NOTE]
+> Update, December 2026: this method is for older versions of Raspberry Pi OS. Since April 2022 there is no default `pi` user or password, and since Bookworm (2023) `wpa_supplicant.conf` in the boot partition is ignored. The simplest way now is [Raspberry Pi Imager](https://www.raspberrypi.com/software/), which sets the user, SSH and Wi-Fi before writing the card.
 
 After the `dd` command, 2 files need to be added to the `/boot` folder in the microSD card.
 
-    - One empty file named `ssh`
+- One empty file named `ssh`
 
-    - One file named `wpa_supplicant.conf` with your wireless configuration
+- One file named `wpa_supplicant.conf` with your wireless configuration
 
-example for the `wpa_supplicant.conf` file
+Example of the `wpa_supplicant.conf` file
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -39,7 +42,7 @@ psk="MY_WIFI_PASSWORD"
 ```
 
 > [!NOTE]
-> If you have multiple `wlan interfaces`, you can use one file per interface, for example `wpa_supplicant-wlan1.conf`
+> If you have multiple `wlan interfaces`, you can use one file per interface, for example `/etc/wpa_supplicant/wpa_supplicant-wlan1.conf` (on the running system, not in the boot folder)
 
 
 ---
@@ -56,9 +59,9 @@ psk="MY_WIFI_PASSWORD"
 
 ### Step 3 - Copy
 
-* Copy the [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/) into the microSD card.
+* Copy the [Raspberry Pi OS](https://www.raspberrypi.org/software/operating-systems/) onto the microSD card.
 
-  * Make sure there are no mount folders.
+  * Make sure there are no mounted folders.
   
   ![unmount micro sd card to install raspberry pi](/assets/images/unmount-micro-sd-card-to-install-raspberry-pi.jpg)
 
@@ -79,11 +82,11 @@ dd bs=1m if=2020-08-20-raspios-buster-armhf-lite.img of=/dev/rdisk2; sync
 
 ### Step 4 - add files into the boot folder
 
-After the copy, the first partition in the microSD card is usually automatically mounted `/boot`.
+After the copy, the first partition in the microSD card is usually mounted automatically as `boot`.
 
 Now, all I need to do is to copy the files that I already have on my laptop into this `/boot` folder.
 
-I just have to `drag-and-drop` (or `copy` and `paste`) then into the `/boot` folder.
+I just have to `drag-and-drop` (or `copy` and `paste`) them into the `/boot` folder.
 
 * One empty file named `ssh`
 
@@ -103,31 +106,31 @@ psk="MY_WIFI_PASSWORD"
 }
 ```
 
-if you cannot copy the files, why not use the command line?
+If you cannot copy the files, why not use the command line?
 
 ```
 cd /Volumes/boot
 
 touch ssh
 
-vim wpa_supplicant.conf << and add the content in here
+vim wpa_supplicant.conf   # and add the content in here
 
 ```
 
 
-## Power on Raspberry PI Conclusion
+## Power on the Raspberry Pi and conclusion
 
 And that's it :)
 
-Now, eject the microSD card from your laptop, put it in the Raspberry Pi and on boot the Raspberry Pi, it should connect to your wifi.
+Now, eject the microSD card from your laptop, put it in the Raspberry Pi and, on boot, the Raspberry Pi should connect to your wifi.
 
 To connect via `ssh` you need to find the `ip address` that was allocated to the Raspberry Pi.
 
 Usually, you can easily find the `ip address` in your `home router` connected devices.
 
-Alternativelly, if you have [nmap](https://en.wikipedia.org/wiki/Nmap) installed your your laptop (or on another Raspberry Pi), you can `scan` your network for devices with `tcp/ssh port 22` open.
+Alternatively, if you have [nmap](https://en.wikipedia.org/wiki/Nmap) installed on your laptop (or on another Raspberry Pi), you can `scan` your network for devices with `tcp/ssh port 22` open.
 
-example for the `nmap` command
+Example of the `nmap` command
 
 ---
 
@@ -147,7 +150,7 @@ Host is up (0.042s latency).
 ssh pi@192.168.1.238
 
 default username `pi`
-default password `rasbperry`
+default password `raspberry`
 
 
 ## Change pi default password 
@@ -167,11 +170,11 @@ pi@raspberrypi:~ $ sudo raspi-config
 
 ![sudo-raspi-config.png](/assets/images/sudo-raspi-config.png)
 
-For example, change hostname, update config for your needs, check my other post on category [raspberry-pi](/topics/raspberry-pi/)
+For example, change hostname, update config for your needs, check my other posts in the category [raspberry-pi](/topics/raspberry-pi/)
 
 ---
 
-- In case you need addition help, here is the link for the [official documentation](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) and [here](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md) and [here](https://www.raspberrypi.org/documentation/remote-access/README.md).
+- In case you need additional help, here is the link for the [official documentation](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) and [here](https://www.raspberrypi.org/documentation/configuration/wireless/headless.md) and [here](https://www.raspberrypi.org/documentation/remote-access/README.md).
 
 ---
 

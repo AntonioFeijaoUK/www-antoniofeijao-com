@@ -9,4 +9,4 @@ aliases:
   - "/aws/security/devsecops-in-your-company-dna/"
 ---
 
-DecSecOps in your company DNA ![devsecops-in-your-company-dna](/assets/images/devsecops-in-your-company-dna.webp)
+DevSecOps in your company DNA ![AWS re:Invent slide, Improving your security DNA: code analysis, change management, compliance monitoring, threat investigation, vulnerability management and security training](/assets/images/devsecops-in-your-company-dna.webp)

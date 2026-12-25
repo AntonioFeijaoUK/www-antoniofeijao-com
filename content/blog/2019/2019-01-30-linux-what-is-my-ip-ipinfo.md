@@ -15,8 +15,8 @@ aliases:
 
 or
 
-`curl http://ipinfo.io/json` <-- force a non-https connection
+`curl http://ipinfo.io/json` <-- a non-https connection (also what curl uses when you leave out the `http://`)
 
 or
 
-`curl https://ipinfo.io/json` <-- the https route can go through a different proxy or public ip.
+`curl https://ipinfo.io/json` <-- the https route can go through a different proxy or public IP.

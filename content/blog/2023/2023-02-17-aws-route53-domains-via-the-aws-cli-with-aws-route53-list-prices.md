@@ -1,7 +1,8 @@
 ---
-title: "AWS Route53 Domains via the AWS CLI with aws route53 list-prices"
+title: "AWS Route53 Domains via the AWS CLI with aws route53domains list-prices"
 description: "AWS Route53 Domains CLI guide for listing domain pricing and processing API output locally for faster analysis."
 date: 2023-02-17
+lastmod: 2026-12-25
 topics: [aws]
 tags: ["aws", "domains", "route53", "aws-cli", "linux", "bash", "script"]
 aliases:
@@ -9,31 +10,31 @@ aliases:
   - "/aws/domains/route53/aws-route53-domains-via-the-aws-cli-with-aws-route53-list-prices/"
 ---
 
-AWS Route53 Domains via the AWS CLI with `aws route53 list-prices`
+AWS Route53 Domains via the AWS CLI with `aws route53domains list-prices`
 
-`ReadOnly` role is enough to run these commands.
+A `ReadOnly` role is enough to run these commands.
 
 ## getting-the-results-aws-route53domains-list-prices
 
 I redirected the API results into a local text file so I can work with the file much quicker locally.
 
-the `--region=us-east-1` is only needed if your default region is not `us-east-1`.
+The `--region=us-east-1` is only needed if your default region is not `us-east-1`.
 
 ```bash
 aws route53domains list-prices --region=us-east-1 > 2023-02-17-prices-as-of-this-date.txt
 ```
 
-## result-from-query-for-aws-route53-list-prices
+## result-from-query-for-aws-route53domains-list-prices
 
-Initially I was getting `Null` results for some query `RegistrationPrice`,  
-so I check for diference between the jquery values and realised that not all domains have the `RegistrationPrice` value.
+Initially I was getting `Null` results when I queried `RegistrationPrice`,  
+so I checked for differences between the `jq` values and realised that not all domains have the `RegistrationPrice` value.
 
 So I went with the output from `RenewalPrice` as that seemed to match the value on the [AWS console](https://us-east-1.console.aws.amazon.com/route53/home?region=us-east-1#DomainRegistration:).
 
-See if you can spot the differnce on the outputs below :)
+See if you can spot the difference in the outputs below :)
 
 ```bash
-cat 2023-02-17-prices-as-of-this-date.txt | jq -r '.Prices[]' | egrep "RegistrationPrice|TransferPrice|RenewalPrice|ChangeOwnershipPrice|RestorationPrice" | cut -f 2 -d '"' | sort | uniq -c | sort -n
+cat 2023-02-17-prices-as-of-this-date.txt | jq -r '.Prices[]' | grep -E "RegistrationPrice|TransferPrice|RenewalPrice|ChangeOwnershipPrice|RestorationPrice" | cut -f 2 -d '"' | sort | uniq -c | sort -n
  302 RegistrationPrice
  302 TransferPrice
  315 RestorationPrice
@@ -41,7 +42,7 @@ cat 2023-02-17-prices-as-of-this-date.txt | jq -r '.Prices[]' | egrep "Registrat
  316 RenewalPrice
 ```
 
-## aws-domains-price-from-cheapest-to-the-most-expective
+## aws-domains-price-from-cheapest-to-the-most-expensive
 
 ```bash
 
@@ -365,7 +366,7 @@ aws route53domains list-prices --region=us-east-1 | jq -r '.Prices[] | "\(.Renew
 306 USD;	 .movie
 ```
 
-Of course, you can manipulate the list above and sort it in alphabetic order if you wish.
+Of course, you can manipulate the list above and sort it in alphabetical order if you wish.
 
 ## aws-route53domains-help
 
@@ -375,8 +376,7 @@ Imagination is the limit.
 
 Type `aws route53domains help` to get the help on the CLI
 
-or go to the documentation page <https://awscli.amazonaws.com/v2/documentation/api/latest/reference/route53domains/list-domains.html>
-
+or go to the documentation page <https://awscli.amazonaws.com/v2/documentation/api/latest/reference/route53domains/list-prices.html>
 
 ## antonio-feijao-uk
 

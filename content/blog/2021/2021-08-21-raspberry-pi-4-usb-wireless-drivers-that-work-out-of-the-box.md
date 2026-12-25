@@ -2,7 +2,7 @@
 title: "Raspberry Pi 4 USB Wi-Fi Adapters That Work Out of the Box"
 description: "Raspberry Pi 4 USB Wi-Fi adapter compatibility notes with driver detection tests and practical troubleshooting outputs."
 date: 2021-08-21
-lastmod: 2021-08-21
+lastmod: 2026-12-25
 topics: [raspberry-pi]
 tags: ["linux", "raspberry-pi", "wifi"]
 aliases:
@@ -10,9 +10,12 @@ aliases:
   - "/linux/raspberry-pi/wifi/raspberry-pi-4-testing-usb-wireless/"
 ---
 
-Raspberry Pi 4 USB Wireless dongles that work out-of-the-box
+Raspberry Pi 4 USB Wireless dongles that work out-of-the-box.
 
 Tested on Raspberry Pi 4 with Linux version 5.10.59-v7l+
+
+> [!NOTE]
+> Update, December 2026: newer Linux kernels (6.6, for example) include the `rtw88` USB drivers, which list both of the adapters that did not work here (`2357:012d` and `0bda:c811`). Try a current Raspberry Pi OS before building a driver yourself.
 
 ```bash
 
@@ -26,7 +29,7 @@ Linux version 5.10.59-v7l+ (dom@buildbot) (arm-linux-gnueabihf-gcc-8 (Ubuntu/Lin
 ```
 
 
-## Hercules USB dongle - DID worked out-of-the-box
+## Hercules USB dongle - DID work out-of-the-box
 
 
 
@@ -92,7 +95,7 @@ lsusb -t
 
 
 iwconfig
-# show no new interface as it does not have drivers for it...
+# shows no new interface, as it does not have drivers for it...
 
 ```
 
@@ -117,16 +120,16 @@ lsusb -t
  Port 3: Dev 6, If 0, Class=Vendor Specific Class, Driver=, 480M
  
  iwconfig
-# show no new interface as it does not have drivers for it...
+# shows no new interface, as it does not have drivers for it...
 
 ```
 
 
-testing drivers - <https://github.com/cilynx/rtl88x2bu>
+Testing drivers - <https://github.com/cilynx/rtl88x2bu> (this one is for RTL88x2BU adapters, such as the TP-Link above)
 
 or follow these instructions <https://thepihut.com/blogs/raspberry-pi-tutorials/how-to-setup-a-rtl881cu-usb-wifi-adapter-with-the-raspberry-pi-4>
 
-this didn't work for me...
+This didn't work for me...
 
 ```bash
 
@@ -141,11 +144,11 @@ git clone https://github.com/whitebatman2/rtl8821CU
 cd rtl8821CU
 
 
-## edit Makefil and update/change for your Raspberry Pi
+## edit Makefile and update/change for your Raspberry Pi
 
 vim Makefile
 
-look for section 
+## look for section
 
 ###################### Platform Related #######################
 
