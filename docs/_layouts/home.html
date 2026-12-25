@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<main id="content" class="wrap home">
+  <section class="hero">
+    <div>
+      <h1>{{ page.heading }}</h1>
+      <p class="lede">{{ page.intro }}</p>
+      <p class="actions"><a class="button" href="{{ '/blog/' | relative_url }}">Read the articles</a> <a href="{{ '/about/' | relative_url }}">About me</a></p>
+    </div>
+    <img src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name }}" width="220" height="230">
+  </section>
+  <section><h2>Start here</h2>
+    <div class="cards">
+    {% for path in page.featured %}{% assign p = site.posts | where: "slug", path | first %}{% if p %}
+      <a class="card" href="{{ p.url | relative_url }}">{% assign t = site.data.topics | where: "key", p.topic | first %}<span class="tag">{{ t.title }}</span><strong>{{ p.title }}</strong><span>{{ p.description | truncatewords: 22 }}</span></a>
+    {% endif %}{% endfor %}
+    </div>
+  </section>
+  <section><h2>Topics</h2>
+    <ul class="topic-links">{% for t in site.data.topics %}{% assign n = site.posts | where: "topic", t.key | size %}<li><a href="{{ '/topics/' | relative_url }}#{{ t.key }}">{{ t.title }}</a> <span>{{ n }}</span></li>{% endfor %}</ul>
+  </section>
+  <section><h2>Latest articles</h2>
+    {% assign latest = site.posts | slice: 0, 6 %}{% include item-list.html items=latest dates=true %}
+    <p><a href="{{ '/blog/' | relative_url }}">All articles</a></p>
+  </section>
+  {{ content }}
+</main>

@@ -1,0 +1,45 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Jekyll / GitHub Pages build artefacts
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+docs/_site/
+
+# Ruby / Bundler
+.bundle-cache/
+vendor/bundle/
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# Node (only if you use frontend tooling locally)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Python (only if you use helper scripts locally)
+__pycache__/
+*.py[cod]
+
+# OS / filesystem noise
+Thumbs.db

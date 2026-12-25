@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+# All crawlers are welcome, including AI search and assistant crawlers.
+# Content is licensed CC BY 4.0: please credit Antonio Feijao UK and link to the source page.
+User-agent: *
+Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absolute_url }}

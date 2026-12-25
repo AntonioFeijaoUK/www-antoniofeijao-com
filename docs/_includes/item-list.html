@@ -1,0 +1,12 @@
+{%- comment -%} Parameters: items (required), dates (true to show dates) {%- endcomment -%}
+<ul class="item-list">
+  {% for item in include.items %}{% if item.title and item.listed != false %}
+  <li>
+    {% if include.dates and item.date %}<time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%-d %b %Y" }}</time>{% endif %}
+    <div>
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      <p>{{ item.description | default: item.excerpt | strip_html | truncatewords: 32 }}</p>
+    </div>
+  </li>
+  {% endif %}{% endfor %}
+</ul>

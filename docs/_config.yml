@@ -1,0 +1,76 @@
+# Site identity
+title: "Antonio Feijao UK"
+tagline: "Cloud security architecture and practical AI security"
+description: "Practical guides on cloud security architecture, AI security, AWS, Linux and networking, written from hands-on work by security architect Antonio Feijao UK."
+url: "https://www.antoniofeijao.com"
+baseurl: ""
+locale: en_GB
+timezone: Europe/London
+
+# Author: used by the byline, the RSS feed and the structured data in _includes/structured-data.html
+author:
+  name: "Antonio Feijao UK"
+  alternate_name: "Antonio Feijao"
+  job_title: "Security Architect"
+  employer: "Genomics England"
+  employer_url: "https://www.genomicsengland.co.uk/"
+  uri: "https://www.antoniofeijao.com/about/"
+  bio: "Security and infrastructure architect with 18 years of experience across Linux, networking, cloud platforms and cybersecurity."
+  photo: /assets/images/Antonio-Feijao-Genomics-headshot-35-square_small-640x640.jpeg
+  avatar: /assets/images/antonio-feijao-uk-320.webp
+  profiles:
+    - https://www.linkedin.com/in/antoniofeijaouk
+    - https://github.com/AntonioFeijaoUK
+    - https://keybase.io/antoniofeijaouk
+    - https://www.credly.com/users/antoniofeijaouk
+
+social_image: /assets/images/social-default.png
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-redirect-from
+  - jekyll-sitemap
+
+feed:
+  posts_limit: 20
+
+collections:
+  pages:
+    output: true
+    permalink: /:name/
+  cyber:
+    output: true
+    permalink: /cyber/:path/
+  crypto:
+    output: true
+    permalink: /crypto/:path/
+
+permalink: /blog/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: cyber
+    values:
+      section: cyber
+  - scope:
+      path: ""
+      type: crypto
+    values:
+      section: crypto
+
+include:
+  - .well-known
+
+liquid:
+  error_mode: warn
