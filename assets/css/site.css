@@ -34,6 +34,8 @@ body {
 a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+/* Arrow on links that open in a new tab. The second value adds text for screen readers. */
+a[target="_blank"]::after { content: "\2197"; content: "\2197" / " (opens in a new tab)"; font-size: .75em; margin-left: .15em; vertical-align: .2em; }
 h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 2em 0 .6em; text-wrap: balance; }
 h1 { font-size: clamp(1.8rem, 1.35rem + 2vw, 2.6rem); letter-spacing: -.015em; margin: 0 0 .5em; }
 h2 { font-size: 1.5rem; } h3 { font-size: 1.22rem; } h4, h5, h6 { font-size: 1.05rem; }
