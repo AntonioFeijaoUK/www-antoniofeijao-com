@@ -38,6 +38,7 @@
 - The timeline and games are parked on the `www-standalone-theme-v01` branch. Do not add them to `main`.
 - Layouts are in `layouts/`: `baseof.html` is the shell, `page.html` is articles and pages.
 - Metadata and structured data: `layouts/_partials/head.html` and `layouts/_partials/structured-data.html`
+- External links in Markdown open in a new tab automatically (`layouts/_markup/render-link.html`). In raw HTML, add `target="_blank" rel="noopener"`.
 - Navigation, author details and site settings: `hugo.toml`
 - CSS and JavaScript are in `assets/`. Images and files served as they are go in `static/`.
 

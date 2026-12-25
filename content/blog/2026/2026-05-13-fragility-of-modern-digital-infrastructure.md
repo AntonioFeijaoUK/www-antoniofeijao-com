@@ -25,7 +25,7 @@ The original idea comes from Randall Munroe's xkcd #2347, ["Dependency"](https:/
 
 <figure class="article-image-card article-image-card-narrow" data-zoomable="true">
   <img src="https://imgs.xkcd.com/comics/dependency.png" alt="xkcd comic Dependency showing modern digital infrastructure depending on a small project maintained by one person in Nebraska">
-  <figcaption>Original xkcd #2347, "Dependency", by Randall Munroe. Source: <a href="https://xkcd.com/2347/">xkcd.com/2347</a>.</figcaption>
+  <figcaption>Original xkcd #2347, "Dependency", by Randall Munroe. Source: <a href="https://xkcd.com/2347/" target="_blank" rel="noopener">xkcd.com/2347</a>.</figcaption>
 </figure>
 
 I first came across the expanded infrastructure version through Security Now, episode #1078, "DigiCert Does It Right", in Steve Gibson's show notes.

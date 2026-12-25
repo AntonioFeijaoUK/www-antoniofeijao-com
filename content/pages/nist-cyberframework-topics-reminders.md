@@ -14,7 +14,7 @@ Official NIST framework website is here - <https://www.nist.gov/cyberframework>
 **DISCLAIMER**
 
 * The content on this page aims to provoke, inspire, and spark curiosity.
-* The content was created by <a href="https://www.antoniofeijao.com/" target="_blank">Antonio Feijao UK</a>'s interactions with ChatGPT.
+* The content was created by <a href="https://www.antoniofeijao.com/">Antonio Feijao UK</a>'s interactions with ChatGPT.
 * The data on this website might not be accurate, so please read with a critical mindset and **use at your own risk**.
 * Antonio Feijao UK cannot be held responsible for any inaccuracies.
   

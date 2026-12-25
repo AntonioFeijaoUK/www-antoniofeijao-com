@@ -12,4 +12,4 @@ featured:
   - /blog/2021/2021-08-01-raspberry-pi-router-access-point-dns-block-ads-vpn
 ---
 
-<section class="support"><p>If a guide helped you, you can <a href="https://ko-fi.com/B0B019526" rel="noopener">support my work on Ko-fi</a>.</p></section>
+<section class="support"><p>If a guide helped you, you can <a href="https://ko-fi.com/B0B019526" target="_blank" rel="noopener">support my work on Ko-fi</a>.</p></section>

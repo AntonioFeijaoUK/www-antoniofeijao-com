@@ -1,0 +1,8 @@
+{{- /* External links open in a new tab. Links to this site stay in the same tab. */ -}}
+{{- $url := urls.Parse .Destination -}}
+{{- $external := and (in (slice "http" "https") $url.Scheme) (not (in (slice "www.antoniofeijao.com" "antoniofeijao.com") $url.Hostname)) -}}
+{{- /* Links within a page carry the page address, so that they also work in the RSS feed. */ -}}
+{{- $href := .Destination -}}
+{{- if hasPrefix $href "#" }}{{ $href = printf "%s%s" .PageInner.RelPermalink $href }}{{ end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- /**/ -}}
