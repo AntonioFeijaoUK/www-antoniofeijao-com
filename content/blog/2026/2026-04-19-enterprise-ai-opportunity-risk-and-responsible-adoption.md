@@ -2,7 +2,7 @@
 title: "AI and LLMs 101: From Fundamentals to Responsible Enterprise Adoption"
 description: "A practical AI, GenAI, and LLMs 101 guide for professionals, covering fundamentals, tokens, context windows, agents, enterprise risk, governance, security, and responsible adoption."
 date: 2026-04-19
-lastmod: 2026-12-25
+lastmod: 2026-12-26
 topics: [ai]
 tags: ["ai", "enterprise", "security", "governance", "ai 101", "genai", "generative ai", "enterprise ai", "artificial intelligence", "large language models", "llm", "ai fundamentals", "ai governance", "responsible ai", "ai risk", "ai security", "ai agents", "vibe coding", "spec coding", "transformers", "looped transformers", "copilots", "ai tokens", "context windows", "rag", "prompt injection", "mcp", "developer productivity"]
 image: "/assets/images/blog/enterprise-ai-opportunity-risk-responsible-adoption-executive-hero-v2-social.jpg"
@@ -93,10 +93,7 @@ This matters because risk changes with capability. A simple AI classifier, a pub
 
 ## From geometry to AI models
 
-![Modern 3D educational infographic showing the Leaning Tower of Pisa with distance, angle, height, and imaginary extension geometry, then connecting explicit formulas to AI learned patterns](/assets/images/blog/enterprise-ai-from-geometry-to-ai-models.webp)
-
-*With a distance and an angle, geometry gives the height of any point you can sight, including the top.*
-
+![Two panels: geometry finds a leaning tower’s height of about 55 metres from a 55 metre distance and a 45 degree angle with a written formula, while machine learning goes from many examples through learned weights to an estimate](/assets/images/blog/enterprise-ai-from-geometry-to-ai-models-v2.webp)
 AI becomes much easier to understand when we begin with a familiar idea: inference from known relationships.
 
 - known inputs can help estimate unknown outputs
@@ -1307,10 +1304,7 @@ For serious workflows, prompting is part of system design. Prompts should be tes
 
 ### Retrieval, grounding, and RAG
 
-![RAG flow from a user question through approved sources, retrieval, relevant chunks, and the context window to a grounded answer with citations and human review, supported by access control, least privilege, audit logs, monitoring, and compliance](/assets/images/blog/enterprise-ai-retrieval-grounding-rag.webp)
-
-*The retrieved chunks are added to the context window, and the LLM then writes the answer from them.*
-
+![How RAG works: in advance, approved sources are split into chunks, turned into embeddings, and indexed; for each question, permissions are checked, the index is searched, the best chunks join the question in the context, and the LLM writes an answer with citations for human review](/assets/images/blog/enterprise-ai-retrieval-grounding-rag-v2.webp)
 An LLM does not automatically know an organisation’s latest policies, tickets, documents, repositories, or customer records. To use private or current information, the system must provide relevant context at request time.
 
 This is where **retrieval** and **grounding** matter:
@@ -1556,9 +1550,9 @@ Agentic AI is easiest to understand as a loop.
 
 The system receives context, reasons about the goal, chooses an action, uses tools or skills, observes the result, and then adjusts the next step.
 
-![Hand-drawn agent loop: a task arrives, context is assembled from prompt, memory, and tools, the LLM reasons, a tool runs if needed and its result returns to the context, otherwise a response goes to the user](/assets/images/blog/enterprise-ai-agentic-reasoning-and-act.webp)
+![The agent loop: a task starts, context is built from prompt, memory, and tools, and the LLM chooses the next step; if a tool is needed, policy is checked, the tool runs, and its result returns to the context, otherwise a response goes to the user, with limits on steps, budget, and time](/assets/images/blog/enterprise-ai-agentic-reasoning-and-act-v2.webp)
 
-*The basic reason-and-act loop. The user sends the task, and each tool result is fed back into the context before the next step.*
+*The basic reason-and-act loop. Each tool result is fed back into the context before the next step.*
 
 A simplified agent architecture makes this more concrete.
 
@@ -1568,10 +1562,7 @@ This is why access control, logging, validation, and human approval matter so mu
 
 The example below uses **OpenClaw**, an open-source, self-hosted agent that connects chat channels, a model, memory, and tools through one gateway. It illustrates the architecture and is not a recommendation. In 2026 it had several serious vulnerabilities, including [CVE-2026-25253](https://socradar.io/blog/cve-2026-25253-rce-openclaw-auth-token/) (since fixed), and [hundreds of malicious skills](https://esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub) were found on its marketplace. If you try it, keep it isolated, patched, and away from sensitive accounts.
 
-![Simplified OpenClaw-style architecture showing how an AI agent can connect models, tools, memory, and external systems](/assets/images/blog/enterprise-ai-agentic-openclaw-architecture.webp)
-
-*Simplified illustration. The real files are `AGENTS.md`, `SOUL.md`, and one `SKILL.md` for each skill, and the gateway exchanges messages with the model in both directions.*
-
+![Simplified OpenClaw architecture: a central gateway exchanges messages with chat channels, an LLM, memory, and tools, and reads instruction files and skills](/assets/images/blog/enterprise-ai-agentic-openclaw-architecture-v2.webp)
 Agent memory and skills are often compared with human memory and skills. The comparison is useful, but it should not be taken too literally.
 
 People remember through lived experience, judgement, training, habits, and context.
@@ -1580,15 +1571,15 @@ AI agents rely on prompts, retrieved information, stored state, tool results, an
 
 Both can improve with feedback, but the failure modes are different.
 
-![Comparison of human semantic, episodic, and procedural memory with AI agent equivalents: RAG, logs and history, and skill files, plus the risks of prompt injection, tool poisoning, and memory poisoning](/assets/images/blog/enterprise-ai-agentic-human-ai-memory-skills.webp)
+![Memory in people compared with AI agents: semantic memory with retrieval, episodic memory with logs and history, and procedural memory with skill files, with a warning that all three can be poisoned](/assets/images/blog/enterprise-ai-agentic-human-ai-memory-skills-v2.webp)
 
 In an agent, the [skills described earlier](#ai-support-files-rules-and-skills) act as procedural memory: they describe when and how to perform a task.
 
 For the full format, see the [Agent Skills specification](https://agentskills.io/specification).
 
-![Example of an AI agent skill definition and supporting structure](/assets/images/blog/enterprise-ai-agentic-skill-definition.webp)
+![Inside an agent skill folder: SKILL.md front matter is always loaded, its instructions are loaded when the skill is used, and optional scripts, references, and assets are loaded only when needed](/assets/images/blog/enterprise-ai-agentic-skill-definition-v2.webp)
 
-*Conceptual view. In the specification the file is `SKILL.md`, the name is lowercase with hyphens (`pdf-builder`), extra fields such as version go under `metadata`, and the optional folders sit next to the file.*
+*The name is lowercase with hyphens and matches the folder. Extra fields, such as a version, go under `metadata`.*
 
 Agentic AI also changes the security conversation.
 
@@ -1600,10 +1591,7 @@ OWASP, the Open Worldwide Application Security Project, publishes widely used se
 
 ### Prompt injection
 
-![Infographic explaining prompt injection as untrusted external content crossing a trust boundary into an AI application, with defences such as instruction separation, least privilege, validation, human approval, logs, and testing](/assets/images/blog/enterprise-ai-prompt-injection.webp)
-
-*Crossing the trust boundary does not make content safe. It must still be treated as data, not as instructions.*
-
+![Indirect prompt injection: a hidden instruction in untrusted content crosses the trust boundary into the LLM, which sees one stream of tokens; a gate stands between the LLM and private data, tools, and ways to send data out, supported by least privilege, human approval, a sandbox, and logs](/assets/images/blog/enterprise-ai-prompt-injection-v2.webp)
 **Prompt injection** happens when input changes an AI system’s behaviour in ways its designers did not intend. It can be **direct**, where a user types the hostile instruction, or **indirect**, where it is hidden in content the system reads. The risky instruction may be hidden inside a web page, document, email, ticket, code comment, retrieved knowledge-base article, or tool output.
 
 - **Untrusted content**  
@@ -2115,10 +2103,7 @@ The most useful learning principle is to keep three layers distinct: **computer 
 
 ## Suggested courses and learning resources
 
-![Infographic showing a layered AI learning path from computer science and Python through machine learning, deep learning, and LLM engineering, with example milestones such as CS50x, CS50 Python, CS50 AI, and MIT Deep Learning](/assets/images/blog/enterprise-ai-suggested-courses-and-learning-resources.webp)
-
-*Example milestones only. CS50 AI covers AI and machine learning foundations rather than LLM engineering.*
-
+![Learn in layers: computer science with CS50x, Python with CS50 Python, machine learning with CS50 AI and the Machine Learning Specialization, deep learning with MIT Introduction to Deep Learning, then LLM engineering by building a small RAG or agent project](/assets/images/blog/enterprise-ai-suggested-courses-and-learning-resources-v2.webp)
 For deeper study, learn in layers: computing fundamentals, Python, machine learning, deep learning, LLM engineering, security, and current industry practice.
 
 This list is a starting map, not a permanent ranking.
@@ -2592,7 +2577,7 @@ Use AI responsibly. Keep learning. Protect the data, the work, and the people do
 
 ![Cinematic enterprise AI iceberg infographic showing a small AI 101 tip above the waterline and a vast underwater foundation of governance, security, responsible adoption, agentic AI, data protection, evaluation, and operational risk concepts extending beyond the frame](/assets/images/blog/enterprise-ai-final-iceberg-deeper-foundations.webp)
 
-*Many of the illustrations in this article were created with AI tools.*
+*The illustrations in this article were created with AI tools.*
 
 Happy learning,  
 [Antonio Feijao UK](https://www.antoniofeijao.com/)

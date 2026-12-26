@@ -338,6 +338,8 @@ In this project I used the Raspberry Pi 4 onboard wireless as Access Point, devi
 
 * `wlan0` will be the access point
 
+The `192.168.3.0/24` network below is an example. Use any private range that does not overlap with your existing network, and keep it the same in every file.
+
 for this, I used (and adapted to my setup) this guide <https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md>
 
 ```bash
