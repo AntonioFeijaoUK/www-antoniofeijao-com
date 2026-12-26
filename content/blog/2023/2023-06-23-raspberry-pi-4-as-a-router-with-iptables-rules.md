@@ -2,6 +2,7 @@
 title: "Raspberry Pi 4 Router Setup with iptables"
 description: "Detailed Raspberry Pi 4 routing guide using native iptables rules to learn packet flow, NAT, and stateful filtering."
 date: 2023-06-23
+lastmod: 2026-12-25
 topics: [raspberry-pi]
 tags: ["raspberrypi", "networking", "linux", "ufw", "routing", "security"]
 aliases:
@@ -9,9 +10,12 @@ aliases:
   - "/raspberrypi/networking/linux/using-a-raspberry-pi-4-as-a-router-with-iptables/"
 ---
 
-Using a Raspberry Pi 4 as a router with `iptables`. With iptables we need to know more about what we are doing.  `ufw` is great, it works as a leayer on top of `iptables` for with easy management, however you will not learn the real "thing", the network flow details, the beauty of "source" and "destination", and more...
+Using a Raspberry Pi 4 as a router with `iptables`. With `iptables` we need to know more about what we are doing. `ufw` is great, it works as a layer on top of `iptables` for easy management. However, you will not learn the real "thing", the network flow details, the beauty of "source" and "destination", and more...
 
-So, I want to learn more, therefore I went on to learn the details of `iptables` and source destination IPs, NAT (MASQUERADE), source and destination ports, states...
+So, I want to learn more, therefore I went on to learn the details of `iptables`, source and destination IPs, NAT (MASQUERADE), source and destination ports, states...
+
+> [!NOTE]
+> Update, December 2026: this post was written for Raspberry Pi OS Bullseye or earlier. Since Bookworm (October 2023), the boot files are in `/boot/firmware/` (for example `/boot/firmware/cmdline.txt`), and NetworkManager replaces `dhcpcd`, so set static IPs and metrics with `nmcli` or `nmtui` instead of `/etc/dhcpcd.conf`.
 
 ## the raspberry pi 4 basics
 
@@ -22,6 +26,10 @@ apt update && apt upgrade -y
 
 apt autoremove -y
 
+## to save and restore the rules in /etc/iptables/ at boot
+
+apt install iptables-persistent
+
 ## useful
 
 apt install dnsutils
@@ -29,7 +37,7 @@ apt install dnsutils
 
 ### raspberry pi 4 disable `ipv6` at boot
 
-`vim /boot/cmdline.txt` and add `ipv6.disable=1` to the end of the line
+`vim /boot/cmdline.txt` and add `ipv6.disable=1` to the end of the line (the file must stay as one single line)
 
 example
 
@@ -38,7 +46,7 @@ console=tty1 root=PARTUUID=xxxxXXxx-xx rootfstype=ext4 fsck.repair=yes rootwait 
 ```
 
 
-### raspberry pi 4 enable `IPv4` forward and disable `IPv6`
+### raspberry pi 4 enable `IPv4` forwarding and disable `IPv6`
 
 * cat `/etc/sysctl.d/local.conf`
 
@@ -65,15 +73,16 @@ net.ipv6.conf.lo.disable_ipv6 = 1
 ##
 
 ## reset iptables
+## set the default policies first, so that flushing the rules cannot lock you out of SSH
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
 iptables -F
 iptables -X
 iptables -t nat -F
 iptables -t nat -X
 iptables -t mangle -F
 iptables -t mangle -X
-iptables -P INPUT ACCEPT
-iptables -P OUTPUT ACCEPT
-iptables -P FORWARD ACCEPT
 
 ## enable forwarding packets
 iptables -A FORWARD -j ACCEPT
@@ -86,10 +95,10 @@ echo "your gateway interface is : ${GATEWAY_INTERFACE}"
 SOURCE_SUBNET="192.168.0.0/24"
 iptables -t nat -s ${SOURCE_SUBNET} -I POSTROUTING -o ${GATEWAY_INTERFACE} -j MASQUERADE
 
-## other good sources with details info
+## other good sources with detailed info
 # - https://raspberrytips.com/raspberry-pi-firewall/
 # - https://www.packetswitch.co.uk/raspberry/
-## - enabled established connections - this is not needed as the FORWARD is set to default ACCEPT
+## - enable established connections - this is not needed as the FORWARD is set to default ACCEPT
 #iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
 #iptables -A FORWARD -i eth0 -d ${SOURCE_SUBNET} -m state --state RELATED,ESTABLISHED -j ACCEPT
 #iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT
@@ -124,7 +133,7 @@ ip6tables-save | sudo tee /etc/iptables/rules.v6
 
 echo "
 
-useful command to check your NAT MASQUERADE is working
+useful command to check that your NAT MASQUERADE is working
 
 	\`iptables -t nat -L -nv\`
 
@@ -132,11 +141,14 @@ useful command to check your NAT MASQUERADE is working
 
 ```
 
+> [!IMPORTANT]
+> This script routes and NATs, it does not filter: `INPUT` and `FORWARD` accept everything. If the outside interface is on a network you do not trust, add rules to allow only established connections and what you need, then set those policies to `DROP`.
+
 ---
 
 ## raspberry pi 4 static IP, dhcp and gateway metrics
 
-* cat `/etc/dhcpcd.conf | egrep -v '^#|^$'`
+* `cat /etc/dhcpcd.conf | egrep -v '^#|^$'`
 
 ```bash
 hostname
@@ -160,7 +172,7 @@ static routers=192.168.0.1
 static domain_name_servers=94.140.14.15 94.140.15.16
 ```
 
-## raspberry pi 4 - verify the dns upstream servers
+## raspberry pi 4 - verify the upstream dns servers
 
 ```bash
 resolvconf -l

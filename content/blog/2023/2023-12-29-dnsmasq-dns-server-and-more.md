@@ -2,6 +2,7 @@
 title: "Linux dnsmasq options, dns-server and more"
 description: "Practical dnsmasq notes and options overview for lightweight DNS server setup and local network resolution management."
 date: 2023-12-29
+lastmod: 2026-12-25
 topics: [linux]
 tags: ["linux", "dns", "dnsmasq"]
 aliases:
@@ -11,7 +12,7 @@ aliases:
 
 Linux dnsmasq options, dns-server and more.
 
-More about dnsmasq in here - <https://en.wikipedia.org/wiki/Dnsmasq>
+More about dnsmasq here - <https://en.wikipedia.org/wiki/Dnsmasq>
 
 ---
 
@@ -24,12 +25,17 @@ Starting with an example of a DHCP pool definition for dnsmasq
  dhcp-option=3,192.168.100.20                                  # default-gateway
  dhcp-option=6,1.1.1.3,1.0.0.3                                 # dns
  dhcp-option=15,mylocalnetwork.local                           # local-domain
- dhcp-option=44,0.0.0.0                                        # netbios server. Disabling NetBIOS over TCP/IP can improve security by reducing the attack surface of a system. However, it may also impact the functionality of certain legacy applications and networked devices that rely on NetBIOS
+ dhcp-option=vendor:MSFT,1,2i                                  # tells Windows clients to disable NetBIOS over TCP/IP
 
 (...)
 ```
 
-and with the command `dnsmasq --help dhcp` you get the below output, which shows what options are available and what they are.
+Disabling NetBIOS over TCP/IP can improve security by reducing the attack surface of a system. However, it may also impact the functionality of certain legacy applications and networked devices that rely on NetBIOS.
+
+> [!NOTE]
+> Correction, December 2026: this example used `dhcp-option=44,0.0.0.0` to disable NetBIOS. That does not disable it. Option 44 sets the NetBIOS name (WINS) server, and dnsmasq replaces `0.0.0.0` with its own address. Microsoft's vendor option 1 with value 2 is the one that [disables NetBIOS over TCP/IP](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/disable-netbios-tcp-ip-using-dhcp).
+
+And with the command `dnsmasq --help dhcp` you get the output below, which shows what options are available and what they are.
 
 ```bash
 Known DHCP options:

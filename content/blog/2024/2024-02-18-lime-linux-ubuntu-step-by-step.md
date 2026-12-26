@@ -2,6 +2,7 @@
 title: "LiME on Ubuntu: Live Memory Capture Step by Step"
 description: "Step-by-step LiME setup on Ubuntu for live memory acquisition, with command sequence and reference materials for forensics practice."
 date: 2024-02-18
+lastmod: 2026-12-25
 topics: [security]
 tags: ["linux", "forensics", "memory-dump", "lime", "memory"]
 aliases:
@@ -9,11 +10,11 @@ aliases:
   - "/linux/forensics/memory-dump/lime-linux-ubuntu-step-by-step/"
 ---
 
-[LiME](https://github.com/504ensicsLabs/LiME/) on Ubuntu Linux, live memory capture.
+[LiME](https://github.com/jtsylve/LiME) on Ubuntu Linux, live memory capture.
 
-sources and learning material:
+Sources and learning material:
 
-* <https://github.com/504ensicsLabs/LiME/>
+* <https://github.com/jtsylve/LiME>
 
 * <https://aws.amazon.com/solutions/implementations/automated-forensics-orchestrator-for-amazon-ec2/>
   * solution source code - <https://github.com/aws-solutions/automated-forensic-orchestrator-for-amazon-ec2>
@@ -25,12 +26,12 @@ sources and learning material:
 
 ## LiME step by step
 
-My adaptation for manually testing [LiME](https://github.com/504ensicsLabs/LiME/) in a step-by-step method.
+My adaptation for manually testing [LiME](https://github.com/jtsylve/LiME) in a step-by-step method.
 <!--more-->
-**USE AT YOUR RISK**
+**USE AT YOUR OWN RISK**
 
 ```bash
-## check if LiME is installed
+## unload LiME if it is already loaded
 
 if [[ `lsmod|grep lime|wc -l` -gt 0 ]] ; then
 	sudo rmmod lime.ko
@@ -56,8 +57,8 @@ installLimeApt() {
 	
 	cd /tmp && sudo rm -rf LiME
 	
-	git clone https://github.com/504ensicsLabs/LiME
-	# >> could not clone, so I copyed 1 file at a time <<
+	git clone https://github.com/jtsylve/LiME
+	# >> could not clone, so I copied 1 file at a time <<
 	
 	cd LiME/src
 	
@@ -76,6 +77,7 @@ installLimeApt() {
 sudo insmod $lime_path path=tcp:4444 format=lime localhostonly=1 &
 
 # confirm the LiME kernel module is "listening" on port 4444
+# (netstat needs the net-tools package; alternative: sudo ss -tlnp | grep 4444)
 netstat -patnl | grep 4444
 
 #sleep 120

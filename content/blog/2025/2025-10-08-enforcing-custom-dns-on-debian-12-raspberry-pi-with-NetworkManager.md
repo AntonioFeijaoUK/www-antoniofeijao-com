@@ -2,7 +2,7 @@
 title: "Enforcing Custom DNS on Debian 12 Raspberry Pi with NetworkManager"
 description: "How to enforce persistent custom DNS on Debian 12 Raspberry Pi with NetworkManager, ignore DHCP DNS injection, and apply stable NextDNS settings across interfaces."
 date: 2025-10-08
-lastmod: 2025-10-08
+lastmod: 2026-12-25
 topics: [raspberry-pi]
 tags: ["linux", "raspberry-pi", "dns", "networkmanager", "nextdns"]
 aliases:
@@ -43,7 +43,9 @@ nameserver <internal_IP>
 
 Attempts to configure DNS via `/etc/dhcp/dhclient.conf` or a `99-dns.conf` global file were ineffective because:
 
-NetworkManager ignores unknown config sections such as `[global-dns]`.
+NetworkManager ignores global DNS settings unless they include a section for the default domain, `[global-dns-domain-*]`, with its `servers`. A `[global-dns]` section on its own does not set any DNS servers.
+
+NetworkManager uses its own internal DHCP client by default, which does not read `dhclient.conf`.
 
 DHCP can inject DNS unless explicitly disabled per connection.
 
@@ -73,10 +75,11 @@ nmcli connection modify "preconfigured" ipv4.dns "<MyNextDNS_IP2> <MyNextDNS_IP1
 
 DNS entries are specified in the order of preference.
 
+These settings cover IPv4 only. If your network also uses IPv6, the router can still advertise its own DNS servers, so set `ipv6.ignore-auto-dns yes` (and `ipv6.dns`, if you want IPv6 servers) on each connection too.
+
 ### 4. Reactivating Connections
 
-To apply the changes immediately:
-
+To apply the changes immediately (if you are connected over SSH, taking down the connection you are using cuts your session, so use `nmcli connection up` on its own for that one):
 
 ```bash
 nmcli connection down "Wired connection 1" && nmcli connection up "Wired connection 1"
@@ -96,7 +99,7 @@ nameserver <MyNextDNS_IP2>
 Any previously created global configuration files were removed:
 
 ```bash
-rm /etc/NetworkManager/conf.d/99-dns.conf
+sudo rm /etc/NetworkManager/conf.d/99-dns.conf
 sudo systemctl restart NetworkManager.service
 ```
 
@@ -116,13 +119,15 @@ This ensures no conflicts or duplicate entries appear, even with multiple active
 
 **Customisation**: Allows filtering, logging, and analytics per device or connection.
 
-By enforcing NextDNS servers on both Ethernet and Wi-Fi interfaces, the Raspberry Pi benefits from consistent, secure, and private DNS resolution, regardless of network changes or DHCP behaviour.
+By enforcing NextDNS servers on both Ethernet and Wi-Fi interfaces, the Raspberry Pi benefits from consistent, filtered DNS resolution, regardless of network changes or DHCP behaviour.
+
+Note that servers set this way are queried over plain, unencrypted DNS. Over IPv4, NextDNS also needs your public IP address [linked to your profile](https://help.nextdns.io/t/g9hmvan/what-is-linked-ip) to apply your settings. For encrypted queries, use DNS over TLS or DNS over HTTPS, for example with the NextDNS CLI.
 
 ### 7. Lessons Learned
 
 `Device-level` vs. `connection-level` DNS: Runtime-only vs. persistent configuration.
 
-Global config files in `/etc/NetworkManager/conf.d/` cannot enforce DNS unless they follow supported directives.
+Global config files in `/etc/NetworkManager/conf.d/` cannot enforce DNS unless they define a valid default domain (`[global-dns-domain-*]`).
 
 DHCP must be explicitly ignored to prevent unwanted DNS injection.
 
@@ -140,11 +145,11 @@ Ignore DHCP-provided DNS to enforce consistency.
 
 Verify `/etc/resolv.conf` after reactivating connections.
 
-This method ensures stable, private, and high-performance DNS resolution using NextDNS, regardless of interface changes or system reboots.
+This method ensures stable, filtered, and high-performance DNS resolution using NextDNS, regardless of interface changes or system reboots.
 
 ## References
 
-[NetworkManager](https://developer.gnome.org/NetworkManager/stable/)
+[NetworkManager](https://networkmanager.dev/docs/)
 
 [NextDNS Official Documentation](https://help.nextdns.io/)
 

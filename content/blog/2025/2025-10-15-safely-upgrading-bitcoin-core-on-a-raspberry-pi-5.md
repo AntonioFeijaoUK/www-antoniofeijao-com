@@ -2,7 +2,7 @@
 title: "Safely Upgrading Bitcoin Core on a Raspberry Pi 5 (v27.0 → v30.0)"
 description: "Step-by-step guide to upgrade Bitcoin Core on Raspberry Pi from v27.0 to v30.0 using GPG signature checks, SHA256 verification, secure install, and health validation."
 date: 2025-10-15
-lastmod: 2025-10-15
+lastmod: 2026-12-25
 topics: [bitcoin]
 tags: ["bitcoin", "raspberry-pi", "bitcoin-node"]
 aliases:
@@ -14,6 +14,9 @@ Maintaining a Bitcoin node is both a responsibility and a privilege.
 For security-conscious operators—particularly those running full nodes on Raspberry Pi—upgrading Bitcoin Core demands precision, verification, and adherence to cryptographic trust.  
 
 This concise guide outlines the **safe, auditable procedure** for upgrading your Bitcoin Core node while ensuring full operational integrity.
+
+> [!WARNING]
+> Update, December 2026: do not install v30.0 now. Versions 30.0 and 30.1 have a [wallet migration bug](https://bitcoincore.org/en/2026/01/05/wallet-migration-bug/) that, in rare cases, can delete wallet files, and their binaries were removed from bitcoincore.org. It was fixed in v30.2. Follow the same steps with the current release from the [download page](https://bitcoincore.org/en/download/), replacing `30.0` in the commands.
 
 ---
 
@@ -31,13 +34,14 @@ The guiding principle: *verify everything, trust nothing implicitly.*
 
 Before proceeding, ensure:
 - You are running a **64-bit Raspberry Pi OS**.
-- Your node is currently healthy (`bitcoin-cli getblockchaininfo` returns `"verificationprogress": >0.9999`).
+- Your node is currently healthy (`bitcoin-cli getblockchaininfo` returns a `"verificationprogress"` above 0.9999).
 - Adequate free space exists on the data partition.
 - You have administrative privileges (`sudo`).
+- `gpg` and `git` are installed (Step 3), and `jq` for the health checks (Step 6).
+- Any wallet on the node is backed up. From v30.0, legacy (Berkeley DB) wallets can no longer be loaded and must be migrated to descriptor wallets with the `migratewallet` RPC.
 
 Optional but recommended:
 - External SSD storage for the blockchain.
-- GPG installed and synchronised with the public keyservers.
 
 ---
 
@@ -55,7 +59,7 @@ Wait until the process fully terminates (`pgrep bitcoind` should return nothing)
 
 ## Step 2: Download the Official Release
 
-Retrieve the latest **ARM64** binaries from the official Bitcoin Core website:
+Retrieve the **ARM64** binaries from the official Bitcoin Core website:
 
 ```bash
 wget https://bitcoincore.org/bin/bitcoin-core-30.0/bitcoin-30.0-aarch64-linux-gnu.tar.gz
@@ -85,7 +89,9 @@ gpg --verify SHA256SUMS.asc
 sha256sum --ignore-missing --check SHA256SUMS
 ```
 
-Only proceed if verification reports **“Good signature”** and matching checksums.
+Only proceed if verification reports **“Good signature”** from builders you trust, and the checksum line for your download ends in `OK`.
+
+GPG also warns that the keys are not certified with a trusted signature. That is expected until you check the key fingerprints yourself and mark them as trusted.
 
 References:  
 - [Bitcoin Core Linux verification instructions](https://bitcoincore.org/en/download/)  
@@ -107,7 +113,7 @@ Install securely into `/usr/local/bin`:
 sudo install -m 0755 -o root -g root -t /usr/local/bin bitcoin-30.0/bin/*
 ```
 
-This ensures correct ownership, permissions, and atomic replacement—preferred over a simple `cp`.
+This sets the correct ownership and permissions in one step, and replaces the old files instead of writing over them, so it is preferable to a simple `cp`.
 
 ---
 
@@ -119,16 +125,19 @@ Start the daemon:
 bitcoind -daemon
 ```
 
-Confirm the node version:
+Confirm the installed version:
 
 ```bash
 bitcoin-cli --version
 ```
 
-Expected output:
+The first line should be:
+
 ```
-Bitcoin Core version v30.0
+Bitcoin Core RPC client version v30.0.0
 ```
+
+This is the version of the client binary. To confirm the version of the running node, check `subversion` in the output of `bitcoin-cli getnetworkinfo`.
 
 ---
 

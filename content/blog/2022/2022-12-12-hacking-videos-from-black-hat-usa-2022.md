@@ -9,7 +9,7 @@ aliases:
   - "/hacking/blackhat/hacking-videos-from-black-hack-usa-2022-are-now-available-on-youtube/"
 ---
 
-Hacking videos from Black Hack USA 2022 are now available on YouTube.
+Hacking videos from Black Hat USA 2022 are now available on YouTube.
 
 Direct link to YouTube playlist here - <https://www.youtube.com/playlist?list=PLH15HpR5qRsVKcKwvIl-AzGfRqKyx--zq>
 

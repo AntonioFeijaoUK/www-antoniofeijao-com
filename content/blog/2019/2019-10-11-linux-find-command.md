@@ -13,7 +13,7 @@ Linux find command
 
 > [!WARNING]
 > Use the flag `-exec` with care.
-> Try the command find without the `-exec rm {} \;` to see which files are found,
+> Try the `find` command without the `-exec rm {} \;` first, to see which files are found.
 
 ```bash
 
