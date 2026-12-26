@@ -9,4 +9,13 @@ aliases:
   - "/aws/security/devsecops-in-your-company-dna/"
 ---
 
-DevSecOps in your company DNA ![AWS re:Invent slide, Improving your security DNA: code analysis, change management, compliance monitoring, threat investigation, vulnerability management and security training](/assets/images/devsecops-in-your-company-dna.webp)
+DevSecOps in your company DNA
+
+Six areas for improving your security DNA, from an AWS re:Invent 2017 slide:
+
+1. Code analysis
+2. Change management
+3. Compliance monitoring
+4. Threat investigation
+5. Vulnerability management
+6. Security training

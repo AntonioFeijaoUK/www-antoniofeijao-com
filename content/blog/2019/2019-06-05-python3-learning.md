@@ -50,8 +50,6 @@ After trying the basics, I set myself to practise on my commute or in my free ti
 
 I started by downloading the mobile app [SoloLearn](https://www.sololearn.com/) and practised while I was commuting. Some time later I completed the course, and hey! Actually, the final certificate feels like a good and well-deserved reward for completing the course.
 
-Here is mine [Antonio SoloLearn Python Certificate].
-
 ---
 
 ## Learn by doing and practise often

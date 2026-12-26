@@ -6,6 +6,7 @@ lastmod: 2026-12-25
 topics: [security]
 tags: ["crowdstrike", "cybersecurity", "threat-intelligence", "incident-response", "major-cyber-incidents", "chat-gpt"]
 ai_assisted: true
+draft: true # retired in December 2026, its addresses redirect to the topic page
 aliases:
   - "/blog/2024/07/31/crowdstrike-leading-cybersecurity-through-major-contributions/"
   - "/crowdstrike/cybersecurity/threat-intelligence/crowdstrike---leading-cybersecurity-through-major-incidents/"

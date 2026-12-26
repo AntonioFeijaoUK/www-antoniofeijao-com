@@ -22,7 +22,7 @@ Why not, right?
 What I used:
 
 * 1x Raspberry Pi 3b+ with power supply
-* 1x Pack of 50 addressable RGB LEDs from Amazon - (LINKS)[LINKS]
+* 1x Pack of 50 addressable RGB LEDs from Amazon
 * 1x Power supply 5V for the Raspberry Pi
 * 1x Power supply 5V for the LEDs
 * 1x breadboard with a couple of electric cables

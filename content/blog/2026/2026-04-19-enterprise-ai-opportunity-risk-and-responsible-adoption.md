@@ -1596,7 +1596,7 @@ OWASP, the Open Worldwide Application Security Project, publishes widely used se
 
 ![OWASP Top 10 for Agentic Applications 2026 risk overview](/assets/images/blog/enterprise-ai-owasp-top-10-agentic-risk.webp)
 
-*Based on the OWASP Top 10 for Agentic Applications 2026, OWASP GenAI Security Project.*
+*Adapted from the [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), OWASP GenAI Security Project.*
 
 ### Prompt injection
 
@@ -2591,6 +2591,8 @@ The goal is not to fear AI or blindly accelerate with it, but to understand it w
 Use AI responsibly. Keep learning. Protect the data, the work, and the people doing it.
 
 ![Cinematic enterprise AI iceberg infographic showing a small AI 101 tip above the waterline and a vast underwater foundation of governance, security, responsible adoption, agentic AI, data protection, evaluation, and operational risk concepts extending beyond the frame](/assets/images/blog/enterprise-ai-final-iceberg-deeper-foundations.webp)
+
+*Many of the illustrations in this article were created with AI tools.*
 
 Happy learning,  
 [Antonio Feijao UK](https://www.antoniofeijao.com/)
