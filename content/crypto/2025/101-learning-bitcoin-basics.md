@@ -1,6 +1,6 @@
 ---
 title: "Bitcoin Basics and Advanced Node Operations"
-description: "Introductory Bitcoin learning notes."
+description: "Bitcoin keys, addresses and transactions, running a Bitcoin Core node safely, offline signing, and how tokens work on a blockchain."
 date: 2025-03-01
 lastmod: 2026-12-27
 aliases:

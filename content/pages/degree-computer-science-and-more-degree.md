@@ -210,7 +210,7 @@ ai_assisted: true
   - Sensor Networks
   - Communication Protocols (e.g., MQTT, CoAP)
   - Reference: ["Architecting the Internet of Things" by Dieter Uckelmann et al.](https://www.springer.com/gp/book/9783642191565)
-  - **YouTube:** [Introduction to IoT](https://www.youtube.com/watch?v=QSIPNhOiMoE) by Simply Explained
+  - **YouTube:** [Introduction to IoT](https://www.youtube.com/watch?v=QSIPNhOiMoE)
   - **Pluralsight:** [IoT Networking Fundamentals](https://www.pluralsight.com/courses/iot-networking-fundamentals)
   - **O'Reilly:** [IoT Architecture](https://learning.oreilly.com/videos/iot-architecture/9780134455730/)
 
@@ -248,7 +248,7 @@ ai_assisted: true
   - Quantum Supremacy and Computing Power
   - Quantum Cryptography
   - Reference: ["Quantum Computing for Computer Scientists" by Noson S. Yanofsky and Mirco A. Mannucci](https://www.cambridge.org/core/books/quantum-computing-for-computer-scientists/1E9B38B601C183C2379BA06A47306D82)
-  - **YouTube:** [Quantum Computing Concepts](https://www.youtube.com/watch?v=QuR969uMICM) by Qiskit
+  - **YouTube:** [Quantum Computing Concepts](https://www.youtube.com/watch?v=QuR969uMICM)
   - **Pluralsight:** [Introduction to Quantum Computing](https://www.pluralsight.com/courses/quantum-computing-introduction)
   - **O'Reilly:** [Quantum Computing for Developers](https://learning.oreilly.com/videos/quantum-computing-for/9780134833606/)
 

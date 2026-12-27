@@ -58,8 +58,6 @@ Follow the below links into Wikipedia to learn more about:
 
 > A human being is part of a whole called by us “Universe.”
 
-> The important thing is to not stop questioning. Curiosity has its own reason for existing.
-
 > A question that sometimes drives me hazy — am I or are the others crazy?
 >
 > *Attributed to Einstein; no original source is known.*

@@ -1,6 +1,6 @@
 ---
 title: "Bitcoin Puzzle Transaction: 32 BTC Challenge"
-description: "In 2015, in order to show the hugeness of the private key space (or maybe just for fun), someone created a 'puzzle' where he chose keys in a certain smaller space and sent increasing amounts to each of those keys"
+description: "The 2015 Bitcoin puzzle transaction: prizes locked behind private keys of increasing size, what has been solved, and the original description."
 date: 2017-01-01
 lastmod: 2026-12-27
 aliases:

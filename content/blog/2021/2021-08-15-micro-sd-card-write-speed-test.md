@@ -63,7 +63,7 @@ EOF
 `sudo diskutil eject /dev/rdisk4`
 
 
-### micro-sd card write speed results
+## micro-sd card write speed results
 
 sd-card - SanDisk Extreme 32 GB, V30, [3] A1  
 1874853888 bytes transferred in 26.577356 secs (70543281 bytes/sec) - 70.54 MB/sec  
