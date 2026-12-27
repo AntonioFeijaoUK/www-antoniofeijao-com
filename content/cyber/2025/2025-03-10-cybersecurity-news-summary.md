@@ -1,8 +1,8 @@
 ---
 title: "Cybersecurity news summary: 10 March 2025"
-description: "Cybersecurity news summary for 10 March 2025 covering Exchange zero-day risk, MFA-targeted phishing, open-source supply chain threats, and recommended mitigation steps."
+description: "Unverified AI output, see the correction note. Cybersecurity news summary for 10 March 2025 covering Exchange zero-day risk, MFA-targeted phishing, open-source supply chain threats, and recommended mitigation steps."
 date: 2025-03-10
-lastmod: 2025-03-10
+lastmod: 2026-12-27
 tags: ["cybernews", "ai-generated", "cybernewssummary2025", "cybernewssummary2025-03-10", "summary"]
 slug: "2025-03-10-cybersecurity-news-summary"
 ai_assisted: true
@@ -10,6 +10,9 @@ aliases:
   - "/cyber/2025/2025-03-10-cybersecurity-news-summary/"
   - "/news/2025-03-10-cybersecurity-news-summary/"
 ---
+
+> [!NOTE]
+> Correction, December 2026: the stories below could not be traced to real incidents. [CVE-2025-1234](https://www.cve.org/CVERecord?id=CVE-2025-1234) is a rejected CVE number, not an Exchange Server flaw. [CVE-2025-2345](https://www.cve.org/CVERecord?id=CVE-2025-2345) is a flaw in IROAD dash cams, not in an npm package. No public record of the "Node-Purger" package or of update KB5008799 for Exchange was found. The file hash is a made-up pattern, so do not use it as an indicator of compromise. Treat this page as an example of an AI model inventing news, not as threat intelligence.
 
 ## **Top Stories**
 

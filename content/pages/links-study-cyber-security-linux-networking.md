@@ -4,13 +4,13 @@ description: "Links to study material for cyber security, Linux, AWS and network
 tags: ["study", "cyber-security", "security", "training"]
 ---
 
-Webpage with links to study material and other websites. Links study cyber security linux networking.
+Links to study material and other websites for cyber security, Linux and networking.
 
 Remember to `learn by doing` - <https://www.iberdrola.com/talent/learning-by-doing>
 
 
 
-## website with study material
+## Websites with study material
 
 <https://tcm-sec.com/>
 
@@ -74,12 +74,12 @@ Remember to `learn by doing` - <https://www.iberdrola.com/talent/learning-by-doi
 
 <https://sabsa.org/>
 
-<https://www.globalknowledge.com/en-gb/certifications/certification-training/ec-council/ecsa>
+<https://www.globalknowledge.com/en-gb/certifications/certification-training/ec-council/ecsa> - `ECSA` is retired; EC-Council replaced it with [CPENT](https://www.eccouncil.org/train-certify/cpent/)
 
 <https://www.ecsa-eu.org/>
 
 
-futurelearn
+FutureLearn
 
 <https://www.futurelearn.com/courses/introduction-to-cyber-security/23/steps/1092338>
 
@@ -88,7 +88,7 @@ futurelearn
 <https://www.futurelearn.com/courses/identity-and-access-management-part-1>
 
 
-tryjackme
+TryHackMe
 
 <https://tryhackme.com/why-subscribe>
 

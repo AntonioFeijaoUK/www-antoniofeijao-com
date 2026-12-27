@@ -4,7 +4,7 @@ description: "Cyber security topics of interest, collected for further study."
 tags: ["aws", "cyber", "security", "study"]
 ---
 
-```python
+```text
 AUX Modules
 Active Info Gathering
 Additional Payloads
@@ -114,7 +114,7 @@ Port Fun
 Port Scanning
 Porting Exploits
 Post Exploitation
-Powershell Transfers
+PowerShell Transfers
 Privilege Escalation
 Proxy Chains
 Python Port
@@ -129,7 +129,7 @@ SMB Modules
 SMB NSE Scripts
 SMTP Enumeration
 SNMP Enumeration
-SNMP MiB
+SNMP MIB
 SNMP Modules
 SNMPWalk
 SQL Injection
@@ -161,7 +161,7 @@ Vulnerability Scanning
 Vulnerable Code
 
 WCE
-WEBDAV Modules
+WebDAV Modules
 Web Application Attacks
 Welcome
 Windows BO Example

@@ -2,6 +2,7 @@
 title: "High-Impact Computer Science Curriculum: AI, Cybersecurity, IoT and Quantum"
 description: "A prioritised self-study curriculum covering programming, computer science, AI, cybersecurity, IoT and quantum computing."
 tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybersecurity", "machine-learning"]
+ai_assisted: true
 ---
 
 **DISCLAIMER**
@@ -25,7 +26,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
   - Inheritance and Polymorphism
   - Design Patterns
   - Reference: ["Design Patterns: Elements of Reusable Object-Oriented Software" by Erich Gamma et al.](https://www.oreilly.com/library/view/design-patterns-elements/0201633612/)
-  - **YouTube:** [Object-Oriented Programming in Java - Full Course](https://www.youtube.com/watch?v=grEKMHGYyns) by freeCodeCamp.org
+  - **YouTube:** [Learn Java 8 - Full Tutorial for Beginners](https://www.youtube.com/watch?v=grEKMHGYyns) by freeCodeCamp.org
   - **Pluralsight:** [Object-Oriented Programming Fundamentals in C#](https://www.pluralsight.com/courses/csharp-object-oriented-programming-fundamentals)
   - **O'Reilly:** [Design Patterns in Python](https://learning.oreilly.com/videos/design-patterns-in/9780137675046/)
 
@@ -74,7 +75,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
     - Convolutional Neural Networks (CNNs)
     - Recurrent Neural Networks (RNNs)
   - Reference: ["Pattern Recognition and Machine Learning" by Christopher Bishop](https://www.springer.com/gp/book/9780387310732)
-  - **YouTube:** [Machine Learning Crash Course](https://www.youtube.com/watch?v=Gv9_4yMHFhI) by Google Developers
+  - **YouTube:** [A Gentle Introduction to Machine Learning](https://www.youtube.com/watch?v=Gv9_4yMHFhI) by StatQuest with Josh Starmer
   - **Pluralsight:** [Introduction to Machine Learning](https://www.pluralsight.com/courses/introduction-machine-learning)
   - **O'Reilly:** [Deep Learning: A Practitioner's Approach](https://learning.oreilly.com/library/view/deep-learning-a/9781491924573/)
   - **A Cloud Guru:** [Machine Learning with AWS](https://learn.acloud.guru/course/intro-to-machine-learning/details)
@@ -83,7 +84,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
 
   - Ethical Considerations in AI
   - Fairness and Transparency
-  - Reference: ["Weapons of Math Destruction" by Cathy O'Neil](https://weapons-of-math-destruction.pubpub.org/)
+  - Reference: ["Weapons of Math Destruction" by Cathy O'Neil](https://www.penguinrandomhouse.com/books/241363/weapons-of-math-destruction-by-cathy-oneil/)
   - **YouTube:** [Ethics of AI](https://www.youtube.com/watch?v=_pejxVAGeSU) by MIT OpenCourseWare
   - **Pluralsight:** [Artificial Intelligence Ethics: Bias and Transparency](https://www.pluralsight.com/courses/ai-ethics-bias-transparency)
   - **O'Reilly:** [Ethical Data Science](https://learning.oreilly.com/library/view/ethical-data-science/9781617295739/)
@@ -123,7 +124,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
 
   - Firewalls and Intrusion Detection Systems
   - Virtual Private Networks (VPNs)
-  - Reference: ["Network Security Essentials" by William Stallings](https://www.pearson.com/store/p/network-security-essentials-applications-and-standards/P100002083373/9780134444284)
+  - Reference: ["Network Security Essentials" by William Stallings](https://www.pearson.com/en-us/subject-catalog/p/network-security-essentials-applications-and-standards/P200000003333/9780134527338)
   - **YouTube:** [Network Security Tutorial for Beginners](https://www.youtube.com/watch?v=q6X7pdNCuzk) by Simplilearn
   - **Pluralsight:** [Introduction to Network Security](https://www.pluralsight.com/courses/network-security-introduction)
   - **O'Reilly:** [Network Security Architectures](https://learning.oreilly.com/videos/network-security-architectures/9780134878935/)
@@ -174,7 +175,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
 
   - Forensic Tools and Techniques
   - Legal and Ethical Considerations
-  - Reference: ["Digital Forensics and Cyber Crime" by Joshua I. James](https://www.springer.com/gp/book/9783319961479)
+  - Reference: ["Digital Forensics and Cyber Crime" edited by Joshua I. James and Frank Breitinger](https://link.springer.com/book/10.1007/978-3-319-25512-5)
   - **YouTube:** [Digital Forensics Fundamentals](https://www.youtube.com/watch?v=dLmgYgVYDWw) by Computerphile
   - **Pluralsight:** [Computer Forensics: Incident Response Essentials](https://www.pluralsight.com/courses/computer-forensics-incident-response-essentials)
   - **O'Reilly:** [Digital Forensics Basics](https://learning.oreilly.com/videos/digital-forensics-essentials/9780134684642/)
@@ -299,7 +300,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
 
 **LeetCode**
 
-   - Great for practicing algorithms and data structures through coding challenges.
+   - Great for practising algorithms and data structures through coding challenges.
    - [LeetCode](https://leetcode.com/)
 
 **HackerRank**
@@ -364,7 +365,7 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
 
 **Google Professional Cloud Architect**
 
-   - An expert certification that focuses on enabling organizations to leverage Google Cloud technologies.
+   - An expert certification that focuses on enabling organisations to leverage Google Cloud technologies.
    - [Google Professional Cloud Architect](https://cloud.google.com/certification/cloud-architect)
 
 **Certified Kubernetes Administrator (CKA)**
@@ -374,28 +375,28 @@ tags: ["computer-science-degree-and-more", "computer-science", "degree", "cybers
 
 **AWS Certified Advanced Networking – Specialty**
 
-   - Specialised certification focused on designing and maintaining network architecture for AWS services, with advanced skills in hybrid IT networking.
+   - Specialised certification focused on designing and maintaining network architecture for AWS services, with advanced skills in hybrid IT networking. The last day to take this exam is 31 December 2026.
    - [AWS Certified Advanced Networking – Specialty](https://aws.amazon.com/certification/certified-advanced-networking-specialty/)
 
 **AWS Certified Security – Specialty**
 
-    - Specialised certification focused on advanced cloud security practices, including data protection, encryption, and identity management.
-    - [AWS Certified Security – Specialty](https://aws.amazon.com/certification/certified-security-specialty/)
+   - Specialised certification focused on advanced cloud security practices, including data protection, encryption, and identity management.
+   - [AWS Certified Security – Specialty](https://aws.amazon.com/certification/certified-security-specialty/)
 
 **AWS Certified Machine Learning – Specialty**
 
-    - Focuses on developing, deploying, and managing machine learning models on AWS, tailored for data scientists and developers.
-    - [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)
+   - Focuses on developing, deploying, and managing machine learning models on AWS, tailored for data scientists and developers. Retired: the last exam date was 31 March 2026.
+   - [AWS Certified Machine Learning – Specialty](https://aws.amazon.com/certification/certified-machine-learning-specialty/)
 
 **AWS Certified Database – Specialty**
 
-    - Designed for those with expertise in database solutions, including design, migration, deployment, and management on AWS.
-    - [AWS Certified Database – Specialty](https://aws.amazon.com/certification/certified-database-specialty/)
+   - Designed for those with expertise in database solutions, including design, migration, deployment, and management on AWS. Retired in April 2024.
+   - [AWS Certified Database – Specialty](https://aws.amazon.com/certification/certified-database-specialty/)
 
 **AWS Certified Data Analytics – Specialty**
 
-    - Validates skills in designing and managing AWS solutions that provide valuable insights from data, with a focus on analytics.
-    - [AWS Certified Data Analytics – Specialty](https://aws.amazon.com/certification/certified-data-analytics-specialty/)
+   - Validates skills in designing and managing AWS solutions that provide valuable insights from data, with a focus on analytics. Retired in April 2024.
+   - [AWS Certified Data Analytics – Specialty](https://aws.amazon.com/certification/certified-data-analytics-specialty/)
 
 
 ---

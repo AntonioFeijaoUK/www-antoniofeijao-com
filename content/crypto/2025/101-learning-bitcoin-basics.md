@@ -2,6 +2,7 @@
 title: "Bitcoin Basics and Advanced Node Operations"
 description: "Introductory Bitcoin learning notes."
 date: 2025-03-01
+lastmod: 2026-12-27
 aliases:
   - "/crypto/2025/101-learning-bitcoin-basics/"
 ---
@@ -14,9 +15,9 @@ Each section includes links to reliable sources for further reading.
 
 ## 1. Bitcoin Fundamentals
 
-### 1.1. Decentralized Digital Currency
+### 1.1. Decentralised Digital Currency
 
-- **Blockchain & Decentralization:**  
+- **Blockchain & Decentralisation:**  
   Bitcoin operates on a distributed ledger (blockchain) where each block contains a list of transactions. Every node in the network verifies these transactions independently.
   
 - **Peer-to-Peer (P2P) Network:**  
@@ -28,11 +29,11 @@ Each section includes links to reliable sources for further reading.
 - **Private and Public Keys:**  
   - A **private key** is a large random number kept secret—similar to an SSH private key.
   - A **public key** is derived from the private key using elliptic curve multiplication (specifically the secp256k1 curve).
-  - A **Bitcoin address** is produced by hashing the public key (using SHA-256 followed by RIPEMD-160), then encoding it in Base58Check.
+  - A legacy **Bitcoin address** (P2PKH, starting with `1`) is produced by hashing the public key (using SHA-256 followed by RIPEMD-160), then encoding it in Base58Check. Newer SegWit and Taproot addresses (starting with `bc1`) use Bech32 or Bech32m encoding instead.
 
 - **Digital Signatures:**  
   Transactions are signed using the private key; the signature is verified with the public key, ensuring authenticity and integrity.  
-  *Learn more at [Bitcoin.org – Cryptography](https://bitcoin.org/en/developer-guide#cryptography).*
+  *Learn more at [Bitcoin Developer Guide – Transactions](https://developer.bitcoin.org/devguide/transactions.html).*
 
 ---
 
@@ -56,7 +57,7 @@ sk = ecdsa.SigningKey.from_string(private_key, curve=ecdsa.SECP256k1)
 vk = sk.get_verifying_key()
 public_key = b'\x04' + vk.to_string()  # Uncompressed public key format
 
-# Generate Bitcoin address
+# Generate a legacy (P2PKH) Bitcoin address
 sha256_bpk = hashlib.sha256(public_key).digest()
 ripemd160_bpk = hashlib.new('ripemd160', sha256_bpk).digest()
 network_byte = b'\x00' + ripemd160_bpk  # 0x00 is the version byte for mainnet
@@ -65,7 +66,10 @@ binary_address = network_byte + checksum
 address = base58.b58encode(binary_address)
 print("Bitcoin Address:", address.decode())
 ```
-*This script demonstrates key generation and address creation. Use it as a basis for developing your own non-custodial wallet.*
+*This script demonstrates key generation and address creation.*
+
+> [!WARNING]
+> This is for learning only. The script never saves the private key, so any bitcoin sent to the address it prints is lost for good. The [`ecdsa` library](https://github.com/tlsfuzzer/python-ecdsa#security) also says that it should not be used in production. For real funds, use a well-reviewed wallet or a hardware wallet, keep an offline backup of the seed phrase, and never share it or type it into a website.
 
 ---
 
@@ -79,7 +83,7 @@ print("Bitcoin Address:", address.decode())
 - **Benefits:**
   - **Autonomy:** Independent verification of transactions and blocks.
   - **Privacy & Security:** No reliance on third-party services to query transaction data.
-  - **Network Health:** Contributes to the decentralization and resilience of the network.
+  - **Network Health:** Contributes to the decentralisation and resilience of the network.
 
 ### 3.2. Setting Up Bitcoin Core on Linux
 
@@ -93,14 +97,22 @@ print("Bitcoin Address:", address.decode())
 #### Installation Steps
 
 1. **Download & Verify Bitcoin Core:**  
-   Get the latest release from the [Bitcoin Core official website](https://bitcoincore.org/en/download/). Verify the signature for authenticity.
+   Get the latest release from the [Bitcoin Core official website](https://bitcoincore.org/en/download/). Verify the signature for authenticity, using [builder keys](https://github.com/bitcoin-core/guix.sigs/tree/main/builder-keys) that you have imported and trust:
+
+   ```bash
+   gpg --verify SHA256SUMS.asc SHA256SUMS
+   sha256sum --ignore-missing --check SHA256SUMS
+   ```
 
 2. **Install Bitcoin Core:**  
 
+   Only continue if both checks pass. Replace `<version>` with the release that you downloaded:
+
    ```bash
-   sudo apt-get update
-   sudo apt-get install bitcoin-core
+   tar -xzf bitcoin-<version>-x86_64-linux-gnu.tar.gz
+   sudo install -m 0755 -o root -g root -t /usr/local/bin bitcoin-<version>/bin/*
    ```
+
 3. **Configure Your Node:**  
 
    Create or edit `~/.bitcoin/bitcoin.conf` (see next section for details).
@@ -110,7 +122,7 @@ print("Bitcoin Address:", address.decode())
    ```bash
    bitcoind -daemon
    ```
-   Verify synchronization:
+   Verify synchronisation:
    ```bash
    bitcoin-cli getblockchaininfo
    ```
@@ -127,14 +139,12 @@ print("Bitcoin Address:", address.decode())
 server=1
 daemon=1
 txindex=1
-rpcuser=yourusername
-rpcpassword=yoursecurepassword
 rpcallowip=127.0.0.1
 rpcport=8332
 ```
 
-- **`rpcuser` and `rpcpassword`**: Used for authentication when querying your node via `bitcoin-cli` or external applications.
-- **`txindex=1`**: Enables full transaction indexing, allowing faster queries.
+- **RPC authentication**: By default, `bitcoin-cli` run by the same user authenticates with a `.cookie` file that the node creates at each start, so no password is needed. For external applications, generate an `rpcauth=` line with the [`rpcauth.py` script](https://github.com/bitcoin/bitcoin/tree/master/share/rpcauth). Avoid `rpcuser` and `rpcpassword`, which store the password in plain text. Never expose the RPC port to the internet.
+- **`txindex=1`**: Maintains an index of all transactions, so that `getrawtransaction` can look up any of them. It needs extra disk space and does not work with a pruned node.
 
 *For more, refer to the [Bitcoin Core Configuration Documentation](https://bitcoincore.org/en/doc/).*
 
@@ -144,16 +154,21 @@ rpcport=8332
 
 ### 5.1. Offline Signing Workflow
 
+> [!WARNING]
+> Practise on `signet` first. In a raw transaction, any input value that you do not send to an output, including your own change address, is paid to miners as the fee. A private key typed on the command line can also stay in the shell history. For real funds, prefer the PSBT workflow in the [Bitcoin Core offline signing tutorial](https://github.com/bitcoin/bitcoin/blob/master/doc/offline-signing-tutorial.md), which keeps the keys in an encrypted offline wallet.
+
 1. **Create a Raw Transaction (Online):**
 
    ```bash
-   bitcoin-cli createrawtransaction '[{"txid":"<UTXO_txid>", "vout":<index>}]' '{"<destination_address>":amount}'
+   bitcoin-cli createrawtransaction '[{"txid":"<UTXO_txid>", "vout":<index>}]' '{"<destination_address>":<amount>, "<your_change_address>":<change_amount>}'
    ```
 
 2. **Sign the Transaction (Offline):**
 
+   The offline machine cannot look up the UTXO, so give it the details of the output being spent:
+
    ```bash
-   bitcoin-cli signrawtransactionwithkey <unsigned_tx_hex> '["<your_private_key>"]'
+   bitcoin-cli signrawtransactionwithkey <unsigned_tx_hex> '["<your_private_key>"]' '[{"txid":"<UTXO_txid>", "vout":<index>, "scriptPubKey":"<scriptPubKey_hex>", "amount":<UTXO_amount>}]'
    ```
 
 3. **Broadcast the Signed Transaction (Online):**
@@ -174,13 +189,13 @@ rpcport=8332
 ### 6.2. Tokens via Additional Protocols
 
 - **Colored Coins & Omni Layer:**  
-  Protocols like Colored Coins and Omni Layer allow extra data (metadata) to be embedded in Bitcoin transactions, “coloring” some satoshis to represent other assets.  
+  Protocols like Colored Coins and Omni Layer allow extra data (metadata) to be embedded in Bitcoin transactions. Colored Coins “colours” some satoshis to represent other assets, while Omni Layer records token transfers in the embedded data, usually in an `OP_RETURN` output.  
   *More details: [Omni Layer Specification](https://github.com/OmniLayer/spec).*
 
 ### 6.3. Multi-Token Blockchains
 
 - **Ethereum Example:**  
-  Blockchains with smart contracts (e.g., Ethereum) natively support multiple tokens (ERC-20, ERC-721, etc.) on a single address.  
+  Blockchains with smart contracts (e.g., Ethereum) support multiple tokens (ERC-20, ERC-721, etc.) on a single address.  
   In these ecosystems, the address’s balance for various tokens is tracked by smart contracts rather than the blockchain protocol itself.
 
 *For more insight, check out the [Ethereum Whitepaper](https://ethereum.org/en/whitepaper/).*
@@ -190,7 +205,7 @@ rpcport=8332
 ## 7. Additional Resources
 
 - [Bitcoin.org – How Bitcoin Works](https://bitcoin.org/en/how-it-works)
-- [Bitcoin Developer Guide](https://bitcoin.org/en/developer-guide)
+- [Bitcoin Developer Guide](https://developer.bitcoin.org/devguide/)
 - [Bitcoin Core Documentation](https://bitcoincore.org/en/doc/)
 - [Omni Layer GitHub Repository](https://github.com/OmniLayer/spec)
 - [Ethereum Whitepaper](https://ethereum.org/en/whitepaper/)

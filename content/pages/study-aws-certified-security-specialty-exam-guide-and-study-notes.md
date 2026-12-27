@@ -4,7 +4,10 @@ description: "Study notes and exam guide links for the AWS Certified Security Sp
 tags: ["aws", "security", "specialty", "exam", "study", "page"]
 ---
 
-Antonio Feijao study's notes for the AWS Certified Security Specialty exam, re-certification in 2022.
+Antonio Feijao's study notes for the AWS Certified Security Specialty exam, re-certification in 2022.
+
+> [!NOTE]
+> Update, December 2026: these notes follow the original exam version, SCS-C01, which has been retired. The current version is SCS-C03, which replaced SCS-C02 in December 2025. Its domains are Detection 16%, Incident Response 14%, Infrastructure Security 18%, Identity and Access Management 20%, Data Protection 18%, and Security Foundations and Governance 14%. Study from the [SCS-C03 exam guide](https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html).
 
 Exam guide - <https://d1.awsstatic.com/training-and-certification/docs-security-spec/AWS-Certified-Security-Specialty_Exam-Guide.pdf>
 
@@ -27,7 +30,7 @@ Recommended AWS knowledge
 * Data retention
 
 
-### Summary of domains convered in the exam
+### Summary of domains covered in the exam (SCS-C01)
 
 * Domain 1: Incident Response 12%
 * Domain 2: Logging and Monitoring 20%
@@ -164,17 +167,17 @@ Recommended AWS knowledge
 
 ---
 
-## Key tools, technologies, and concepts might be covered on the exam
+## Key tools, technologies, and concepts that might be covered on the exam
 
 * AWS CLI
 * AWS SDK
 * AWS Management Console
 * Network analysis tools (packet capture and flow captures)
 * SSH/RDP
-* [Signature Version 4](https://docs.aws.amazon.com/general/latest/gr/signature-version-4.html)
+* [Signature Version 4](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)
 * TLS
 * Certificate management
-* Infrastructure as code (IaC) - [cloudformation](https://aws.amazon.com/cloudformation/)
+* Infrastructure as code (IaC) - [CloudFormation](https://aws.amazon.com/cloudformation/)
 
 ---
 
@@ -196,7 +199,7 @@ Recommended AWS knowledge
 * [Amazon Detective](https://aws.amazon.com/detective/)            - [FAQs](https://aws.amazon.com/detective/faqs/)
 * [AWS Firewall Manager](https://aws.amazon.com/firewall-manager/) - [FAQs](https://aws.amazon.com/firewall-manager/faqs/)
 * [AWS Network Firewall](https://aws.amazon.com/network-firewall/) - [FAQs](https://aws.amazon.com/network-firewall/faqs/)
-* [AWS Security Hub](https://aws.amazon.com/security-hub/)         - [FAQs](https://aws.amazon.com/security-hub/faqs/)
+* [AWS Security Hub](https://aws.amazon.com/security-hub/)         - [FAQs](https://aws.amazon.com/security-hub/faqs/) (the original service is now called Security Hub CSPM; since 2025, Security Hub is a newer, broader service)
 * [AWS Shield](https://aws.amazon.com/shield/)                     - [FAQs](https://aws.amazon.com/shield/faqs/)
 * [Amazon VPC](https://aws.amazon.com/vpc/)                        - [FAQs](https://aws.amazon.com/vpc/faqs/)
   * [VPC flow-logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html)
@@ -216,15 +219,15 @@ Recommended AWS knowledge
 * [Amazon Inspector](https://aws.amazon.com/inspector/)                        - [FAQs](https://aws.amazon.com/inspector/faqs/)              - [SDK](https://docs.aws.amazon.com/en_us/AWSJavaScriptSDK/v3/latest/clients/client-inspector2/enums/severity.html)
 * [AWS Key Management Service (AWS KMS)](https://aws.amazon.com/kms/)          - [FAQs](https://aws.amazon.com/kms/faqs/)
 * [Amazon Macie](https://aws.amazon.com/macie/)                                - [FAQs](https://aws.amazon.com/macie/faq/)
-* [AWS Single Sign-On](https://aws.amazon.com/single-sign-on/)                 - [FAQs](https://aws.amazon.com/single-sign-on/faqs/)
+* [AWS IAM Identity Center](https://aws.amazon.com/iam/identity-center/)       - [FAQs](https://aws.amazon.com/iam/identity-center/faqs/) (called AWS Single Sign-On until July 2022)
 
 
 (...)
 
-### Others services worth metion...
+### Other services worth a mention...
 
 * [Amazon Route 53](https://aws.amazon.com/route53/)
-* [Cloudfront](https://aws.amazon.com/cloudfront/)
+* [CloudFront](https://aws.amazon.com/cloudfront/)
 * [Elastic Load Balancing](https://aws.amazon.com/elasticloadbalancing/)
 * [Amazon API Gateway](https://aws.amazon.com/api-gateway/)
 * [Amazon EC2 Auto Scaling](https://aws.amazon.com/ec2/autoscaling/)

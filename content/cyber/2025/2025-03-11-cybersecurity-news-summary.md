@@ -1,8 +1,8 @@
 ---
 title: "Cybersecurity news summary: 11 March 2025"
-description: "Cybersecurity news summary for 11 March 2025 covering supply chain attacks, ransomware trends, zero-day exploitation, phishing patterns, and key defensive actions."
+description: "Unverified AI output, see the correction note. Cybersecurity news summary for 11 March 2025 covering supply chain attacks, ransomware trends, zero-day exploitation, phishing patterns, and key defensive actions."
 date: 2025-03-11
-lastmod: 2025-03-11
+lastmod: 2026-12-27
 tags: ["cybernews", "ai-generated", "cybernewssummary2025", "cybernewssummary2025-03-11", "summary"]
 slug: "2025-03-11-cybersecurity-news-summary"
 ai_assisted: true
@@ -10,6 +10,9 @@ aliases:
   - "/cyber/2025/2025-03-11-cybersecurity-news-summary/"
   - "/news/2025-03-11-cybersecurity-news-summary/"
 ---
+
+> [!NOTE]
+> Correction, December 2026: the stories below could not be traced to real incidents, and the closing statement that the details were verified is wrong. [CVE-2025-0987](https://www.cve.org/CVERecord?id=CVE-2025-0987) is a flaw in CVLand, not Apache Tomcat. [CVE-2025-1156](https://www.cve.org/CVERecord?id=CVE-2025-1156) is a flaw in Pix Software Vivaz, not in npm packages. The file hashes are made-up patterns and the article links are placeholders. The real Apache Tomcat remote code execution flaw published on 10 March 2025 was [CVE-2025-24813](https://www.cve.org/CVERecord?id=CVE-2025-24813). Treat this page as an example of an AI model inventing news, not as threat intelligence.
 
 ## **Trends and Themes**
 

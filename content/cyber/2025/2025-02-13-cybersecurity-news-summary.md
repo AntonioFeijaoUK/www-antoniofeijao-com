@@ -2,7 +2,7 @@
 title: "Cybersecurity news summary: 13 February 2025"
 description: "Cybersecurity news summary for 13 February 2025 covering Seashell Blizzard’s BadPilot campaign, Sarcoma ransomware activity, and international cybercrime prosecution dynamics."
 date: 2025-02-13
-lastmod: 2025-02-13
+lastmod: 2026-12-27
 tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary2025-02-13", "summary"]
 slug: "2025-02-13-cybersecurity-news-summary"
 ai_assisted: true
@@ -13,7 +13,7 @@ aliases:
 
 ## 1. Russia-linked APT Seashell Blizzard behind the global access operation BadPilot campaign
 <!--more-->
-Microsoft has exposed an aggressive cyber-espionage campaign run by **Seashell Blizzard**, a subgroup of a Russia-linked Advanced Persistent Threat (APT).
+Microsoft has exposed an aggressive cyber-espionage campaign run by a subgroup of **Seashell Blizzard**, a Russia-linked Advanced Persistent Threat (APT).
 
 Termed **BadPilot**, the operation uses infrastructure compromises to support various Russian cyber operations.
 
@@ -47,7 +47,7 @@ These stories share a couple of common themes.
 
 Firstly, the ongoing trend of cyber-criminals - often state-sponsored - exploiting vulnerabilities in hardware and software.
 
-In the face of such threats, organizations must prioritize ongoing cybersecurity risk assessments and mitigation strategies.
+In the face of such threats, organisations must prioritise ongoing cybersecurity risk assessments and mitigation strategies.
 
 Secondly, the escalating international dynamics of cybercrime present a new layer of complexity in how suspects are tracked, extradited and prosecuted, suggesting a need for global collaboration in legal and security responses.
 

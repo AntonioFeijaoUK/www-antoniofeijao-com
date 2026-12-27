@@ -4,7 +4,7 @@ description: "Feedback received by Antonio Feijao UK on AWS, Linux and cyber sec
 tags: ["feedback"]
 ---
 
-## Recent received feedback
+## Recently received feedback
 
 > "Nice DA presentation. Well Done Mate.
 > it is always enlightening looking at your designs. Trust me i have learned a lot. Thanks and well done."
@@ -24,5 +24,5 @@ tags: ["feedback"]
 
 (...)
  
-Others would say about me that I am a great individual contributor and additional to the organisation,  
+Others would say about me that I am a great individual contributor and addition to the organisation,  
 but I am also an excellent addition to any team, and I am often seen as a [team player](https://uk.indeed.com/career-advice/career-development/team-player).

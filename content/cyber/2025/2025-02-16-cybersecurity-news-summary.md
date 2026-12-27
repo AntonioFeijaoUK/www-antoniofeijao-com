@@ -16,7 +16,7 @@ aliases:
 - **Android's New Feature Blocks Fraudsters from Sideloading Apps During Calls**
 <!--more-->
   - **Insight:** Google is enhancing Android's security by introducing a feature that prevents changes to sensitive settings, such as installing apps from unknown sources or granting accessibility access, while a phone call is in progress. This measure aims to thwart fraud attempts during voice calls.
-  - **Action:** Organizations and individuals should stay updated with this feature's rollout to understand the enhanced security measures and adopt them once available.
+  - **Action:** Organisations and individuals should stay updated with this feature's rollout to understand the enhanced security measures and adopt them once available.
   - **Source:** [The Hacker News](https://thehackernews.com/2025/02/androids-new-feature-blocks-fraudsters.html)
 
 - **The Danger of IP Volatility**
@@ -31,7 +31,7 @@ aliases:
 
 ## Trends and Themes
 
-- **Enhanced Device Security**: Companies are focusing on preventing unauthorized changes to device settings, especially during vulnerable moments such as ongoing phone calls, to block potential fraud channels.
+- **Enhanced Device Security**: Companies are focusing on preventing unauthorised changes to device settings, especially during vulnerable moments such as ongoing phone calls, to block potential fraud channels.
 
 - **Cloud Infrastructure Challenges**: The necessity to adapt to **dynamic IP environments** shows a shift towards ensuring more flexible and robust security measures in cloud and micro-service architectures.
 

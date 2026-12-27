@@ -3,7 +3,7 @@ title: "Skills"
 description: "Programming languages, operating systems and other technical skills of Antonio Feijao UK."
 ---
 
-Antonio Feijao AWS's Linux, infrastructure, Networking and Cyber Security certifications.
+Antonio Feijao's AWS, Linux, infrastructure, networking and cyber security certifications.
 
 ## Additional skills
 
@@ -11,15 +11,15 @@ Additional skills to my [experience](/experience/) and [certifications](/certifi
 
 ---
 
-## Programing languages and others technical skills
+## Programming languages and other technical skills
 
-Bash, Python, SQL, NoSQL, JavaScript, HTML, CSS ... and couple others.
+Bash, Python, SQL, NoSQL, JavaScript, HTML, CSS ... and a couple of others.
 
 ----
 
-## Operating systems I have advanced experience
+## Operating systems I have advanced experience with
 
-MacOs, Linux RedHat, Centos, Ubuntu, Debian, Kali, Windows....
+macOS, Linux Red Hat, CentOS, Ubuntu, Debian, Kali, Windows...
 
 ----
 

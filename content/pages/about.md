@@ -139,11 +139,11 @@ Career progressing towards `Principal Cyber Security Architect`, aligned with th
   * Yes, really!
   * How? Using the [Memory Palace](https://artofmemory.com/blog/how-to-build-a-memory-palace/) technique.
 
-* I can also solve the Rubik's Cube in under 3 minutes. (world record is under 3 seconds, but I am still proud of my achievement).
+* I can also solve the Rubik's Cube in under 3 minutes (the world record is under 3 seconds, but I am still proud of my achievement).
 
 * I delivered a Technical Master Class about Bitcoin Core concepts, hash mechanism and blockchain to senior members of a technical group.
 
-* I have lived in 3 different capital cities, and their names all start with a letter "L".
+* I have lived in 3 different capital cities, and their names all start with the letter "L".
 
 ---
 

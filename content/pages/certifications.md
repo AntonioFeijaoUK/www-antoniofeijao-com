@@ -4,9 +4,9 @@ description: "AWS, Linux, networking and cyber security certifications held by A
 tags: ["certifications"]
 ---
 
-Antonio Feijao UK - AWS, linux, networking  and cyber security certifications.
+Antonio Feijao UK - AWS, Linux, networking and cyber security certifications.
 
-Antonio Feijao UK certification, achieved, active and expired.
+Antonio Feijao UK certifications: achieved, active and expired.
 
 ## Antonio Feijao certifications
 
@@ -21,8 +21,8 @@ Antonio Feijao UK certification, achieved, active and expired.
 * AWS Certified SysOps Administrator Associate
 * AWS Certified Cloud Practitioner
 
-Currently aws list of certifications here - [AWS Available certifications](https://aws.amazon.com/certification/#Available_AWS_Certifications)  
-![[AWS Certifications](https://aws.amazon.com/certification/#Available_AWS_Certifications)](/assets/images/aws-certifications-v2022-02-03.webp)
+Current AWS list of certifications here - [AWS Available certifications](https://aws.amazon.com/certification/#Available_AWS_Certifications)  
+![AWS Certifications](/assets/images/aws-certifications-v2022-02-03.webp)
 
 ---
 
@@ -34,7 +34,7 @@ Currently aws list of certifications here - [AWS Available certifications](https
 
 ### Other expired certifications
 
-* Linux RedHat SysAdmin - `RedHat RHCSA`, `RedHat EX200`, `RedHat SysAdmin on RedHat v6`
+* Linux Red Hat SysAdmin - `Red Hat RHCSA`, `Red Hat EX200`, `Red Hat SysAdmin on Red Hat v6`
   
 * Cisco CCNP Security Firewall ASA
 * Cisco CCNA Security

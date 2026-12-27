@@ -26,17 +26,17 @@ Over 280 million infection attempts have been blocked worldwide since the start 
 
 * **China's increasing role in cybercrime**: The transformation of phished card data into usable mobile wallets is an innovation from cybercrime groups based in China.
 
-* **Evolving Malware Techniques**: The Snake Keylogger malware now leveraging AutoIt scripting language to evade detection.
+* **Evolving Malware Techniques**: The Snake Keylogger malware is now leveraging the AutoIt scripting language to evade detection.
 
-* **Persistent Vulnerabilities in Networking Software**: OpenSSH vulnerabilities enabling Man-in-the-middle and DoS attacks, echoing the security flaws identified in products from Palo Alto Networks and SonicWall.
+* **Persistent Vulnerabilities in Networking Software**: OpenSSH vulnerabilities enabling man-in-the-middle and DoS attacks, echoing the security flaws identified in products from Palo Alto Networks and SonicWall.
 
-* **Targetted Industries**: Gaming industry targeted via trojanized game installers in StaryDobry campaign, deploying cryptocurrency miners on compromised Windows hosts.
+* **Targeted Industries**: Gaming industry targeted via trojanised game installers in StaryDobry campaign, deploying cryptocurrency miners on compromised Windows hosts.
 
-* **Nation-state cyberattacks**: North Korea's cyber unit Kimsuky using trusted platforms to attack South Korea; China-linked threat group targeting Japanese organizations' servers.
+* **Nation-state cyberattacks**: North Korea's cyber unit Kimsuky using trusted platforms to attack South Korea; China-linked threat group targeting Japanese organisations' servers.
 
-* **Exploited Hardware Vulnerabilities**: Attackers exploiting Xerox printer vulnerabilities to potentially gain full access to an Organization's Windows environment.
+* **Exploited Hardware Vulnerabilities**: Attackers exploiting Xerox printer vulnerabilities to potentially gain full access to an organisation's Windows environment.
 
-For all these reasons, it is **crucial** for organizations to stay updated with the latest cybersecurity threats and trends, prioritize patching all known vulnerabilities, and implement robust security measures to safeguard against these elevated risks
+For all these reasons, it is **crucial** for organisations to stay updated with the latest cybersecurity threats and trends, prioritise patching all known vulnerabilities, and implement robust security measures to safeguard against these elevated risks.
 
 ---
 

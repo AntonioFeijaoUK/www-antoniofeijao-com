@@ -1,8 +1,8 @@
 ---
 title: "Cybersecurity news summary: 5 March 2025 (edition 2)"
-description: "Cybersecurity news summary for 5 March 2025 v2 covering browser zero-day exploitation, healthcare phishing campaigns, ransomware disruption, and high-priority mitigation advice."
+description: "Unverified AI output, see the correction note. Cybersecurity news summary for 5 March 2025 v2 covering browser zero-day exploitation, healthcare phishing campaigns, ransomware disruption, and high-priority mitigation advice."
 date: 2025-03-05
-lastmod: 2025-03-05
+lastmod: 2026-12-27
 tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary2025-03-05", "summary"]
 slug: "2025-03-05-v2-cybersecurity-news-summary"
 ai_assisted: true
@@ -10,6 +10,9 @@ aliases:
   - "/cyber/2025/2025-03-05-v2-cybersecurity-news-summary/"
   - "/news/2025-03-05-v2-cybersecurity-news-summary/"
 ---
+
+> [!NOTE]
+> Correction, December 2026: the three stories below could not be traced to real incidents. The AI model used a placeholder CVE number (`CVE-2025-XXXX`), did not name the browser or the victims, and gave links that mostly go to home pages. The attribution to Fancy Bear has no source. The [T1152](https://attack.mitre.org/techniques/T1152/) technique is also wrong: spear-phishing links are [T1566.002](https://attack.mitre.org/techniques/T1566/002/). Treat this page as an example of an AI model inventing news, not as threat intelligence.
 
 ## **Top Stories**
 

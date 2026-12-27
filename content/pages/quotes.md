@@ -53,12 +53,16 @@ Follow the below links into Wikipedia to learn more about:
 > It is, in fact, nothing short of a miracle that the modern methods of instruction have not yet entirely strangled the holy curiosity of inquiry
 
 > A table, a chair, a bowl of fruit and a violin; what else does a man need to be happy?
+>
+> *Attributed to Einstein; no original source is known.*
 
 > A human being is part of a whole called by us “Universe.”
 
 > The important thing is to not stop questioning. Curiosity has its own reason for existing.
 
 > A question that sometimes drives me hazy — am I or are the others crazy?
+>
+> *Attributed to Einstein; no original source is known.*
 
 > The world is in greater peril from those who tolerate or encourage evil than from those who actually commit it
 
@@ -228,7 +232,7 @@ Follow the below links into Wikipedia to learn more about:
 
 > The book is not really the container for the book. The book itself is the narrative. It's the thing that people create.
 
-> People will visit Mars, they will settle mars, and we should because it's cool.
+> People will visit Mars, they will settle Mars, and we should because it's cool.
 
 > I'm a big fan of all-you-can-eat plans, because they're simpler for customers.
 
@@ -324,7 +328,7 @@ Follow the below links into Wikipedia to learn more about:
 
 ---
 
-I found the collection of quotes by `Albert Einstein` in [here](https://www.goalcast.com/2017/03/29/top-30-most-inspiring-albert-einstein-quotes/) and for `Jeff Bezos` in [here](https://www.brainyquote.com/authors/jeff-bezos-quotes).
+I found the collection of quotes by `Albert Einstein` [here](https://www.goalcast.com/2017/03/29/top-30-most-inspiring-albert-einstein-quotes/) and for `Jeff Bezos` [here](https://www.brainyquote.com/authors/jeff-bezos-quotes).
 
 What is your favourite quote (or quotes) and has it motivated you or helped you in any way?
 

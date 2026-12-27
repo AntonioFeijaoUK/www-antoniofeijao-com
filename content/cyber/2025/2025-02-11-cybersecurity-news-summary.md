@@ -2,7 +2,7 @@
 title: "Cybersecurity news summary: 11 February 2025"
 description: "Cybersecurity news summary for 11 February 2025 covering Apple zero-day exploitation, the 8Base ransomware takedown, and UK iCloud backdoor policy concerns."
 date: 2025-02-11
-lastmod: 2025-02-11
+lastmod: 2026-12-27
 tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary2025-02-11", "summary"]
 slug: "2025-02-11-cybersecurity-news-summary"
 blog: true
@@ -15,7 +15,7 @@ aliases:
 ## Key Stories - 2025-02-11 - Cybersecurity News Summary
 
 1. [**Apple fixes iPhone and iPad bug exploited in ‘extremely sophisticated attacks’**](https://securityaffairs.com/174066/hacking/apple-fixes-iphone-and-ipad-bug-exploited-in-extremely-sophisticated-attacks.html):
-Apple has released iOS and iPadOS updates to address a critical zero-day vulnerability (CVE-2025-24200), which has been exploited in sophisticated targeted attacks. The vulnerability could allow an attacker to disable USB Restricted Mode on a locked device.
+Apple has released iOS and iPadOS updates to address a critical zero-day vulnerability (CVE-2025-24200), which has been exploited in sophisticated targeted attacks. The vulnerability could allow an attacker with physical access to disable USB Restricted Mode on a locked device.
 <!--more-->
 
 2. [**Operation Phobos Aetor: Police dismantled 8Base ransomware gang**](https://securityaffairs.com/174078/cyber-crime/police-dismantled-8base-ransomware-gang.html):
@@ -30,7 +30,7 @@ The recent news articles indicate an ongoing trend in cyberattacks becoming incr
 
 The successful dismantling of the 8Base ransomware gang showcases the effectiveness of international law enforcement operations in combating organised cybercrime.
 
-However, the government's request to Apple for a backdoor is a reminder that the balance between state security interests and individual privacy concerns remain a contentious issue in the cybersecurity landscape.
+However, the government's request to Apple for a backdoor is a reminder that the balance between state security interests and individual privacy concerns remains a contentious issue in the cybersecurity landscape.
 
 ---
 

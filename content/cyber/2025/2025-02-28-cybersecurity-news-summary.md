@@ -2,6 +2,7 @@
 title: "Cybersecurity news summary: 28 February 2025"
 description: "Cybersecurity news summary for 28 February 2025 covering a U.S. military leak case, Cellebrite zero-day abuse, fake CAPTCHA malware delivery, and AI security risks."
 date: 2025-02-28
+lastmod: 2026-12-27
 tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary2025-02-28", "summary"]
 slug: "2025-02-28-cybersecurity-news-summary"
 last_updated: 2025-02-28
@@ -16,19 +17,19 @@ aliases:
 
 - **U.S. Soldier Charged in AT&T Hack Searched “Can Hacking Be Treason”**
 <!--more-->
-  - A U.S. Army soldier was charged after pleading guilty to the leaking of phone records of high-ranking U.S. officials.
+  - A U.S. Army soldier who pleaded guilty to leaking phone records of high-ranking U.S. officials had searched online for whether hacking can be treason.
   - The government wants to keep him in custody until his discharge from the army.
-  - The case brings up questions about **cyber treason.**
+  - The case brings up questions about **cyber treason**, although he was not charged with treason.
   - [https://krebsonsecurity.com/2025/02/u-s-soldier-charged-in-att-hack-searched-can-hacking-be-treason/](https://krebsonsecurity.com/2025/02/u-s-soldier-charged-in-att-hack-searched-can-hacking-be-treason/)
 
 - **Amnesty Finds Cellebrite’s Zero-Day Used to Unlock Serbian Activist’s Android Phone**
   - A zero-day exploit was used to unlock a Serbian youth activist's Android phone.
-  - The **exploit**, developed by Cellebrite, raises concerns about the misuse of security tools.
+  - The **exploit**, developed by Cellebrite, targeted Android USB drivers and needs physical access to the phone. It raises concerns about the misuse of security tools.
   - [https://thehackernews.com/2025/02/amnesty-finds-cellebrites-zero-day.html](https://thehackernews.com/2025/02/amnesty-finds-cellebrites-zero-day.html)
 
 - **Fake CAPTCHA PDFs Spread Lumma Stealer via Webflow, GoDaddy, and Other Domains**
   - Cybersecurity researchers have uncovered a widespread **phishing campaign** that uses fake CAPTCHA images on PDF documents to deliver the Lumma stealer malware.
-  - This adds onto growing concerns about cybersecurity issues surrounding reputable domains and cloud storage.
+  - This adds to growing concerns about cybersecurity issues surrounding reputable domains and cloud storage.
   - [https://thehackernews.com/2025/02/5000-phishing-pdfs-on-260-domains.html](https://thehackernews.com/2025/02/5000-phishing-pdfs-on-260-domains.html)
 
 ---
