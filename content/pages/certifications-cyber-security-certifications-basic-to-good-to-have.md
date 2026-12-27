@@ -6,16 +6,16 @@ tags: ["certifications", "cyber-security"]
 
 ## Basic certifications
 
-* [x] AWS Certified Cloud Practitioner - <https://aws.amazon.com/certification/certified-cloud-practitioner/>
-* [x] AWS Certified Solutions Architect - Associate - <https://aws.amazon.com/certification/certified-solutions-architect-associate/>
-* [x] AWS Certified Security - Specialty - <https://aws.amazon.com/certification/certified-security-specialty/>
+* ✅ AWS Certified Cloud Practitioner - <https://aws.amazon.com/certification/certified-cloud-practitioner/>
+* ✅ AWS Certified Solutions Architect - Associate - <https://aws.amazon.com/certification/certified-solutions-architect-associate/>
+* ✅ AWS Certified Security - Specialty - <https://aws.amazon.com/certification/certified-security-specialty/>
 
-* [ ] HashiCorp Certified: Terraform Associate - <https://developer.hashicorp.com/certifications/infrastructure-automation>
+* ⬜ HashiCorp Certified: Terraform Associate - <https://developer.hashicorp.com/certifications/infrastructure-automation>
 
-* [ ] CompTIA Security+ - <https://www.comptia.org/certifications/security>
-* [ ] CompTIA Cloud+ - <https://www.comptia.org/certifications/cloud>
-* [ ] CompTIA Linux+ - <https://www.comptia.org/certifications/linux>
-* [ ] CompTIA Network+ - <https://www.comptia.org/en-us/certifications/network/>
+* ⬜ CompTIA Security+ - <https://www.comptia.org/certifications/security>
+* ⬜ CompTIA Cloud+ - <https://www.comptia.org/certifications/cloud>
+* ⬜ CompTIA Linux+ - <https://www.comptia.org/certifications/linux>
+* ⬜ CompTIA Network+ - <https://www.comptia.org/en-us/certifications/network/>
 
 ---
 
@@ -27,30 +27,30 @@ Good luck!
 
 ## Good to have
 
-* [x] AWS Certified Solutions Architect - Professional - <https://aws.amazon.com/certification/certified-solutions-architect-professional/>
-* [x] AWS Certified DevOps Engineer – Professional
-* [x] AWS Certified Advanced Networking - Specialty - <https://aws.amazon.com/certification/certified-advanced-networking-specialty/> (the last day to take this exam is 31 December 2026)
+* ✅ AWS Certified Solutions Architect - Professional - <https://aws.amazon.com/certification/certified-solutions-architect-professional/>
+* ✅ AWS Certified DevOps Engineer – Professional
+* ✅ AWS Certified Advanced Networking - Specialty - <https://aws.amazon.com/certification/certified-advanced-networking-specialty/> (the last day to take this exam is 31 December 2026)
 
-* [ ] Certified Information Systems Security Professional (CISSP) - <https://www.isc2.org/certifications/cissp>
+* ⬜ Certified Information Systems Security Professional (CISSP) - <https://www.isc2.org/certifications/cissp>
 
 
-* [ ] Certified Ethical Hacker (CEH) - <https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/>
-* [ ] OffSec Certified Professional (OSCP) - <https://www.offsec.com/courses/pen-200/>
-* [ ] OffSec "any" - <https://www.offsec.com/courses-and-certifications/>
+* ⬜ Certified Ethical Hacker (CEH) - <https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/>
+* ⬜ OffSec Certified Professional (OSCP) - <https://www.offsec.com/courses/pen-200/>
+* ⬜ OffSec "any" - <https://www.offsec.com/courses-and-certifications/>
 
-* [ ] CompTIA PenTest+ - <https://www.comptia.org/certifications/pentest>
+* ⬜ CompTIA PenTest+ - <https://www.comptia.org/certifications/pentest>
 
-* [x] Fortinet Firewall Admin
+* ✅ Fortinet Firewall Admin
 
-* [ ] Darktrace
+* ⬜ Darktrace
 
-* [ ] Wireshark (fancy tcpdump)
+* ⬜ Wireshark (fancy tcpdump)
 
-* [ ] Cloudflare
+* ⬜ Cloudflare
 
-* [ ] CrowdStrike Certified Falcon Administrator (CCFA)
-* [ ] CrowdStrike Certified Falcon Hunter (CCFH)
-* [ ] CrowdStrike Certified Falcon Responder (CCFR)
+* ⬜ CrowdStrike Certified Falcon Administrator (CCFA)
+* ⬜ CrowdStrike Certified Falcon Hunter (CCFH)
+* ⬜ CrowdStrike Certified Falcon Responder (CCFR)
 
 ---
 

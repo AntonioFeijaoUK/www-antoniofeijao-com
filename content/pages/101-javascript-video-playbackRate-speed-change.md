@@ -19,6 +19,15 @@ document.getElementsByTagName('video')[0].playbackRate = 2.0;
 
 ## playing with timelines
 
+The same video element has a `currentTime` property, in seconds. Use it to jump around the video.
 
+```js
+const video = document.querySelector('video');
+video.currentTime += 30;                 // skip forward 30 seconds
+video.currentTime -= 10;                 // go back 10 seconds
+video.currentTime = video.duration / 2;  // jump to the middle
+```
+
+This only finds a video that is part of the page itself. For a video inside an `<iframe>`, first select that frame in the console of the developer tools.
 
 ---

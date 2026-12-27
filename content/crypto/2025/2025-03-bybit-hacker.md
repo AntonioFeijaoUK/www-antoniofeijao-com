@@ -1,6 +1,6 @@
 ---
 title: "Bybit hack: notes"
-description: "Notes on the Bybit exchange hack."
+description: "The February 2025 Bybit theft of about US$1.5 billion: what happened, who the FBI attributed it to, and the wallet address."
 date: 2025-03-03
 lastmod: 2026-12-27
 aliases:

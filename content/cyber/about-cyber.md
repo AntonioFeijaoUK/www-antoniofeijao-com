@@ -7,7 +7,7 @@ tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary202
 ai_assisted: true
 ---
 
-A daily script that summarises the top cyber news across sources below:
+In February and March 2025, a daily script summarised the top cyber news from the sources below:
 
 * <https://0dayfans.com/>
 * <https://blog.netizen.watch/>
@@ -34,10 +34,4 @@ A daily script that summarises the top cyber news across sources below:
 
 ---
 
-Let me know if you know how to display the news here in reverse order (newest to oldest) :)
-
-```js
-{% for page in pages %}
-  - {{ page.title }}: {{ page.meta }}
-{% endfor %}
-```
+The summaries that it produced are listed on the [cyber page](/cyber/).

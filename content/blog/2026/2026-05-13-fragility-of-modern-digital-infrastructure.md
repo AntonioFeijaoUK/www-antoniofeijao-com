@@ -1,6 +1,6 @@
 ---
 title: "The Fragility Tower: A Technical Reading of Modern Digital Infrastructure"
-description: "A technical but slightly satirical analysis of a modern internet dependency tower, covering supply-chain risk, cloud concentration, open-source sustainability, memory safety, DNS, AI risk, and the physical foundations beneath software."
+description: "A technical, slightly satirical reading of the internet dependency tower: supply-chain risk, cloud concentration, open source, DNS, AI and physical foundations."
 date: 2026-05-13
 lastmod: 2026-12-25
 topics: [security]

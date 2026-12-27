@@ -2,6 +2,7 @@
 title: "Linux bash script, basic script that records the website availability HTTP code 200s, 300s, 400s, 500s"
 description: "Bash script example to monitor website availability and log HTTP response status classes for basic uptime tracking."
 date: 2023-02-11
+lastmod: 2026-12-27
 topics: [linux]
 tags: ["linux", "bash", "script", "monitor", "for-loop", "while-true"]
 aliases:
@@ -41,13 +42,15 @@ for URL in $(echo ${LIST_URLs} | tr '\ ' '\n'); do
     while true; do
         LOGS="${URL:8:-1}-$(date +%F).txt" && \
         DATE=$(date +%F-%H%M-%Ss) && \
-        RESULT=$(curl -I ${URL} --silent | head -n 1) && \
+        RESULT=$(curl -I ${URL} --silent --max-time 10 | head -n 1) && \
         echo -e "${DATE}; \t ${URL}; \t ${RESULT}" >> ${LOGS} && \
         sleep 15
     done &
 done
 
 ```
+
+The loops keep running in the background, one for each URL. If the site does not answer within 10 seconds, the result is empty. To stop them, run `pkill -f` with the name of the script, for example `pkill -f monitor.sh`.
 
 ---
 

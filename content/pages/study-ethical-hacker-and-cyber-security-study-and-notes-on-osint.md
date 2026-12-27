@@ -100,7 +100,7 @@ This Person Does Not Exist - <https://www.thispersondoesnotexist.com/> (refresh 
 
 Create virtual credit cards at privacy.com for payments...
 
-Privacy.com - <https://privacy.com/join/LADFC> - *Referral link. We (TheCyberMentor) each get $5 credit on sign up.
+Privacy.com - <https://privacy.com/>
 
 VPNs do not always work... or.. think of a VPN with a location/city of where you are adding as your "fake" address.
 

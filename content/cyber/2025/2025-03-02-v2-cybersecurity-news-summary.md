@@ -70,17 +70,17 @@ aliases:
 
 ---
 
-### Trends and Themes
+## Trends and Themes
 
 Emerging trends include the influence of political decisions on global cybersecurity dynamics, users' increased awareness of data privacy, and the importance of continuous security reviews and improvements in tech products.
 
-### Highlighted Keywords
+## Highlighted Keywords
 
 **Mozilla**, **Firefox**, **US Department of Defense**, **Cyber Command**, **Russia**, **Apple**, **Find My Network**, **vulnerability**
 
 ---
 
-### Tags
+## Tags
 - **#DataPrivacy**
 - **#CyberPolitics**  
 - **#Vulnerability**

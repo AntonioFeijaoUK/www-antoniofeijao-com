@@ -57,6 +57,18 @@ enableRobotsTXT = true
     { name = "RSS", url = "/feed.xml", weight = 6 },
   ]
 
+# "Related articles" under each post: shared tags count most, then the same topic.
+[related]
+  threshold = 10
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "topics"
+    weight = 60
+
 [markup.goldmark.renderer]
   unsafe = true # Allow HTML inside Markdown. All content is written by the site owner.
 [markup.highlight]

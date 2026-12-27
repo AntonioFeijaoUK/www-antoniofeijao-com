@@ -18,7 +18,7 @@ My notes below.
 
 ---
 
-### aws-boto3-session
+## aws-boto3-session
 
 Example of AWS boto session credentials.
 

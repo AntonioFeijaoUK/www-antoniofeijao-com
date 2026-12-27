@@ -42,9 +42,11 @@
     <div><p><strong><a href="/about/">{{ site.Params.author.name }}</a></strong></p><p>{{ site.Params.author.bio }}</p></div>
   </aside>
   {{- end }}
-  {{- with $topic }}{{ with first 4 (where .Pages "RelPermalink" "ne" $.RelPermalink) }}
-  <section class="related"><h2>More on {{ $topic.Title }}</h2>
+  {{- /* Closest articles by shared tags and topic. The rules are in hugo.toml. */}}
+  {{- with $topic }}{{ with first 4 (where (site.RegularPages.Related $) "Section" "blog") }}
+  <section class="related"><h2>Related articles</h2>
     <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+    <p><a href="{{ $topic.RelPermalink }}">All articles on {{ $topic.Title }}</a></p>
   </section>
   {{- end }}{{ end }}
 </article>
