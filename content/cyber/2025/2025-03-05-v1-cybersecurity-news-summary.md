@@ -1,15 +1,20 @@
 ---
 title: "Cybersecurity news summary: 5 March 2025 (edition 1)"
-description: "Cybersecurity news summary for 5 March 2025 v1 covering logistics ransomware impact, financial phishing campaigns, and globally exposed IoT vulnerabilities requiring urgent patching."
+description: "Unverified AI output, see the correction note. Cybersecurity news summary for 5 March 2025 v1 covering logistics ransomware impact, financial phishing campaigns, and globally exposed IoT vulnerabilities requiring urgent patching."
 date: 2025-03-05
-lastmod: 2025-03-05
+lastmod: 2026-12-27
 tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary2025-03-05", "summary"]
 slug: "2025-03-05-v1-cybersecurity-news-summary"
 ai_assisted: true
 aliases:
   - "/cyber/2025/2025-03-05-v1-cybersecurity-news-summary/"
   - "/news/2025-03-05-v1-cybersecurity-news-summary/"
+# Retired: AI-invented news. The address redirects to /cyber/.
+draft: true
 ---
+
+> [!NOTE]
+> Correction, December 2026: the three stories below could not be traced to real incidents. The AI model did not name any organisation, product or CVE, and the reference links (`article1`, `article2`, `article3`) are placeholders. Treat this page as an example of an AI model inventing news, not as threat intelligence.
 
 ## **Top Stories**
 

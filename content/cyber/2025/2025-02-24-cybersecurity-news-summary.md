@@ -13,15 +13,15 @@ aliases:
 
 ## Top Stories
 
-**Federal Cybersecurity and Consumer Protection Efforts in Turmoil** - Trump 2.0 administration's moves to downsize government have significantly impacted federal cybersecurity and consumer protection programs.
+**Federal Cybersecurity and Consumer Protection Efforts in Turmoil** - Trump 2.0 administration's moves to downsize government have significantly impacted federal cybersecurity and consumer protection programmes.
 <!--more-->
-Agency networks face a **risk** from the world's wealthiest individual's attempts for control.
+Agency networks face a **risk** from attempts by the world's wealthiest individual to take control of them.
 
 [https://krebsonsecurity.com/2025/02/trump-2-0-brings-cuts-to-cyber-consumer-protections/](https://krebsonsecurity.com/2025/02/trump-2-0-brings-cuts-to-cyber-consumer-protections/)
 
 ---
 
-**Thailand's Crackdown on Cybercrime** - Thai police are freeing thousands of victims trapped and forced to execute **cybercrime scams** in call centers in Myanmar.
+**Thailand's Crackdown on Cybercrime** - Thai police are freeing thousands of victims trapped and forced to execute **cybercrime scams** in call centres in Myanmar.
 
 [https://www.darkreading.com/cyber-risk/thailand-cyber-sweatshops-free-captives](https://www.darkreading.com/cyber-risk/thailand-cyber-sweatshops-free-captives)
 
@@ -29,7 +29,7 @@ Agency networks face a **risk** from the world's wealthiest individual's attempt
 
 **Ghost Ransomware Exploits Older Vulnerabilities** - US authorities warn that Ghost threat actors are leveraging older CVEs to carry out **ransomware attacks**.
 
-They recommend implementing phishing-resistant multifactor authentication and monitoring unauthorized PowerShell use to mitigate these **threats**.
+They recommend implementing phishing-resistant multifactor authentication and monitoring unauthorised PowerShell use to mitigate these **threats**.
 
 [https://www.reddit.com/r/cybersecurity/comments/1iwgaen/us_authorities_warn_ghost_ransomware_leverages/](https://www.reddit.com/r/cybersecurity/comments/1iwgaen/us_authorities_warn_ghost_ransomware_leverages/)
 
@@ -45,7 +45,7 @@ Experts are exploring related **threats** and researchers are inviting queries o
 
 ---
 
-**Network segmentation** and disabling unused ports are among the proactive maneuvers recommended by authorities to safeguard against the **Ghost ransomware** attacks.
+**Network segmentation** and disabling unused ports are among the proactive manoeuvres recommended by authorities to safeguard against the **Ghost ransomware** attacks.
 
 [https://www.reddit.com/r/cybersecurity/comments/1iwgaen/us_authorities_warn_ghost_ransomware_leverages/](https://www.reddit.com/r/cybersecurity/comments/1iwgaen/us_authorities_warn_ghost_ransomware_leverages/)
 

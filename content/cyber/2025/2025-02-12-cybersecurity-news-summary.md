@@ -2,7 +2,7 @@
 title: "Cybersecurity news summary: 12 February 2025"
 description: "Cybersecurity news summary for 12 February 2025 covering Emerald Sleet tactics, CISA KEV updates, and Microsoft Patch Tuesday zero-day remediation priorities."
 date: 2025-02-12
-lastmod: 2025-02-12
+lastmod: 2026-12-27
 tags: ["ai-generated", "cybernews", "cybernewssummary2025", "cybernewssummary2025-02-12", "summary"]
 slug: "2025-02-12-cybersecurity-news-summary"
 ai_assisted: true
@@ -19,7 +19,7 @@ Microsoft Threat Intelligence reported **North Korea-linked APT Emerald Sleet** 
 
 The U.S. CISA added Windows, Zyxel device flaws to its **Known Exploited Vulnerabilities catalog**.
 
-Notably, vulnerability CVE-2024-40891, a command injection issue in Zyxel CPE Series devices, remains unpatched.
+Notably, vulnerability CVE-2024-40891, a command injection issue in Zyxel CPE Series devices, remains unpatched. The affected models are end-of-life and [Zyxel recommends replacing them](https://www.zyxel.com/global/en/support/security-advisories/zyxel-security-advisory-for-command-injection-and-insecure-default-credentials-vulnerabilities-in-certain-legacy-dsl-cpe-02-04-2025).
 
 ## 3. **Microsoft Patch Tuesday Updates** - [source](https://securityaffairs.com/174126/hacking/microsoft-patch-tuesday-security-updates-february-2025.html)
 
@@ -31,7 +31,7 @@ Microsoft Patch Tuesday security updates for February 2025 addressed four zero-d
 
 A common theme across these articles is the increasing effort of threat actors to exploit both new and existing vulnerabilities, indicating the ever-evolving threat landscape.
 
-The noticeable increase in sophisticated tactics such as those used by APT Emerald Sleet emphasizes the importance of regular security updates and robust threat intelligence measures.
+The noticeable increase in sophisticated tactics such as those used by APT Emerald Sleet emphasises the importance of regular security updates and robust threat intelligence measures.
 
 Additionally, the active exploitation of the zero-day flaws discovered by Microsoft underscores the significant risks of ignoring patches or delaying updates.
 
@@ -39,9 +39,9 @@ The addition of new vulnerabilities to the CISA Known Exploited Vulnerabilities 
 
 The cybersecurity community should stay vigilant against emerging tactics and previously known flaws.
 
-Nevertheless, the complexities of today's digital environment necessitate a proactive security posture, ensuring systems are immune to threats before they can exploit weaknesses.
+Nevertheless, the complexities of today's digital environment necessitate a proactive security posture, reducing weaknesses before threat actors can exploit them.
 
-Recommendations for cybersecurity professionals include staying informed about threat actor tactics, ensuring systems are updated with the latest patches, and educating users about potential threats to minimize risks.
+Recommendations for cybersecurity professionals include staying informed about threat actor tactics, ensuring systems are updated with the latest patches, and educating users about potential threats to minimise risks.
 
 ---
 

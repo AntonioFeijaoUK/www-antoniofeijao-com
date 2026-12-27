@@ -2,7 +2,7 @@
 title: "Cybersecurity news summary: 4 March 2025 (edition 1)"
 description: "Cybersecurity news summary for 4 March 2025 v1 covering actively exploited VMware flaws, CACTUS and Black Basta overlap, and large-scale Eleven11Bot IoT DDoS activity."
 date: 2025-03-04
-lastmod: 2025-03-04
+lastmod: 2026-12-27
 tags: ["cybernews", "ai-generated", "cybernewssummary2025", "cybernewssummary2025-03-04", "summary", "cyberattack", "ransomware", "iotsecurity", "remotecodeexecution", "ddos"]
 slug: "2025-03-04-v1-cybersecurity-news-summary"
 ai_assisted: true
@@ -16,12 +16,12 @@ aliases:
 - **VMware Security Flaws Exploited in the Wild**
 <!--more-->
   - **Summary:**
-    - Broadcom has released urgent patches for three security vulnerabilities in VMware ESXi, Workstation, and Fusion products that are actively being exploited for remote code execution and information disclosure.
+    - Broadcom has released urgent patches for three security vulnerabilities in VMware ESXi, Workstation, and Fusion products that are actively being exploited and can lead to code execution on the host and information disclosure. The attacker needs [administrative privileges inside a virtual machine](https://www.cve.org/CVERecord?id=CVE-2025-22224) first.
   - **MITRE ATT&CK Mapping:** 
-    - **ID:** T1210 - "Exploitation of Remote Services" - [link](https://attack.mitre.org/techniques/T1210/)
+    - **ID:** T1611 - "Escape to Host" - [link](https://attack.mitre.org/techniques/T1611/)
   - **Key actionable insights:**
     - Immediate deployment of the updates is crucial.
-    - Network monitoring for anomalous behavior is recommended to detect potential exploitations.
+    - Network monitoring for anomalous behaviour is recommended to detect potential exploitations.
   - **Details, observations, and patterns:**
     - A Time-of-Check Time-of-Use (TOCTOU) vulnerability leads to an out-of-bounds write, highlighting the importance of race condition management.
   - **Reference sources:**
@@ -31,9 +31,9 @@ aliases:
   - **Summary:**
     - Researchers have discovered that threat actors using CACTUS and Black Basta ransomware share technology and tactics, specifically the BackConnect (BC) module for maintaining persistent access.
   - **MITRE ATT&CK Mapping:** 
-    - **ID:** T1505.001 - "Ingress Tool Transfer" - [link](https://attack.mitre.org/techniques/T1505/001/)
+    - **ID:** T1105 - "Ingress Tool Transfer" - [link](https://attack.mitre.org/techniques/T1105/)
   - **Key actionable insights:**
-    - Enhance endpoint defenses and audit power user accounts for unauthorized changes.
+    - Enhance endpoint defences and audit power user accounts for unauthorised changes.
     - Regularly back up data and test restoration processes.
   - **Details, observations, and patterns:**
     - There's an increasing trend of ransomware affiliates transitioning between groups and reusing tactics, indicating a fluid and adaptive ransomware ecosystem.
@@ -43,6 +43,7 @@ aliases:
 - **New Eleven11Bot Botnet Infects 86,000 Devices for DDoS Attacks**
   - **Summary:**
     - A new botnet, Eleven11Bot, has compromised over 86,000 IoT devices, particularly IP cameras and NVRs, to facilitate DDoS attacks.
+    - The size is disputed: on 5 March 2025, GreyNoise [revised its estimate to fewer than 5,000 devices](https://cybersecuritydive.com/news/eleven11bot-revised-downward-mirai/741923) and described it as a likely Mirai variant.
   - **MITRE ATT&CK Mapping:** 
     - **ID:** T1498 - "Network Denial of Service" - [link](https://attack.mitre.org/techniques/T1498/)
   - **Key actionable insights:**

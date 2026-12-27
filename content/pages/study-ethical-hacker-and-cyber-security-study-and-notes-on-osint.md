@@ -4,10 +4,10 @@ description: "Ethical hacking study notes on open-source intelligence (OSINT), f
 tags: ["ethical-hacker", "cyber-security", "study", "notes", "osint", "page", "ethical hacker", "white hat", "black hat", "grey hat", "hacker", "education", "linux", "networking", "bash", "python", "javascript"]
 ---
 
-Antonio Feijao study's notes for the Master Ethical Hacking and Cyber Security course - **OSINT**.
+Antonio Feijao's study notes for the Master Ethical Hacking and Cyber Security course - **OSINT**.
 
 > [!IMPORTANT]
-> This page and the studies - Working in Progress  (WIP)
+> This page and the studies are a work in progress (WIP)
   
 ----
 
@@ -39,7 +39,7 @@ Topics in this course
 * Working with Tools
 * OSINT Automation
 * Course Challenge
-* Reporting Writing
+* Report Writing
 
 ----
 
@@ -51,7 +51,7 @@ The Cyber Mentor, ACADEMY-PRIVATE-xxxxx
 
 ## Important Disclaimer
 
-All knowledge to be **use at your own responsibility** ...
+All knowledge to be **used at your own responsibility** ...
 
 ----
 
@@ -72,19 +72,19 @@ In the intelligence community, the term "open" refers to overt, publicly availab
 
 ## Taking effective notes
 
-.... multiple option for Windows, Linux and Mac... I am happy with notes on this post :)
+.... multiple options for Windows, Linux and Mac... I am happy with notes on this post :)
 
 ----
 
 ## Sock Puppets
 
-Online face account or identity, sample a fake twitter account...
+Online fake account or identity, for example a fake Twitter account...
 
 Should never tie back to you, to your IP...
 
 Your "sock puppets" account should look "real", stories and posts...
 
-... same blog post at [jakecreps.com](https://jakecreps.com/sock-puppets/)
+... blog post at [jakecreps.com](https://jakecreps.com/sock-puppets/)
 
 The Art Of The Sock - <https://www.secjuice.com/the-art-of-the-sock-osint-humint/>
 
@@ -96,7 +96,7 @@ Reddit - My process for setting up anonymous sockpuppet accounts - <https://www.
 
 Fake Name Generator - <https://www.fakenamegenerator.com/>
 
-This Person Does not Exist - <https://www.thispersondoesnotexist.com/> (refresh the page to see different machine generated fake people photos)
+This Person Does Not Exist - <https://www.thispersondoesnotexist.com/> (refresh the page to see different machine-generated photos of fake people)
 
 Create virtual credit cards at privacy.com for payments...
 
@@ -108,13 +108,13 @@ VPNs do not always work... or.. think of a VPN with a location/city of where you
 
 ## Search Engine Operators OSINT
 
-Some search Engines
+Some search engines
 
 * <https://www.google.com/>
 * <https://duckduckgo.com/>
 * <https://bing.com/>
 * <https://yandex.com> (Russian search engine)
-* <https://baidu.com> (Asian base...)
+* <https://baidu.com> (Chinese search engine)
 
 
 Advanced Search
@@ -125,17 +125,17 @@ Advanced Search
 
 `Antonio * study site:antoniofeijao.com`
 
-`site:tesla.com password filetyppe:docx`
+`site:tesla.com password filetype:docx`
 
-`site:tesla.com pwd filetyppe:xlsx`
+`site:tesla.com pwd filetype:xlsx`
 
-`"tesla.com" filetyppe:xlsx password`
+`"tesla.com" filetype:xlsx password`
 
 `site:tesla.com -www -forums`   <--- way to find other sub-domains
 
 `antonio feijao -brasil`
 
-`"antonio feijao" intext:password site:twitter.com`
+`"antonio feijao" intext:password site:twitter.com`  (Twitter is now X, so also try `site:x.com`)
 
 `"Antonio Feijao" inurl:post`
 
@@ -158,7 +158,7 @@ TinEye - <https://tineye.com> ...
 
 * Viewing EXIF Data
 
-`Exchange Image File`
+`Exchangeable Image File Format`
 
 Jeffrey's Image Metadata Viewer - <http://exif.regex.info/exif.cgi>
 
@@ -171,7 +171,7 @@ Google maps satellite view ... how do we get access to XXX...
 
 Check the paths... routes?... security guards... visitor parking?.. street view?... any door, any badge reader?.. smoke area (social engineer?)
 
-How to people dress.. are there security guards?
+How do people dress.. are there security guards?
 
 
 * Identifying Geographical Locations

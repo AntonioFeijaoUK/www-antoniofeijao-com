@@ -41,7 +41,7 @@ Adopt them consciously and you convert speaking time from mere exchange of words
 
 ---
 
-## ted video by Celeste Headlee
+## TED video by Celeste Headlee
 
 10 ways to have a better conversation. Communication skills.
 
@@ -86,7 +86,7 @@ source <https://www.ted.com/talks/celeste_headlee_10_ways_to_have_a_better_conve
 
 ## 3 - Ask open‑ended questions
 
-**Core principle** – explore with “what, how, why” - even better if you use "Tell me..", "Can you describe...", "How do you fell..."
+**Core principle** – explore with “what, how, why” - even better if you use "Tell me...", "Can you describe...", "How do you feel..."
 
 - Draw out narratives and motivations instead of yes/no answers.
   - Example: “What would make this timeline workable for you?”

@@ -1,15 +1,20 @@
 ---
 title: "Cybersecurity news summary: 4 March 2025 (edition 2)"
-description: "Cybersecurity news summary for 4 March 2025 v2 covering financial-sector breach risk, healthcare ransomware disruption, and SaaS cloud security weaknesses with mitigation guidance."
+description: "Unverified AI output, see the correction note. Cybersecurity news summary for 4 March 2025 v2 covering financial-sector breach risk, healthcare ransomware disruption, and SaaS cloud security weaknesses with mitigation guidance."
 date: 2025-03-04
-lastmod: 2025-03-04
+lastmod: 2026-12-27
 tags: ["cybernews", "ai-generated", "cybernewssummary2025", "cybernewssummary2025-03-04", "summary", "apt", "zeroday", "cloudsecurity", "ransomware"]
 slug: "2025-03-04-v2-cybersecurity-news-summary"
 ai_assisted: true
 aliases:
   - "/cyber/2025/2025-03-04-v2-cybersecurity-news-summary/"
   - "/news/2025-03-04-v2-cybersecurity-news-summary/"
+# Retired: AI-invented news. The address redirects to /cyber/.
+draft: true
 ---
+
+> [!NOTE]
+> Correction, December 2026: the three stories below could not be traced to real incidents. The AI model did not name the bank, the hospitals or the SaaS product, and the reference links look invented. Treat this page as an example of an AI model inventing news, not as threat intelligence.
 
 ## **Top Stories**  
 

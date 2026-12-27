@@ -10,7 +10,7 @@ AWS online training source materials. A collection of links to AWS online traini
 
 * <https://aws.training> - Official AWS training and certification
 
-* <https://www.aws.training/LearningLibrary> -  training online learning library
+* <https://www.aws.training/LearningLibrary> - online learning library. AWS digital courses are now on [AWS Skill Builder](https://skillbuilder.aws/)
   
 TIP: filter by `Digital Training` for online on-demand training.
     
@@ -64,7 +64,7 @@ TIP: filter by `Digital Training` for online on-demand training.
 
 ## edX
 
-* <https://www.edx.org/school/aws> - Free online courses from [Amazon Web Services](https://aws.amazon.com/) at EDX.
+* <https://www.edx.org/school/aws> - Free online courses from [Amazon Web Services](https://aws.amazon.com/) at edX.
   
 ---
 
@@ -74,11 +74,11 @@ TIP: filter by `Digital Training` for online on-demand training.
 
 ---
 
-## acloud guru
+## A Cloud Guru
 
 * <https://acloud.guru/>
 
-(now part of pluralsight)
+(now part of [Pluralsight](https://www.pluralsight.com/cloud-guru))
 
 >
 > "To teach the world to cloud"
@@ -86,7 +86,7 @@ TIP: filter by `Digital Training` for online on-demand training.
 
 ---------------------------------------------------------------------------------------------
 
-## Oreilly
+## O'Reilly
 
 * <https://learning.oreilly.com/>
 
@@ -117,6 +117,8 @@ TIP: filter by `Digital Training` for online on-demand training.
 
 * <https://cloudacademy.com/library/amazon-web-services/>
 
+(now the [QA learning platform](https://www.qa.com/self-paced-learning/))
+
 >
 > "We Accelerate the Innovation Journey
 >
@@ -144,7 +146,7 @@ TIP: Make use of the [roleIQ](https://app.pluralsight.com/roleiq/) to better per
 
 ---
 
-## Future Learn
+## FutureLearn
 
 
 * <https://www.futurelearn.com/courses/>
@@ -185,7 +187,7 @@ TIP: Make use of the [roleIQ](https://app.pluralsight.com/roleiq/) to better per
 ## Other websites worth mentioning
 
 
-* <https://www.draw.io/>  <-- Remember to enable the `AWS2017, AWS2018, AWS2019` stencils, bottom left corner where is says `+ More shapes...`
+* <https://www.draw.io/>  <-- Remember to enable the `AWS2017, AWS2018, AWS2019` stencils, bottom left corner where it says `+ More shapes...`
 
 * <https://www.lucidchart.com> - *"Intelligent diagramming for every team"*
 

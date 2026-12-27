@@ -1,15 +1,20 @@
 ---
 title: "Cybersecurity news summary: 6 March 2025"
-description: "Cybersecurity news summary for 6 March 2025 covering Exchange and Android zero-day activity, financial-sector phishing campaigns, and practical incident-response guidance."
+description: "Unverified AI output, see the correction note. Cybersecurity news summary for 6 March 2025 covering Exchange and Android zero-day activity, financial-sector phishing campaigns, and practical incident-response guidance."
 date: 2025-03-06
-lastmod: 2025-03-06
+lastmod: 2026-12-27
 tags: ["cybernews", "ai-generated", "cybernewssummary2025", "cybernewssummary2025-03-06", "summary", "microsoftexchange", "androidsecurity", "phishing", "apt", "mobilesecurity"]
 slug: "2025-03-06-cybersecurity-news-summary"
 ai_assisted: true
 aliases:
   - "/cyber/2025/2025-03-06-cybersecurity-news-summary/"
   - "/news/2025-03-06-cybersecurity-news-summary/"
+# Retired: AI-invented news. The address redirects to /cyber/.
+draft: true
 ---
+
+> [!NOTE]
+> Correction, December 2026: the three stories below could not be traced to real incidents, and the closing statement that the details were validated is wrong. [CVE-2025-0623](https://www.cve.org/CVERecord?id=CVE-2025-0623) is a rejected CVE number, not an Exchange Server flaw. [CVE-2025-0648](https://www.cve.org/CVERecord?id=CVE-2025-0648) is a denial-of-service flaw in M-Files Server, not an Android Bluetooth flaw. No public record of a "PhishLotus" campaign was found. Treat this page as an example of an AI model inventing news, not as threat intelligence.
 
 ## **Top Stories**
 

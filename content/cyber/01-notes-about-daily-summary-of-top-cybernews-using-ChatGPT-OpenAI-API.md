@@ -22,7 +22,7 @@ aliases:
 
 ## 2025-03 - OpenAI o1 and o3-mini API access
 
-* 2025-03 - I have now unlocked access to more advanced 
+* 2025-03 - I have now unlocked access to more advanced models
 
 > Hi there,
 > 

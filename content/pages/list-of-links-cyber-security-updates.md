@@ -6,7 +6,7 @@ lastmod: 2025-03-04
 tags: ["cyber", "security"]
 ---
 
-This page will be always >> work in progress <<. List of links for websites with updates on Cyber Security and other knowledges areas on Computer Science Knowledge.
+This page will always be >> work in progress <<. List of links to websites with updates on cyber security and other areas of computer science knowledge.
 
 ----
 
@@ -25,7 +25,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 * <https://www.youtube.com/channel/UC4xKdmAXFh4ACyhpiQ_3qBw/videos> - TechLead
 
-- <http://ocw.mit.edu/index.htm>
+- <https://ocw.mit.edu/>
 
 * <https://www.khanacademy.org/>
 
@@ -33,7 +33,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 ## A
 
-### Alienvault
+### AlienVault
 
 * <https://otx.alienvault.com/browse/global/pulses?include_inactive=0&sort=-modified&page=1&limit=10>
 
@@ -55,8 +55,8 @@ This page will be always >> work in progress <<. List of links for websites with
 
 ## C
 
-* <https://github.com/carlospolop?tab=repositories> - `Carlos Polop`, `https://book.hacktricks.xyz`, `PEASS-ng for priviledge escalation` 
-* <https://github.com/carlospolop/PEASS-ng> - `PEASS-ng - Privilege Escalation Awesome Scripts SUITE new generation`
+* <https://github.com/carlospolop?tab=repositories> - `Carlos Polop`, `https://hacktricks.wiki`, `PEASS-ng for privilege escalation`
+* <https://github.com/peass-ng/PEASS-ng> - `PEASS-ng - Privilege Escalation Awesome Scripts SUITE new generation`
 
 * <https://gchq.github.io/CyberChef/> - `CyberChef`
 
@@ -78,7 +78,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 ## E
 
-### edx-org
+### edX
 
 * <https://www.edx.org/school/aws>
 * <https://www.edx.org/>
@@ -90,7 +90,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 * <https://www.freecodecamp.org/learn/information-security/>
 
-* <https://www.youtube.com/c/Freecodecamp/videos> - `Freecodecamp`
+* <https://www.youtube.com/c/Freecodecamp/videos> - `freeCodeCamp`
 
 * <https://www.futurelearn.com/>
 
@@ -115,7 +115,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 ## H
 
-* <https://book.hacktricks.xyz/welcome/readme>
+* <https://hacktricks.wiki/>
 
 ----
 
@@ -128,7 +128,7 @@ This page will be always >> work in progress <<. List of links for websites with
 * <https://immersivelabs.online/>
 * <https://www.immersivelabs.com/labs-and-content/red-team-training/>
 * <https://www.digitalmarketplace.service.gov.uk/g-cloud/services/556859949626618>  
-    `Gov UK > Digital Marketplace > Cloud hosting, software and support > Cloud > softwareImmersive Labs`
+    `Gov UK > Digital Marketplace > Cloud hosting, software and support > Cloud software > Immersive Labs`
 
 
 * <https://www.flashpoint-intel.com/blog/threat-intelligence-lifecycle/> - Threat Intelligence Lifecycle
@@ -139,23 +139,23 @@ This page will be always >> work in progress <<. List of links for websites with
   * 4) Production: Assess intel significance and severity based on business and environmental context.
   * 5) Dissemination and feedback: Report on finished intel, considering urgency and confidentiality.
 
-* Planning and direction
+* Planning and direction<br>
   This stage involves defining a business strategy and goals which the CTI program will support.<br>
   It will cover the information and processes to be protected, priorities, and CTI required to complete this goal.
 
-* Collection
+* Collection<br>
   This stage involves defining what information should be collected in order to resolve a full picture of the threat landscape.<br>
   Threat data will be collected from numerous sources and formats; this data will need to be deduplicated and normalised before use.
 
-* Analysis
+* Analysis<br>
   The analysis stage of the CTI lifecycle involves analysts processing the collected data against the guidance and requirements laid out in the planning and direction stage.<br>
   The analysis should determine the reliability and relevance of the data collected.
 
-* Production
+* Production<br>
   The results of the analysis stage should be delivered to the necessary teams within the organisation.<br>
   The CTI should be distributed to stakeholders in a manner which is suitable for consumption, whether this is a report, presentation, or other format.
 
-* Dissemination and feedback
+* Dissemination and feedback<br>
   Teams that receive CTI should be part of the CTI lifecycle.<br>
   They should report whether the information proved to be valuable against the goals laid out in the planning and direction stages.<br>
   This feedback will be used in the next planning and direction cycle stage.
@@ -178,7 +178,6 @@ This page will be always >> work in progress <<. List of links for websites with
 * <https://training.linuxfoundation.org/resources/?_sft_content_type=free-course> - `link to free-course`
 
 * <https://github.com/Neo23x0/log4shell-detector>
-* 
 
 ----
 
@@ -199,8 +198,8 @@ This page will be always >> work in progress <<. List of links for websites with
 
 * <https://cheatsheetseries.owasp.org/index.html>
 
-* <https://offensive-security.com>
-* <https://help.offensive-security.com/hc/en-us/sections/6970444968596-Penetration-Testing-with-Kali-Linux-PEN-200-> - 
+* <https://www.offsec.com/>
+* <https://help.offensive-security.com/hc/en-us/sections/6970444968596-Penetration-Testing-with-Kali-Linux-PEN-200-> - `PEN-200: Penetration Testing with Kali Linux`
 * <https://www.twitch.tv/offsecofficial>
 
 ----
@@ -256,7 +255,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 * <https://threatconnect.com/resources/webinars/>
 
-* <https://takahiro-oda.medium.com/> - `takahiro oda`, good whireshark tutorials and others.
+* <https://takahiro-oda.medium.com/> - `takahiro oda`, good Wireshark tutorials and others.
 
 ----
 
@@ -299,7 +298,7 @@ This page will be always >> work in progress <<. List of links for websites with
 
 ## Z
 
-* <https://www.zaproxy.org/videos/> - `OWASP ZAP`
+* <https://www.zaproxy.org/videos/> - `ZAP by Checkmarx`, formerly `OWASP ZAP`
 * <https://www.zaproxy.org/zap-deep-dive/>
 * <https://zapcon.io/>
 * <https://www.youtube.com/c/StackHawk/videos> - `StackHawk makes it simple for developers to find, triage, and fix application security bugs. Scan your application for AppSec bugs in the code your team wrote, triage and fix with provided documentation, and automate in your pipeline to prevent future bugs from hitting prod.`
