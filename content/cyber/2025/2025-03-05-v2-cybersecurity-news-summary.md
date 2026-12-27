@@ -9,6 +9,8 @@ ai_assisted: true
 aliases:
   - "/cyber/2025/2025-03-05-v2-cybersecurity-news-summary/"
   - "/news/2025-03-05-v2-cybersecurity-news-summary/"
+# Retired: AI-invented news. The address redirects to /cyber/.
+draft: true
 ---
 
 > [!NOTE]
