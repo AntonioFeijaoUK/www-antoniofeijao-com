@@ -38,7 +38,7 @@ See this list of some of the smartest people ever on Earth, listed by their leve
 
 - Albert Einstein - estimated - `IQ from 160 to 190`, so the middle would be `IQ of 175`, but probably he had more
 
-![Albert Einstein](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/365px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg)
+![Albert Einstein](https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Einstein_1921_by_F_Schmutzer_-_restoration.jpg/330px-Einstein_1921_by_F_Schmutzer_-_restoration.jpg)
 
 - [https://en.wikipedia.org/wiki/Albert_Einstein](https://en.wikipedia.org/wiki/Albert_Einstein)
 
@@ -161,7 +161,7 @@ See this list of some of the smartest people ever on Earth, listed by their leve
 
 - Johann Wolfgang von Goethe - estimated - `IQ of 205`
 
-![Johann Wolfgang von Goethe](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Goethe_%28Stieler_1828%29.jpg/389px-Goethe_%28Stieler_1828%29.jpg)
+![Johann Wolfgang von Goethe](https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Goethe_%28Stieler_1828%29.jpg/330px-Goethe_%28Stieler_1828%29.jpg)
 
 - [https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe](https://en.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe)
 
@@ -181,7 +181,7 @@ See this list of some of the smartest people ever on Earth, listed by their leve
 
 - Leonardo da Vinci - estimated - `IQ of 220`
 
-![Leonardo da Vinci](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Statue_of_Leonardo_DaVinci_in_Uffizi_Alley%2C_Florence%2C_Italy.jpg/327px-Statue_of_Leonardo_DaVinci_in_Uffizi_Alley%2C_Florence%2C_Italy.jpg)
+![Leonardo da Vinci](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Statue_of_Leonardo_DaVinci_in_Uffizi_Alley%2C_Florence%2C_Italy.jpg/330px-Statue_of_Leonardo_DaVinci_in_Uffizi_Alley%2C_Florence%2C_Italy.jpg)
 
 - [https://en.wikipedia.org/wiki/Leonardo_da_Vinci](https://en.wikipedia.org/wiki/Leonardo_da_Vinci)
 
@@ -240,7 +240,7 @@ See this list of some of the smartest people ever on Earth, listed by their leve
 
 - Nikola Tesla - estimated - `IQ of 235`
 
-![Nikola Tesla](https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/358px-Tesla_circa_1890.jpeg)
+![Nikola Tesla](https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Tesla_circa_1890.jpeg/330px-Tesla_circa_1890.jpeg)
 
 - [https://en.wikipedia.org/wiki/Nikola_Tesla](https://en.wikipedia.org/wiki/Nikola_Tesla)
 
@@ -265,7 +265,7 @@ See this list of some of the smartest people ever on Earth, listed by their leve
 
 - Carl Gauss - believed to be - `IQ from 250 to 300`
 
-![Carl Gauss](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Carl_Friedrich_Gauss_1840_by_Jensen.jpg/377px-Carl_Friedrich_Gauss_1840_by_Jensen.jpg)
+![Carl Gauss](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Carl_Friedrich_Gauss_1840_by_Jensen.jpg/330px-Carl_Friedrich_Gauss_1840_by_Jensen.jpg)
 
 - [https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss](https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss)
 
