@@ -1,5 +1,5 @@
 ---
-title: "Raspberry Pi Router Project: DHCP, NAT, Access Point, DNS Ad Blocking and VPN"
+title: "Raspberry Pi Router: DHCP, NAT, Access Point, DNS Ad Blocking and VPN"
 description: "Comprehensive Raspberry Pi project for router, DHCP, NAT, access point, DNS filtering, and VPN-focused home lab networking."
 date: 2021-08-01
 lastmod: 2026-12-25

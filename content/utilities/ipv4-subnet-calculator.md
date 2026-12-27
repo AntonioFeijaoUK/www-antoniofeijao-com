@@ -13,6 +13,11 @@ main_class: subnet-calculator-page
     parent network. The calculator shows the network range, broadcast address, and usable address count, follows RFC
     3021 semantics for <code>/31</code>, and lets you split or merge subnets in place.
   </p>
+  <p>
+    In AWS, take five addresses off the total in each subnet, because
+    <a href="https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html" target="_blank" rel="noopener">AWS reserves the first four and the last one</a>.
+    For example, a <code>/28</code> has 11 addresses that you can use, not 14.
+  </p>
 </section>
 <section class="subnet-tool-panel" aria-labelledby="subnet-tool-form-title">
   <h2 id="subnet-tool-form-title" class="visually-hidden">Subnet input</h2>

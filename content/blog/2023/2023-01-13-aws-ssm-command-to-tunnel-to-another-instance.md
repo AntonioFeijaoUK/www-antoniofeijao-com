@@ -1,5 +1,5 @@
 ---
-title: "AWS SSM command to tunnel proxy network traffic to another remote instance"
+title: "AWS SSM: tunnel traffic through an instance to a remote host"
 description: "AWS SSM port-forwarding command examples to proxy traffic through one instance and securely reach internal remote services."
 date: 2023-01-13
 lastmod: 2026-12-25

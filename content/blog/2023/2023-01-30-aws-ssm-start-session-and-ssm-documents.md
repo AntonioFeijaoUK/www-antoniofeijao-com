@@ -1,5 +1,5 @@
 ---
-title: "AWS SSM documents and SSM start-session command to ssh directly to an instance without using the ssh keys"
+title: "AWS SSM start-session: connect to an instance without SSH keys"
 description: "AWS SSM start-session and document usage notes for instance access without SSH keys, with supporting CLI query examples."
 date: 2023-01-30
 lastmod: 2026-12-25
