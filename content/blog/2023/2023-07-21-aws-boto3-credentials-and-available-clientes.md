@@ -1,5 +1,5 @@
 ---
-title: "AWS boto3 credentials, boto session and boto3 available clients in python for the region the session was created."
+title: "AWS boto3 credentials, sessions and available clients in Python"
 description: "In-depth boto3 credential and session notes, including methods to inspect available AWS clients and token-based runtime context."
 date: 2023-07-21
 lastmod: 2026-12-25

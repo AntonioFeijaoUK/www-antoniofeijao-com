@@ -1,5 +1,5 @@
 ---
-title: "The Power of Knowledge Sharing and Education: Lessons from the Library of Alexandria"
+title: "The Power of Knowledge Sharing: Lessons from the Library of Alexandria"
 description: "Reflective article on knowledge sharing and education, inspired by the Library of Alexandria and modern learning culture."
 date: 2024-07-29
 topics: [general]

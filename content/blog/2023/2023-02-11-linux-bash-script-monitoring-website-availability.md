@@ -1,5 +1,5 @@
 ---
-title: "Linux bash script, basic script that records the website availability HTTP code 200s, 300s, 400s, 500s"
+title: "Bash script to monitor website availability and HTTP status codes"
 description: "Bash script example to monitor website availability and log HTTP response status classes for basic uptime tracking."
 date: 2023-02-11
 lastmod: 2026-12-27

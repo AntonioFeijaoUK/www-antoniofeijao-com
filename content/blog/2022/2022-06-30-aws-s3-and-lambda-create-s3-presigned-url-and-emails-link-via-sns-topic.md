@@ -1,5 +1,5 @@
 ---
-title: "AWS S3 PutObject automatically creates an S3 presigned URL and emails the link via SNS topic"
+title: "S3 upload notifications: email a presigned URL with Lambda and SNS"
 description: "AWS Lambda workflow triggered by S3 uploads to generate presigned URLs and send notification links via SNS."
 date: 2022-06-30
 lastmod: 2026-12-25

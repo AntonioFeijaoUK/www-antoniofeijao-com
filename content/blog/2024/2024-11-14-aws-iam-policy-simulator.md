@@ -70,6 +70,8 @@ The results can point to misconfigured policies, such as over-permissive access 
 
 The simulator evaluates policies; it does not make the real request. Results can differ from your live environment, so still test the actual access.
 
+If the account is in AWS Organizations, the simulator also [evaluates service control policies (SCPs)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_testing-policies.html), but it does not support resource control policies (RCPs). An action that shows as allowed can still be blocked by an RCP.
+
 ---
 
 ## Common Scenarios

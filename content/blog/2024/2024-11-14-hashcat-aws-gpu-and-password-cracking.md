@@ -1,5 +1,5 @@
 ---
-title: "Hashcat on AWS NVIDIA GPUs and password cracking, including performance benchmarks"
+title: "Hashcat on AWS NVIDIA GPUs: password cracking benchmarks"
 description: "Educational Hashcat walkthrough with attack modes and AWS GPU benchmarks, showing password cracking speed differences and practical defensive recommendations for stronger authentication."
 date: 2024-11-14
 lastmod: 2026-12-25

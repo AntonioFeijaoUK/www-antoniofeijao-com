@@ -8,4 +8,9 @@ Licence: CC BY 4.0. Please cite the page URL and the author.
 ## {{ .Title }}
 
 {{ range .Pages }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
-{{ end }}{{ end -}}
+{{ end }}{{ end }}
+## Reference pages and tools
+
+{{ range (site.GetPage "/pages").Pages.ByTitle }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}{{ range (site.GetPage "/utilities").Pages.ByTitle }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end -}}

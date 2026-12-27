@@ -1,5 +1,5 @@
 ---
-title: "AWS Route53 Domains via the AWS CLI with aws route53domains list-prices"
+title: "List domain prices with aws route53domains list-prices"
 description: "AWS Route53 Domains CLI guide for listing domain pricing and processing API output locally for faster analysis."
 date: 2023-02-17
 lastmod: 2026-12-25

@@ -1,5 +1,5 @@
 ---
-title: "AWS CLI command-line script - How to automatically delete the Default-VPCs in all AWS regions"
+title: "Script to delete the default VPC in every AWS region"
 description: "AWS CLI script walkthrough for deleting default VPCs across regions, with dependency caveats and permission considerations."
 date: 2023-09-27
 lastmod: 2026-12-25
