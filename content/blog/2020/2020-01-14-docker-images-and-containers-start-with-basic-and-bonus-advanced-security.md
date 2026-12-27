@@ -2,6 +2,7 @@
 title: "Docker images and containers: basics and security"
 description: "Docker basics and security-focused starter notes covering image/container commands and practical hardening considerations for safer container usage."
 date: 2020-01-14
+lastmod: 2026-12-25
 topics: [security]
 tags: ["training", "aws", "containers", "docker", "cloud", "security", "best-practices"]
 aliases:
@@ -9,35 +10,35 @@ aliases:
   - "/training/aws/containers/docker-images-and-containers-start-with-basic-and-bonus-advanced-security/"
 ---
 
-Docker images and containers start with basic and bonus advanced security ![Docker logo](https://www.docker.com/sites/default/files/d8/2019-07/vertical-logo-monochromatic.png)
+Docker images and containers: start with the basics, plus bonus advanced security.
 
-## Sample basic command for Docker containers and images
+## Sample basic commands for Docker containers and images
 
-`docker --help` - list the help options for `docker` command
+`docker --help` - list the help options for the `docker` command
 
-`docker run --help` - list the help option for `docker run` command
+`docker run --help` - list the help options for the `docker run` command
 
-`docker images` - list your local docker images
+`docker images` - list your local Docker images
 
-`docker ps` - list local running docker containers
+`docker ps` - list local running Docker containers
 
-`docker ps -a` - list local running OR stopped docker containers
+`docker ps -a` - list all local Docker containers, running and stopped
 
-`docker rm f66ae9b25d96` - remove docker container with ID f66ae9b25d96
+`docker rm f66ae9b25d96` - remove the stopped Docker container with ID f66ae9b25d96
 
-`docker run --rm centos:7 tail -f /dev/null` - runs a docker container from image `centos:7`, keeps container running with `tail -f /dev/null` command
+`docker run --rm centos:7 tail -f /dev/null` - runs a Docker container from the image `centos:7`, keeps the container running with the `tail -f /dev/null` command, and removes the container when it stops (`--rm`). CentOS 7 reached end of life on 30 June 2024, so use a supported image for anything new
 
-`docker exec -it 513ee56fde09 /bin/sh` - interactive shell on the container that is running
+`docker exec -it 513ee56fde09 /bin/sh` - interactive shell in a container that is already running
 
-`docker exec -it -u root 8891619cbcf0 /bin/sh` - interactive shell with sudo privileges (NOT RECOMMENDED, security risk)
+`docker exec -it -u root 8891619cbcf0 /bin/sh` - interactive shell as the `root` user inside the container (NOT RECOMMENDED, security risk). Many images already run as `root` by default, so set a non-root `USER` in your own images
 
-`docker kill 513ee56fde09` - kill (stops) the docker container that was running
+`docker kill 513ee56fde09` - kills the running Docker container immediately. Prefer `docker stop`, which gives the process time to shut down cleanly
 
-`docker run ubuntu` - runs a docker container with version ubuntu. It will download the docker image `ubuntu:latest` from [docker-hub](https://hub.docker.com/) if it does not find it locally in the machine.
+`docker run ubuntu` - runs a Docker container from the `ubuntu` image. It will download the Docker image `ubuntu:latest` from [Docker Hub](https://hub.docker.com/) if it does not find it locally on the machine.
 
-`docker pull amazonlinux` - updates the local docker images named `
+`docker pull amazonlinux` - downloads or updates the local Docker image named `amazonlinux:latest`
 
-`docker commit 3808b8454239 centos-suresh:v01` - save current container with a image, which you can run more containers after
+`docker commit 3808b8454239 centos-suresh:v01` - saves the current container as an image, from which you can run more containers later
 
 (...)
 
@@ -51,7 +52,7 @@ Docker images and containers start with basic and bonus advanced security ![Dock
 
 `chroot`
 
-`unshared`
+`unshare`
 
 `....`
 

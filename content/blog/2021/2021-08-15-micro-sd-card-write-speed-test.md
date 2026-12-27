@@ -2,7 +2,7 @@
 title: "Micro-SD cards write speed test"
 description: "Practical microSD write-speed comparison notes from Raspberry Pi imaging workflows to evaluate card performance differences."
 date: 2021-08-15
-lastmod: 2021-08-15
+lastmod: 2026-12-25
 topics: [raspberry-pi]
 tags: ["linux", "raspberry-pi", "ssh", "dd", "micro-sd"]
 aliases:
@@ -10,11 +10,11 @@ aliases:
   - "/linux/raspberry-pi/micro-sd-cards-write-speed-test/"
 ---
 
-While copy the Raspberry Pi image into a couple of micro-sd cards using the method "setting up a headless raspberry pi" (link below),
+While copying the Raspberry Pi image onto a couple of micro-sd cards using the method "setting up a headless raspberry pi" (link below),
 
 source <https://www.raspberrypi.org/documentation/computers/configuration.html#setting-up-a-headless-raspberry-pi>
 
-I noticed the different speeds writes betweek micro-sd cards, therefore, create this post to list their writing speed.
+I noticed different write speeds between micro-sd cards, so I created this post to list them.
 
 ---
 
@@ -28,6 +28,9 @@ I noticed the different speeds writes betweek micro-sd cards, therefore, create 
 
 ----
 
+> [!NOTE]
+> Update, December 2026: the `wpa_supplicant.conf` step below no longer works on Raspberry Pi OS Bookworm (2023) or later. See [Install and connect to a Raspberry Pi without monitor](/blog/raspberry-pi-install-and-connect-without-monitor/).
+
 ```bash
 touch /Volumes/boot/ssh
 
@@ -35,7 +38,7 @@ touch /Volumes/boot/wpa_supplicant.conf
 
 #vim /Volumes/boot/wpa_supplicant.conf
 
-cat <<EOF > /Volumes/boot/wpa_supplicant.conf
+cat <<'EOF' > /Volumes/boot/wpa_supplicant.conf
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 country=GB
@@ -62,7 +65,7 @@ EOF
 
 ### micro-sd card write speed results
 
-sd-card - Sandisk Extreme 32 GB, V30, [3] A1  
+sd-card - SanDisk Extreme 32 GB, V30, [3] A1  
 1874853888 bytes transferred in 26.577356 secs (70543281 bytes/sec) - 70.54 MB/sec  
 
 sd-card - Lexar 1000x, 32 GB [3]  
@@ -72,10 +75,10 @@ sd-card - Lexar 633x, 32 GB [1]
 1874853888 bytes transferred in 105.653969 secs (17745229 bytes/sec) - 17.74 MB/sec  
 
 
-sd-card - ScanDisk Ultra, 16 GB, A1 (10)  
+sd-card - SanDisk Ultra, 16 GB, A1 (10)  
 1874853888 bytes transferred in 138.986259 secs (13489491 bytes/sec) - 13.48 MB/sec  
 
-sd-card - Sandisk Ultra, 64 GB, (10)  
+sd-card - SanDisk Ultra, 64 GB, (10)  
 1874853888 bytes transferred in 258.922797 secs (7240976 bytes/sec) - 7.24 MB/sec  
 
 

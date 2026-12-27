@@ -10,17 +10,19 @@ aliases:
   - "/linux/networking/yum-provide-which-package-contains-the-command/"
 ---
 
-See how to find the package you will need to install for the command you are looking for. Example, I was looking for the `tshark` command, but a simple `yum search tshark` was not returning any results. See how I found the linux command.
+See how to find the package you will need to install for the command you are looking for. For example, I was looking for the `tshark` command, but a simple `yum search tshark` was not returning any results. See how I found the Linux command.
 
-I ran this on a EC2 instances `Amazon Linux v2`, I wanted to run the command `tshark` but this was not available.
+I ran this on an EC2 instance with `Amazon Linux 2`; I wanted to run the command `tshark` but this was not available.
 
-So, I searched for it with `yum search tshark` and package was not found.
+So, I searched for it with `yum search tshark` and the package was not found.
 
-A did quick research online and found in [here](https://www.question-defense.com/2010/03/07/install-tshark-on-centos-linux-using-the-yum-package-manager) a command that almost got forgotten!
+I did some quick research online and found [here](https://www.question-defense.com/2010/03/07/install-tshark-on-centos-linux-using-the-yum-package-manager) a command that almost got forgotten!
 
 `yum whatprovides {COMMAND}`
 
 I decided to write this article to remind me of this command and it might be useful for you too.
+
+In this case, the `tshark` command is in the `wireshark` package.
 
 ![yum whatprovides tshark](/assets/images/tshark-install-yum-whatprovides.webp)
 

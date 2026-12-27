@@ -25,4 +25,4 @@ AWS Global Infrastructure
 
 - Edge Locations
 
-Check the [training links](/training-links/) page where I have links to the official AWS trainings so you can understand more about these topics.
+Check the [training links](/training-links/) page where I have links to the official AWS training so you can understand more about these topics.

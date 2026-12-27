@@ -9,20 +9,21 @@ aliases:
   - "/python3/learning/first-commands/python3-start-learning-first-commands/"
 ---
 
-So, if you just start learning Python 3, where are some tips to help you start.
+So, if you have just started learning Python 3, here are some tips to help you start.
 
-Assume you already installed `Python 3` and is worked properly, here is simple commands to start.
+Assuming you have already installed `Python 3` and it is working properly, here are some simple commands to start with.
 
 ----
 
 ## import this in Python 3
 
-Start the python3 then type `import this`, and you should get the output below.
+Start `python3`, then type `import this`, and you should get the output below.
 
-Basically is a "best practices" for coding.
+It is basically a set of guiding principles for writing Python code.
 
 ```python
-import this 
+import this
+
 The Zen of Python, by Tim Peters
 
 Beautiful is better than ugly.
@@ -50,7 +51,7 @@ Namespaces are one honking great idea -- let's do more of those!
 
 ## ask for help in Python 3
 
-The `help()` command will be like a manual and samples commands
+The `help()` command works like a built-in manual
 
 ```python
 help()
@@ -72,7 +73,7 @@ or summary contain a given string such as "spam", type "modules spam".
 
 ### List available modules in Python 3 with help command
 
-After executing `help()`, simply type `modules`.
+After executing `help()`, simply type `modules`. The output below is from Python 3.8, so your list will be different: some of these modules, such as `asyncore`, `imp` and `distutils`, have since been removed from Python.
 
 ```python
 help> modules
@@ -227,12 +228,12 @@ CLASSES
         (....)
 ```
 
-you get the idea...
+You get the idea...
 
 
 ----
 
-## use dir in Python 3 to see what is available on the module
+## use dir in Python 3 to see what is available in a module
 
 ```python
 import http
@@ -256,9 +257,11 @@ dir(http)
 
 ----
 
-## use type to confirm the type of variable
+## use type to confirm the type of a variable
 
-```python3
+The output below is from `ipython`. The standard `python3` prompt shows `<class 'str'>` instead of `str`.
+
+```python
 var1 = 'a'
 var2 = 1
 var3 = ('a','b','c')
@@ -283,7 +286,8 @@ dict
 
 ## Conclusion
 
-On this page I mentioned :
+On this page I mentioned:
+
 * `import this`
 * `help()`
 * `help> modules`
@@ -292,10 +296,10 @@ On this page I mentioned :
 * `dir(imported_module)`
 * `type(var...)`
 
-I hope these tips will help you explore Python 3 further and at the same time having some fun.
+I hope these tips will help you explore Python 3 further and have some fun at the same time.
 
-There are, of course various free resources online,  
-for example this one <https://www.tutorialspoint.com/python3/index.htm> .
+There are, of course, various free resources online,  
+for example this one <https://www.tutorialspoint.com/python3/index.htm>.
 
 
 Have fun learning,

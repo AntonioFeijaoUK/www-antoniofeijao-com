@@ -2,7 +2,7 @@
 title: "The Fragility Tower: A Technical Reading of Modern Digital Infrastructure"
 description: "A technical but slightly satirical analysis of a modern internet dependency tower, covering supply-chain risk, cloud concentration, open-source sustainability, memory safety, DNS, AI risk, and the physical foundations beneath software."
 date: 2026-05-13
-lastmod: 2026-05-13
+lastmod: 2026-12-25
 topics: [security]
 tags: ["security", "infrastructure", "software engineering", "software supply chain", "open source", "dependency risk", "cloud security", "dns", "aws", "cloudflare", "crowdstrike", "left-pad", "memory safety", "rust", "c", "ai security", "prompt injection", "devops", "sre", "architecture"]
 image: "/assets/images/blog/modern-infrastructure-fragility-tower-darkblue-social.jpg"
@@ -301,7 +301,7 @@ Use-after-free, buffer overflow, double free, out-of-bounds access, and data rac
 
 Governments and security agencies have increasingly encouraged memory-safe languages for security-sensitive code.
 
-The US Office of the National Cyber Director published guidance in 2024 urging better software security at the memory-safety level.
+The US Office of the National Cyber Director published a report in 2024 urging the industry to adopt memory-safe languages and better ways of measuring software security.
 
 In practice, Rust is appearing where performance and safety both matter: TLS implementations such as Rustls, operating-system components, browser components, cloud infrastructure, command-line tools, and security-sensitive services.
 
@@ -393,7 +393,7 @@ This is the recurring theme: boring is not the opposite of important. Boring is 
 
 ## Linux, Linus, IBM, K&R, and the old foundations
 
-**"A LINUX FOUNDATION"** and **"Linus Torvalds"** point at Linux as a foundational layer of modern computing.
+**"LINUX FOUNDATION"** and **"Linus Torvalds"** point at Linux as a foundational layer of modern computing.
 
 Linux runs enormous portions of cloud infrastructure, containers, Android, embedded devices, network appliances, CI runners, Kubernetes clusters, supercomputers, and developer environments.
 
@@ -481,4 +481,4 @@ It is disciplined engineering, good maintenance, honest dependency accounting, a
 - CrowdStrike post-incident executive summary for the 19 July 2024 Falcon update outage: ["CrowdStrike PIR Executive Summary"](https://www.crowdstrike.com/content/dam/crowdstrike/www/en-us/wp/2024/07/CrowdStrike-PIR-Executive-Summary.pdf).
 - Cloudflare explanation of LavaRand and lava-lamp entropy: ["How do lava lamps help with Internet encryption?"](https://www.cloudflare.com/learning/ssl/lava-lamp-encryption/).
 - AWS outage analysis from ThousandEyes: ["AWS Outage Analysis: December 7 & 10, 2021"](https://www.thousandeyes.com/blog/aws-outage-analysis-dec-7-2021).
-- US Office of the National Cyber Director memory-safety report: ["Back to the Building Blocks: A Path Toward Secure and Measurable Software"](https://www.whitehouse.gov/wp-content/uploads/2024/02/Final-ONCD-Technical-Report.pdf).
+- US Office of the National Cyber Director memory-safety report: ["Back to the Building Blocks: A Path Toward Secure and Measurable Software"](https://bidenwhitehouse.archives.gov/wp-content/uploads/2024/02/Final-ONCD-Technical-Report.pdf).

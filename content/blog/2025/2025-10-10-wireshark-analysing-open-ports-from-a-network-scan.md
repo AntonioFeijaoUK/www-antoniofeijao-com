@@ -2,7 +2,7 @@
 title: "Analysing Open Ports from a Network Scan using Wireshark"
 description: "Learn to identify open TCP and UDP ports from packet captures using Wireshark filters and tshark commands, with practical examples for SYN, ACK, ICMP and scan validation."
 date: 2025-10-10
-lastmod: 2025-10-10
+lastmod: 2026-12-25
 topics: [security]
 tags: ["wireshark", "networking", "nmap"]
 aliases:
@@ -27,11 +27,11 @@ Different scan techniques produce different network signatures.
 The way open ports are confirmed depends on the **transport protocol** and **scan method** used:
 <!--more-->
 
-| Scan Type | Protocol | Typical Open-Port Response |
+| Scan Type | Protocol | Typical Response |
 |------------|-----------|----------------------------|
 | TCP SYN Scan | TCP | Target replies with `SYN/ACK` |
 | TCP Connect Scan | TCP | Full 3-way handshake (SYN → SYN/ACK → ACK) |
-| UDP Scan | UDP | No response (open) or ICMP Port Unreachable (closed) |
+| UDP Scan | UDP | UDP reply (open), no response (open or filtered) or ICMP Port Unreachable (closed) |
 
 ---
 
@@ -64,10 +64,10 @@ ip.src == 192.168.1.25 && tcp.flags.syn == 1 && tcp.flags.ack == 1
 ### **Filter for completed handshakes**
 
 ```wireshark
-ip.src == 192.168.1.18 && tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.flags.fin == 0 && tcp.flags.rst == 0
+ip.src == 192.168.1.18 && tcp.flags.ack == 1 && tcp.flags.syn == 0 && tcp.flags.fin == 0 && tcp.flags.reset == 0
 ```
 
-Together, these indicate successful TCP connections to open ports.
+Together, these indicate successful TCP connections to open ports. The second filter also matches later ACK and data packets from the scanner, so read it alongside the SYN/ACK results.
 
 ---
 
@@ -83,6 +83,14 @@ ip.src == 192.168.1.25 && icmp.type == 3 && icmp.code == 3
 ```
 
 If a UDP packet is sent from the scanner and **no ICMP response** follows, that port is either **open or filtered**.
+
+### **Wireshark Filter for Open UDP Ports**
+
+A UDP reply from the target confirms that the port is open. The `udp.srcport` field shows which one:
+
+```wireshark
+ip.src == 192.168.1.25 && udp && !icmp
+```
 
 ---
 
@@ -110,10 +118,10 @@ This command:
 For a graphical overview:
 
 1. Open **Statistics → Conversations → TCP**.  
-2. Sort by the **Address B** column (the target host).  
-3. Look for connections where the **State** shows multiple packets exchanged (SYN, SYN/ACK, ACK).  
+2. Sort by the **Port B** column (normally the port on the target host).  
+3. Compare the packet counts in each direction. A closed port normally shows one packet each way (SYN, then RST/ACK), while an open port shows more (SYN, SYN/ACK, then ACK or RST).  
 
-Alternatively, use **Statistics → Endpoints → TCP** to summarise all TCP ports and connections.
+Alternatively, use **Statistics → Endpoints → TCP** to summarise all TCP addresses and ports.
 
 ---
 
@@ -122,7 +130,7 @@ Alternatively, use **Statistics → Endpoints → TCP** to summarise all TCP por
 | Scenario | Filter | Meaning |
 |-----------|---------|----------|
 | TCP SYN scan | `ip.src==192.168.1.25 && tcp.flags.syn==1 && tcp.flags.ack==1` | Target port open |
-| TCP Connect scan | `ip.src==192.168.1.18 && tcp.flags.ack==1 && tcp.flags.syn==0 && tcp.flags.fin==0 && tcp.flags.rst==0` | Full connection established |
+| TCP Connect scan | `ip.src==192.168.1.18 && tcp.flags.ack==1 && tcp.flags.syn==0 && tcp.flags.fin==0 && tcp.flags.reset==0` | Full connection established |
 | UDP scan | `ip.src==192.168.1.25 && icmp.type==3 && icmp.code==3` | Closed UDP port (absence implies open/filtered) |
 | Extract open ports | `tshark -r scan.pcap -Y "...SYN/ACK..." -T fields -e tcp.srcport \| sort -n \| uniq` | List of open ports |
 

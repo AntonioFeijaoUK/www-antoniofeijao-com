@@ -1,5 +1,5 @@
 ---
-title: "AWS userInfo cookie extra account and username or role information"
+title: "AWS userInfo cookie extract account and username or role information"
 description: "Technique for extracting AWS console userInfo cookie data to display account and role context in custom browser workflows."
 date: 2023-07-04
 topics: [aws]
@@ -10,12 +10,12 @@ aliases:
 ---
 
 AWS Console information. Reading the `userInfo` cookie information to display, alert, or anything else you want.  
-For example, include a banner on your AWS console with highlighting when you login as "AWS Administrator" role.  
+For example, include a banner on your AWS console that highlights when you log in with the "AWS Administrator" role.  
 This can then be used in various applications.
 
 ---
 
-## sample code that "grabs" the `userInfo` and create an banner alert
+## sample code that "grabs" the `userInfo` and creates an alert
 
 ```javascript
 javascript:(function () {

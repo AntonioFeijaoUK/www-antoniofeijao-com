@@ -2,6 +2,7 @@
 title: "CloudWatch Logs filter patterns for CloudTrail and VPC Flow Logs"
 description: "Collection of AWS CloudWatch and CloudTrail filter pattern examples for VPC flow logs, failed sign-ins, non-MFA logins, and source IP exclusions."
 date: 2019-08-08
+lastmod: 2026-12-25
 topics: [aws]
 tags: ["aws", "linux", "security"]
 aliases:
@@ -9,9 +10,9 @@ aliases:
   - "/aws/linux/security/aws-cloudwatch-logs-cloudtrail-logs-filters-sample/"
 ---
 
-AWS VPC flowlogs CloudWatch logs CloudTrail logs and filters examples
+AWS CloudWatch Logs filter examples for VPC Flow Logs and CloudTrail logs.
 
-Official Documentations - <https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html>
+Official documentation - <https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html>
 
 ---
 
@@ -33,13 +34,13 @@ Official Documentations - <https://docs.aws.amazon.com/AmazonCloudWatch/latest/l
 
 `!=`    -- NOT EQUAL
 
-`<`     -- SMALL THAN
+`<`     -- LESS THAN
 
-`>`     -- GRATER THEN
+`>`     -- GREATER THAN
 
-`<=`    -- SMALL OR EQUAL
+`<=`    -- LESS THAN OR EQUAL
 
-`>=`    -- GRATER OR EQUAL
+`>=`    -- GREATER THAN OR EQUAL
 
 `&&`    -- AND
 
@@ -49,17 +50,21 @@ Official Documentations - <https://docs.aws.amazon.com/AmazonCloudWatch/latest/l
 
 ## Cloud Trail Logs Filter examples
 
-- filter by Failure Console Logins  'ConsoleLogin="Failure"'
+- filter by failed console logins 'ConsoleLogin="Failure"'
 
 `{ $.eventSource = "signin.amazonaws.com" && $.responseElements.ConsoleLogin = "Failure" }`
 
-- exclude know IP address
+- exclude known IP addresses
 
 `{ ($.sourceIPAddress != "52.123.123.5") && ($.sourceIPAddress != "33.123.123.*") && ($.sourceIPAddress != "*.amazonaws.com") }`
 
 - AWS login without using MFA
 
 `{ $.eventSource="signin.amazonaws.com" && $.additionalEventData.MFAUsed="No" }`
+
+Federated and SSO logins usually show `MFAUsed` as `No`, even when the identity provider enforced MFA. To avoid these false positives, match only successful IAM user logins:
+
+`{ ($.eventName = "ConsoleLogin") && ($.additionalEventData.MFAUsed != "Yes") && ($.userIdentity.type = "IAMUser") && ($.responseElements.ConsoleLogin = "Success") }`
 
 ---
 

@@ -11,7 +11,7 @@ aliases:
 
 Python 3 prints `Merry Christmas Everyone!`
 
-Merry Christmas with Python3 script
+Merry Christmas with a Python 3 script
 
 ```python
 

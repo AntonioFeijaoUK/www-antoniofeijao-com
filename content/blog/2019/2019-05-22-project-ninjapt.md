@@ -1,6 +1,6 @@
 ---
 title: "Project NinjaPT: recovering a Linux, MySQL and MediaWiki site"
-description: "Project summary describing Linux, MySQL, and Wikimedia content recovery and decoupling work for migration and service separation goals."
+description: "Project summary describing Linux, MySQL, and MediaWiki content recovery and decoupling work for migration and service separation goals."
 date: 2019-05-22
 topics: [general]
 tags: ["aws", "linux", "migration", "dns", "sql", "apache"]
@@ -11,10 +11,10 @@ aliases:
 
 `Ninja.pt`
 
-Recovery and decoupling of Linux Centos with MySQL Database and WikiMedia articles.
+Recovery and decoupling of a Linux CentOS server with a MySQL database and MediaWiki articles.
 
-Decouple of:
+Decoupling of:
 
 * `Linux Server`
 * `MySQL database`
-* `Wikimedia articles`
+* `MediaWiki articles`

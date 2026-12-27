@@ -9,6 +9,8 @@ aliases:
   - "/aws/linux/linux-dig-troubleshooting-dns-records-and-domain/"
 ---
 
-Sample usage of Linux dig command for dns troubleshooting
+Sample usage of the Linux `dig` command for DNS troubleshooting
 
 `dig DOMAIN RECORD-TYPE @DNS-SERVER`
+
+For example, `dig example.com MX @1.1.1.1`

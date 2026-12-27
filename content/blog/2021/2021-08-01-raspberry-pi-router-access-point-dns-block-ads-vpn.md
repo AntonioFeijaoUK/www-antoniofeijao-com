@@ -2,7 +2,7 @@
 title: "Raspberry Pi Router Project: DHCP, NAT, Access Point, DNS Ad Blocking and VPN"
 description: "Comprehensive Raspberry Pi project for router, DHCP, NAT, access point, DNS filtering, and VPN-focused home lab networking."
 date: 2021-08-01
-lastmod: 2021-08-05
+lastmod: 2026-12-25
 topics: [raspberry-pi]
 tags: ["projects", "linux", "raspberry-pi", "ssh", "dd", "vpn", "router", "block-ads", "openvpn", "encryption", "privacy", "security"]
 aliases:
@@ -16,6 +16,14 @@ Please note:<br>
 <br>
     **USE AT YOUR OWN RESPONSIBILITY**<br>
 <br>
+
+> [!NOTE]
+> Update, December 2026: these notes are for Raspberry Pi OS Buster (2021). Later versions changed several steps:
+>
+> - No default `pi` user or password (since April 2022).
+> - `wpa_supplicant.conf` in the boot partition is ignored (since Bookworm, 2023). Use Raspberry Pi Imager to set the user, SSH and Wi-Fi.
+> - NetworkManager replaces `dhcpcd`, so `/etc/dhcpcd.conf` is not used (since Bookworm).
+> - `cmdline.txt` and `config.txt` are in `/boot/firmware/` (since Bookworm).
 
 ----
 
@@ -54,9 +62,9 @@ diskutil unmountDisk /dev/disk4
 After extracting the image file from the Raspberry Pi OS zip file,<br>
 copy it using `dd` command into the SD-card disk.
 
-Note the **/dev/rdisk4/**, rdisk is the "raw disk", this speeds up the copying.
+Note the **/dev/rdisk4**, rdisk is the "raw disk", this speeds up the copying.
 
-> You can check my other post about micro-sd writing speed test in here [micro-SD card write speed test](/blog/micro-sd-card-write-speed-test/).
+> You can check my other post about micro-sd writing speed test here [micro-SD card write speed test](/blog/micro-sd-card-write-speed-test/).
 
 ```bash
 sudo dd bs=1m if=2021-05-07-raspios-buster-armhf-lite.img of=/dev/rdisk4; sync
@@ -78,7 +86,7 @@ While I have the micro-sd card in the laptop, I want the Raspberry Pi to have SS
 
 Remember to update for your settings, update for your wireless name, password and country.
 
-In `priority`, then highest wins.
+For `priority`, the highest wins.
 
 ```bash
 touch /Volumes/boot/ssh
@@ -87,7 +95,7 @@ touch /Volumes/boot/wpa_supplicant.conf
 
 #vim /Volumes/boot/wpa_supplicant.conf
 
-cat <<EOF > /Volumes/boot/wpa_supplicant.conf
+cat <<'EOF' > /Volumes/boot/wpa_supplicant.conf
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 country=GB
@@ -125,7 +133,7 @@ EOF
 
 While in here, you can disable IPv6 for the Raspberry Pi.
 
-add `ipv6.disable=1` at the almost end of the file `cmdline.txt` , add it just before the `ini=/....` script that will run on first boot.
+add `ipv6.disable=1` almost at the end of the file `cmdline.txt`, just before the `init=/....` script that will run on first boot.
 
 ```bash
 vim /Volumes/boot/cmdline.txt
@@ -157,21 +165,21 @@ diskutil eject /dev/disk4
 
 ## Turn on your Raspberry PI connect via SSH and start the configurations
 
-Insert the micro-sd card in the Raspberry Pi, turn the Raspberry Pi on and "look" for it on your router or look for a new device on your wifi (wireless) network.
+Insert the micro-sd card in the Raspberry Pi, turn the Raspberry Pi on and "look" for it on your router, or look for a new device on your wifi (wireless) network.
 
-Them, SSH into the Raspberry Pi and let the fun stuff (configurations) beggin!
+Then, SSH into the Raspberry Pi and let the fun stuff (configurations) begin!
 
-I my case, I used `nmap` to find the new device on the network.
+In my case, I used `nmap` to find the new device on the network.
 
 `nmap -sT -p 22 --open 192.168.1.0/24`
 
-when you find your new device
+When you find your new device
 
 `ssh pi@192.168.1.XXX` <<--- IP of the new device, Raspberry Pi
 
-Raspberry Pi default password if `raspberry`
+Raspberry Pi default password is `raspberry`
 
-1) As soon as you connect to the Raspberry Pi, change the default with `sudo passwd pi` command
+1) As soon as you connect to the Raspberry Pi, change the default password with `sudo passwd pi` command
 
 ```bash
 sudo passwd pi
@@ -192,7 +200,7 @@ sudo apt-get upgrade
   (...) 
 ```
 
-or shorter version if some extras
+or a shorter version with some extras
 
 ```bash
 sudo su
@@ -209,7 +217,7 @@ apt autoremove -y
 apt install vim -y
 ```
 
-add your favourite alias is you have some
+Add your favourite aliases if you have some
 
 ```bash
  echo "alias ll='ls -alhF --group-directories-first --color=always'" >> /etc/bash.bashrc
@@ -219,17 +227,20 @@ Reboot and reconnect
 
 3) Update the Raspberry Pi firmware (optional)
 
-Update the Raspberry Pi firmware is option
+Updating the firmware this way is optional, and you normally do not need it: `apt` already installs the stable firmware.
+
+> [!WARNING]
+> `rpi-update` installs pre-release firmware and kernels, which can leave the system unstable or unable to boot. Raspberry Pi recommends it only for testing, or when one of its engineers asks you to use it. Back up first.
 
 ```bash
 sudo rpi-update
 ```
 
-4) Use own Raspberry Pi config command 
+4) Use Raspberry Pi's own config command
 
-Review configurations and change what is meanful for you.
+Review configurations and change what is meaningful for you.
 
-I recommend to give a name to the Raspberry Pi to meaninful.
+I recommend giving the Raspberry Pi a meaningful name.
 
 ```bash
 sudo raspi-config
@@ -241,12 +252,12 @@ Reboot
 
 ## Disable IPV6
 
-(you can skip this steps if you did this on the "additional bonus step" mentioned above.)
+(you can skip this step if you did this on the "additional bonus step" mentioned above.)
 
 <https://www.raspberrypi.org/forums/viewtopic.php?t=256349>
 
 
-Add `ipv6.disable=1` to the end of `/boot/cmdline.txt` file
+Add `ipv6.disable=1` to the end of the line in the `/boot/cmdline.txt` file (it must stay as one single line)
 
 Reboot
 
@@ -258,7 +269,7 @@ If you don't need Bluetooth, you can disable it and remove unnecessary files
 
 ### config file
 
-Edit the file `/boot/config.txt` and to the end the following
+Edit the file `/boot/config.txt` and add the following to the end
 
 ```bash
 sudo vim /boot/config.txt
@@ -279,24 +290,24 @@ sudo systemctl disable bluetooth.service
 ### remove bluez files
 
 ```bash
-apt purge bluez
+sudo apt purge bluez
 ```
 
 Reboot
 
 ----
 
-## Install a second wifi devive
+## Install a second wifi device
 
-Just physically connect the additional external USB 
+Just physically connect the additional external USB device.
 
 ### additional drivers if required
 
 > [!IMPORTANT]
 > This is not the same for all the devices.
-> You migh need to research the correct drivers for your specific device.
+> You might need to research the correct drivers for your specific device.
 
-I followed these instructions - <https://github.com/aircrack-ng/rtl8812au>>
+I followed these instructions - <https://github.com/aircrack-ng/rtl8812au>
 
 ```bash
 sudo apt-get install raspberrypi-kernel-headers
@@ -315,19 +326,21 @@ cd rtl*
 (....)
 ```
 
-remaining instructions here  - <https://github.com/aircrack-ng/rtl8812au>>
+remaining instructions here  - <https://github.com/aircrack-ng/rtl8812au>
 
 ---
 
-## Setup one of the wireless devices as access Wireless Access Point
+## Setup one of the wireless devices as a Wireless Access Point
 
-In this project I used the Raspberri Pi 4 onboard wireless as Access Point, device wlan0
+In this project I used the Raspberry Pi 4 onboard wireless as Access Point, device wlan0
 
 * `wlan1` and `eth0` will connect to the internet, `eth0` gets priority
 
 * `wlan0` will be the access point
 
-for this, I used (and adopted to my setup) this guide <https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md>
+The `192.168.3.0/24` network below is an example. Use any private range that does not overlap with your existing network, and keep it the same in every file.
+
+for this, I used (and adapted to my setup) this guide <https://www.raspberrypi.org/documentation/configuration/wireless/access-point-routed.md>
 
 ```bash
 sudo apt install hostapd
@@ -350,7 +363,7 @@ Define the wireless interface IP configuration
 sudo vim /etc/dhcpcd.conf
 
 interface wlan0
-    static ip_address=192.168.4.1/24
+    static ip_address=192.168.3.1/24
     nohook wpa_supplicant
 ```
 
@@ -392,9 +405,9 @@ wpa_supplicant@wlan1.service        loaded active running   WPA supplicant daemo
 system-wpa_supplicant.slice         loaded active active    system-wpa_supplicant.slice
 ```
 
-### Persistent wifi wireless device 
+### Persistent wifi wireless device
 
-Raspberry Pi, randomly the onboard wireles device wlan0 becomed wlan1, below was a solution to keep the Raspberry Pi wlan0 and wlan1 persistent across reboots.
+On the Raspberry Pi, the onboard wireless device wlan0 randomly became wlan1. Below was a solution to keep the Raspberry Pi wlan0 and wlan1 persistent across reboots.
 
 > source and thank you to <https://www.raspberrypi.org/forums/viewtopic.php?f=36&t=198946>
 
@@ -437,9 +450,9 @@ sudo vim /etc/sysctl.d/routed-ap.conf
 net.ipv4.ip_forward=1
 ```
 
-"Mask" your Access point clients leaving your network.
+"Mask" your access point clients leaving your network.
 
-Meaninig, mask the `eth0` or `wlan0` or whatever interface your Raspberry PI is connect to the internet side.
+Meaning, mask the `eth0` or `wlan1`, or whatever interface connects your Raspberry Pi to the internet side.
 
 ```bash
 sudo iptables -t nat -A POSTROUTING -o wlan1 -j MASQUERADE
@@ -465,7 +478,7 @@ sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig
 sudo vim /etc/dnsmasq.conf
 
 
-interface=wlan1
+interface=wlan0
 # Listening interface
 
 dhcp-range=192.168.3.101,192.168.3.199,255.255.255.0,12h
@@ -500,7 +513,7 @@ Add the information below to the configuration file.
 ```bash
 country_code=GB
 
-interface=wlan1
+interface=wlan0
 ssid=MYWIFI_AP_NAME
 
 ## for 2.4Ghz
@@ -541,9 +554,9 @@ g = IEEE 802.11g (2.4 GHz)
 
 Note that when changing the hw_mode, you may need to also change the channel - see Wikipedia for a list of allowed combinations.
 
-### Setup up hostapd.conf for a specific interface
+### Set up hostapd.conf for a specific interface
 
-To avoid conflits with wlan0 and wlan1, I want the `hostapd` service to run only on the wlan0
+To avoid conflicts between wlan0 and wlan1, I want the `hostapd` service to run only on the wlan0
 
 ```bash
 cd /etc/hostapd/
@@ -581,7 +594,7 @@ sudo systemctl reboot
 
 Once your Raspberry Pi has restarted, search for wireless networks with your wireless client.
 
-The network SSID you specified in file `/etc/hostapd/hostapd.conf` should now be present, and it should be accessible with the specified password.
+The network SSID you specified in the file `/etc/hostapd/wlan0.conf` (renamed from `hostapd.conf` above) should now be present, and it should be accessible with the specified password.
 
 ----
 
@@ -590,11 +603,11 @@ The network SSID you specified in file `/etc/hostapd/hostapd.conf` should now be
 <https://raspberrypi.stackexchange.com/questions/37920/how-do-i-set-up-networking-wifi-static-ip-address-on-raspbian-raspberry-pi-os/37921#use-different-wpa_supplicant-files>
 
 
-wlan0 <--- Is the onboard wireless device to be as Wireless Access Point
+wlan0 <--- Is the onboard wireless device used as the Wireless Access Point
 
 wlan1 <--- Is the additional USB wireless device that connects to the local wireless for internet access
 
-eth0 <-- if connected to local network, will also provide internet for the wireless users connects to the wireless access point on wlan1
+eth0 <-- if connected to local network, will also provide internet for the wireless users connected to the wireless access point on wlan0
 
 
 ```bash
@@ -617,7 +630,7 @@ next to do
 
 - Block Ads - will be a follow up from this post <https://antonio.cloud/linux/security/block-advertising-using-hosts-file/>
 
-- OpenVPN - managed to make it work, just do document it.
+- OpenVPN - managed to make it work, just need to document it.
 
 ---
 

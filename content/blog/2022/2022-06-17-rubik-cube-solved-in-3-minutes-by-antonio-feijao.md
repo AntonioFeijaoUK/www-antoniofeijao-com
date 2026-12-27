@@ -21,7 +21,7 @@ aliases:
 
 I learned these steps initially from this video <https://youtu.be/7Ron6MN45LY> - `Learn How to Solve a Rubik's Cube in 10 Minutes (Beginner Tutorial)`
 
-## You too can learn how to solve the rubik cube
+## You too can learn how to solve the Rubik's cube
 
 (Detailed videos for each step coming soon...)
 
@@ -35,25 +35,25 @@ I learned these steps initially from this video <https://youtu.be/7Ron6MN45LY> -
 
 ## 02-turn-whites-middles-to-white-center
 
-![Rubik's cube step: turn whites middles to white center](/assets/images/rubik-cube/02-turn-whites-middles-to-white-center.webp)
+![Rubik's cube step: turn the white middles to the white centre](/assets/images/rubik-cube/02-turn-whites-middles-to-white-center.webp)
 
 ---
 
 ## 03-yellow-up-fix-white-corners
 
-![Rubik's cube step: yellow up fix white corners](/assets/images/rubik-cube/03-yellow-up-fix-white-corners.webp)
+![Rubik's cube step: yellow up, fix the white corners](/assets/images/rubik-cube/03-yellow-up-fix-white-corners.webp)
 
 ---
 
 ## 04-yellow-up-fix-the-middle-colors
 
-![Rubik's cube step: yellow up fix the middle colors](/assets/images/rubik-cube/04-yellow-up-fix-the-middle-colors.webp)
+![Rubik's cube step: yellow up, fix the middle colours](/assets/images/rubik-cube/04-yellow-up-fix-the-middle-colors.webp)
 
 ---
 
 ## 05-do-yellow-cross
 
-![Rubik's cube step: do yellow cross](/assets/images/rubik-cube/05-do-yellow-cross.webp)
+![Rubik's cube step: do the yellow cross](/assets/images/rubik-cube/05-do-yellow-cross.webp)
 
 ---
 
@@ -77,7 +77,7 @@ I learned these steps initially from this video <https://youtu.be/7Ron6MN45LY> -
 
 ## 09-you-have-solved-the-rubik-cube
 
-![Rubik's cube step: you have solved the rubik cube](/assets/images/rubik-cube/09-you-have-solved-the-rubik-cube.webp)
+![Rubik's cube step: you have solved the Rubik's cube](/assets/images/rubik-cube/09-you-have-solved-the-rubik-cube.webp)
 
 ---
 

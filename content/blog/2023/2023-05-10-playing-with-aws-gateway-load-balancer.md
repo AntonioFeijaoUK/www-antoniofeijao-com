@@ -2,6 +2,7 @@
 title: "AWS Gateway Load Balancer Hands-On Notes"
 description: "Hands-on AWS Gateway Load Balancer workshop notes with networking and firewall-focused experimentation steps."
 date: 2023-05-10
+lastmod: 2026-12-25
 topics: [aws]
 tags: ["aws", "networking", "gatewayloadbalancer", "aws-cli", "gwlb", "gateway", "bash", "script", "loadbalancer"]
 aliases:
@@ -9,13 +10,13 @@ aliases:
   - "/aws/networking/gatewayloadbalancer/aws-advanced-networking-playing-with-aws-gateway-load-balancer/"
 ---
 
-AWS advanced networking, playing with AWS Gateway Load balancer (GWLB).
+AWS advanced networking, playing with AWS Gateway Load Balancer (GWLB).
 
 tag: `workshop-gwlb`
 
 ## possible-source
 
-* https://catalog.workshops.aws/networking/en-US/gwlb
+* <https://catalog.workshops.aws/networking/en-US/gwlb>
 
 ## documents-info-blog-posts
 
@@ -25,16 +26,20 @@ tag: `workshop-gwlb`
 
 ## poc-with-aws-gateway-load-balancer-gwlb
 
-proof of concept with AWS Gateway Load Balancer GWLB
+Proof of concept with AWS Gateway Load Balancer GWLB
+
+The commands use IMDSv2 (a session token) to read the instance metadata, as some instances do not accept IMDSv1 requests.
 
 ```bash
 cd /tmp
 
-curl --silent http://169.254.169.254/latest/dynamic/instance-identity/document > /home/ec2-user/iid;
+export imds_token=$(curl --silent -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 300");
 
-export instance_interface=$(curl --silent http://169.254.169.254/latest/meta-data/network/interfaces/macs/);
+curl --silent -H "X-aws-ec2-metadata-token: $imds_token" http://169.254.169.254/latest/dynamic/instance-identity/document > /home/ec2-user/iid;
 
-export instance_vpcid=$(curl --silent http://169.254.169.254/latest/meta-data/network/interfaces/macs/$instance_interface/vpc-id);
+export instance_interface=$(curl --silent -H "X-aws-ec2-metadata-token: $imds_token" http://169.254.169.254/latest/meta-data/network/interfaces/macs/);
+
+export instance_vpcid=$(curl --silent -H "X-aws-ec2-metadata-token: $imds_token" http://169.254.169.254/latest/meta-data/network/interfaces/macs/$instance_interface/vpc-id);
 
 export instance_az=$(cat /home/ec2-user/iid |grep 'availability' | awk -F': ' '{print $2}' | awk -F',' '{print $1}');
 
@@ -87,7 +92,7 @@ iptables -F;
 iptables -X;
 ```
 
-* Configure nat table to hairpin traffic back to GWLB
+* Configure the nat table to hairpin traffic back to GWLB
 
 ```bash
 iptables -t nat -A PREROUTING -p udp -s $gwlb_ip -d $instance_ip -i eth0 -j DNAT --to-destination $gwlb_ip:6081;
@@ -95,11 +100,13 @@ iptables -t nat -A POSTROUTING -p udp --dport 6081 -s $gwlb_ip -d $gwlb_ip -o et
 ```
 
 * Save iptables
+
 ```bash
 service iptables save;
    
 iptables -L -n
 ```
+
 ---
 
 ## antonio-feijao-uk

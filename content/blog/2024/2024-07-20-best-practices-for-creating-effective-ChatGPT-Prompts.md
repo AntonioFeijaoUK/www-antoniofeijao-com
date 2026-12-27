@@ -13,7 +13,7 @@ What are the "best practices for creating effective [ChatGPT](https://openai.com
 
 Well, why don't you just ask [ChatGPT](https://openai.com/index/chatgpt/)?
 
-!["image-of-2-teenagers-amazed-and-pointing-at-the-computer-while-learning-about-chatgpt-promp"](/assets/images/image-of-2-teenagers-amazed-and-pointing-at-the-computer-while-learning-about-chatgpt-promp.webp)
+![Two teenagers, amazed, pointing at a computer while learning about ChatGPT prompts](/assets/images/image-of-2-teenagers-amazed-and-pointing-at-the-computer-while-learning-about-chatgpt-promp.webp)
 
 ----
 
@@ -67,7 +67,7 @@ Below, content by [ChatGPT-4o](https://openai.com/index/chatgpt/) and tweaked by
 **Example:**
 
 - Less effective: "Tell me about artificial intelligence."
-- More effective: "Can you explain the differences between supervised and unsupervised learning in artificial intelligence?"
+- More effective: "Can you explain the differences between supervised and unsupervised learning in artificial intelligence? Use a table, with one row per difference, for example: Training data | Labelled | Unlabelled."
 
 ## 6. Be Polite and Professional
 
@@ -87,7 +87,7 @@ Below, content by [ChatGPT-4o](https://openai.com/index/chatgpt/) and tweaked by
 **Example:**
 
 - Initial: "What is photosynthesis?"
-- Refined: "Can you describe the process of photosynthesis in plants, specifically how sunlight is converted into energy?"
+- Refined: "Can you describe the process of photosynthesis in plants, specifically how light energy is converted into chemical energy?"
 
 ## 8. Limit the Scope
 
