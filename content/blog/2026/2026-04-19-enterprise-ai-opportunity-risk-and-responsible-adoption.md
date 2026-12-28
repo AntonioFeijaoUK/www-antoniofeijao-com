@@ -2,7 +2,7 @@
 title: "AI and LLMs 101: From Fundamentals to Responsible Enterprise Adoption"
 description: "A practical AI, GenAI, and LLMs 101 guide for professionals, covering fundamentals, tokens, context windows, agents, enterprise risk, governance, security, and responsible adoption."
 date: 2026-04-19
-lastmod: 2026-12-26
+lastmod: 2026-12-28
 topics: [ai]
 tags: ["ai", "enterprise", "security", "governance", "ai 101", "genai", "generative ai", "enterprise ai", "artificial intelligence", "large language models", "llm", "ai fundamentals", "ai governance", "responsible ai", "ai risk", "ai security", "ai agents", "vibe coding", "spec coding", "transformers", "looped transformers", "copilots", "ai tokens", "context windows", "rag", "prompt injection", "mcp", "developer productivity"]
 image: "/assets/images/blog/enterprise-ai-opportunity-risk-responsible-adoption-executive-hero-v2-social.jpg"
@@ -441,7 +441,7 @@ Coding agents deserve special attention because they operate close to source cod
 - Claude Code
 - AWS Kiro
 - GitHub Copilot
-- Cursor
+- Grok Build (formerly Cursor)
 - Devin Desktop (formerly Windsurf)
 - JetBrains Junie
 - Tabnine
@@ -2112,29 +2112,35 @@ AI changes quickly, so mix slower foundations with current commentary, primary-s
 
 ### Structured courses and learning paths
 
-- **Harvard Business School Online — Data Science and AI for Decision Making** (paid)
-  - Useful for connecting AI concepts to decision-making and organisational use.
-  - <https://pll.harvard.edu/course/data-science-and-ai-decision-making>
+Take these in order:
 
 - **Harvard CS50x — Introduction to Computer Science**
   - Useful for building computing fundamentals.
   - <https://cs50.harvard.edu/x/>
 
+- **Harvard CS50’s Introduction to Programming with Python**
+  - Useful for building Python confidence before deeper AI work.
+  - <https://cs50.harvard.edu/python/>
+
 - **Harvard CS50’s Introduction to AI with Python**
   - Useful for learning classic AI concepts and practical Python examples.
   - <https://cs50.harvard.edu/ai/>
 
-- **Harvard CS50’s Introduction to Programming with Python**
-  - Useful for building Python confidence before deeper AI work.
-  - <https://cs50.harvard.edu/python/>
+- **Andrew Ng — Machine Learning Specialization (Coursera)**
+  - Useful for structured machine learning foundations. From Stanford Online and DeepLearning.AI.
+  - <https://www.coursera.org/specializations/machine-learning-introduction>
 
 - **MIT Introduction to Deep Learning**
   - Useful for understanding neural networks and deep learning foundations.
   - <https://introtodeeplearning.com/>
 
-- **Andrew Ng — Machine Learning Specialization (Coursera)**
-  - Useful for structured machine learning foundations. From Stanford Online and DeepLearning.AI.
-  - <https://www.coursera.org/specializations/machine-learning-introduction>
+For managers and decision-makers:
+
+- **Harvard Business School Online — Data Science and AI for Decision Making** (paid)
+  - Useful for connecting AI concepts to decision-making and organisational use.
+  - <https://pll.harvard.edu/course/data-science-and-ai-decision-making>
+
+Subscription libraries, useful at any stage:
 
 - **Pluralsight — AI Foundations and AI courses** (subscription)
   - Useful for structured professional learning paths, short courses, hands-on labs, and team upskilling.
