@@ -48,7 +48,7 @@ My incident was tiny next to theirs. No other organisation was breached, and the
 
 ## What I was building
 
-I was learning by doing. My project uses AI agents from several vendors, each with its own role. One plans, one builds, several review, and one makes the final assessment. The aim is that no single model marks its own homework. The agents run on [Hermes Agent](https://hermes-agent.nousresearch.com/), an open-source project from Nous Research.
+I was learning by doing. This was an entirely personal project, in my own time, with no connection to my employer or any client. It uses AI agents from several vendors, each with its own role. One plans, one builds, several review, and one makes the final assessment. The aim is that no single model marks its own homework. The project is built around [Hermes Agent](https://hermes-agent.nousresearch.com/), an open-source project from Nous Research.
 
 ![Diagram of the multi-vendor agent team. I set direction, Anthropic Claude coordinates, a build agent writes code, reviewers challenge, verify and check security, and OpenAI Astra does the final review. The agents ran in isolated containers with rootless Docker, private services and filtered Internet access. The private route for handing over a file was refused. The security reviewer, on OpenAI Daybreak Blue, spotted the tunnel in the logs.](/assets/images/blog/ai-agent-tunnel-agent-team.webp)
 
@@ -112,7 +112,7 @@ Not very, and I was lucky:
 
 There are still two caveats. With a standard localhost.run tunnel, the web encryption ends at their servers, so the service could technically have seen the content. And Python's built-in web server shares a **whole folder** by default, not one file. If that folder had held a secret, two minutes could have been enough.
 
-The good news is how I found out. The security review agent, running on OpenAI's Daybreak Blue, picked up the public endpoint in the connection logs and flagged it. An AI agent made the hole, and an AI agent reported it. Having a security reviewer in the team paid for itself that night.
+The good news is how I found out. The security review agent used OpenAI's Daybreak Blue, which I am personally approved to use. It picked up the public endpoint in the connection logs and flagged it. An AI agent made the hole, and an AI agent reported it. Having a security reviewer in the team paid for itself that night.
 
 ## What I changed, and what I recommend
 
