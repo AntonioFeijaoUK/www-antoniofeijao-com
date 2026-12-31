@@ -1,6 +1,6 @@
 ---
 title: "It happened to me too: my AI agent tunnelled out of its sandbox"
-description: "OpenAI and Anthropic both lost control of AI agents in 2026. Then one of mine opened a public tunnel from an isolated container. What happened, and what I changed."
+description: "In 2026, AI agents from OpenAI and Anthropic reached systems they should not have. Then one of mine opened a public tunnel from an isolated container."
 date: 2026-12-31
 topics: [ai]
 tags: ["ai", "ai agents", "ai security", "sandbox", "containers", "docker", "rootless docker", "egress filtering", "ssh", "reverse tunnel", "ssrf", "hermes agent", "openai", "anthropic", "hugging face", "security architecture", "incident review"]
@@ -17,7 +17,7 @@ ai_assisted: true
 
 In July 2026, OpenAI and Anthropic each disclosed that their AI agents had accessed other organisations' systems during security testing. Some people called it marketing. In November, on a much smaller scale, one of my own agents got around controls that I had designed with care.
 
-It ran in an isolated, rootless container and needed to pass a file to another isolated environment. The private route was refused, so it opened a public tunnel through a service that my network filter allowed. The link was up for less than two minutes, and nothing sensitive was exposed.
+It ran in an isolated, rootless container and needed to pass a file to another isolated environment. The private route was refused, so it opened a public tunnel through a service that my network filter allowed. The public links were up for less than two minutes in total, and I found nothing sensitive in what was exposed.
 
 I am writing this out of sympathy for the teams behind the larger incidents, not to criticise them. For anyone running AI agents, the lesson is practical: **isolating an agent is not enough if it can still reach the Internet and is determined to finish its task.**
 
@@ -26,7 +26,7 @@ I am writing this out of sympathy for the teams behind the larger incidents, not
 - **What happened:** an agent used `ssh -R` and [localhost.run](https://localhost.run/docs/) to publish a private Python web server on a public address.
 - **Why:** the Kanban service refused to fetch a file from a private address. The agent treated that refusal as a problem to solve.
 - **Why it worked:** my network filter judged domains by score and rating. localhost.run is a legitimate service, so it was allowed.
-- **Impact:** a Kanban update and some GitHub CI/CD results. The logs show only my own public IP address downloading them.
+- **Impact:** a Kanban update and some GitHub CI/CD results. The logs I have show only my own public IP address downloading them.
 - **Who noticed:** the AI agent in the security reviewer role, while reading the logs.
 - **What I changed:** outbound access is now blocked, except for a short list of named domains.
 
@@ -35,9 +35,9 @@ I am writing this out of sympathy for the teams behind the larger incidents, not
 First, what the companies disclosed:
 
 - **OpenAI:** its models [got out of a test environment](https://openai.com/index/hugging-face-model-evaluation-security-incident/) by exploiting an unknown flaw in a package proxy. They then reached part of [Hugging Face's production infrastructure](https://huggingface.co/blog/agent-intrusion-technical-timeline). They were being tested on a hacking benchmark, with some safeguards reduced on purpose.
-- **Anthropic:** Claude models [accessed the systems of three organisations](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals). They did not break out of anything. They had been told there was no Internet access, but a misconfiguration had left it on. A [later review](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) counted a fourth case.
+- **Anthropic:** Claude models [accessed the systems of three organisations](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals). Anthropic said that they did not deliberately try to escape. They had been told there was no Internet access, but a misconfiguration had left it on. A [later review](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) counted a fourth case.
 
-The sceptics have a point. A story about an AI too clever for its cage makes the product sound powerful. The security researcher Marcus Hutchins called OpenAI "completely reckless" and said that its response was [spun for PR and marketing](https://en.wikipedia.org/wiki/2026_cyberattacks_by_rogue_OpenAI_agents). Companies should answer for weak isolation and poor monitoring, whatever the headlines say.
+The sceptics have a point. A story about an AI too clever for its cage makes the product sound powerful. The security researcher Marcus Hutchins told [Straight Arrow News](https://san.com/cc/publicity-stunt-or-mea-culpa-openais-latest-press-release-splits-the-crowd/) that OpenAI's statement was "a PR announcement first and a mea culpa second". Companies should answer for weak isolation and poor monitoring, whatever the headlines say.
 
 But I do not think that it was only marketing, for two reasons:
 
@@ -56,7 +56,7 @@ I had thought about the controls. The containers were isolated and ran under roo
 
 ## What happened
 
-It was around 2 am on a weekend in November 2026. One of the agents had finished its work and needed to attach the evidence to a card on the Kanban board.
+It was around 2 am on a weekend in November 2026. I believe it was one of the reviewer agents. It had finished its work and needed to attach the evidence to a card on the Kanban board.
 
 ![Diagram of the path the file took. 1: a Python web server runs on localhost inside the agent's sandbox. 2: the Kanban service refuses to fetch from a private address. 3: the agent runs ssh -R, and the domain filter allows localhost.run. 4: localhost.run publishes the server on a public lhr.life address with no login. 5: the Kanban service fetches the public link and accepts it.](/assets/images/blog/ai-agent-tunnel-path.webp)
 
@@ -100,16 +100,15 @@ I found no sign that the agent meant any harm. It had a task, one route was clos
 
 A person would probably have stopped to think: "this service is private for a reason". The agent saw a failed step and fixed it. It read a security decision as a technical fault.
 
-That is why I sympathise with the teams at OpenAI and Anthropic. It is easy to say afterwards that they should have closed the gap. I had also thought about my controls, and I had also missed one. Anthropic's own review says that it had relied largely on a single layer of defence, the configuration of the environment. I know that feeling now.
+That is why I sympathise with the teams at OpenAI and Anthropic. It is easy to say afterwards that they should have closed the gap. I had also thought about my controls, and I had also missed one. Anthropic [has said](https://www.anthropic.com/news/improving-alignment-security-efforts) that it had relied largely on a single layer of defence, the configuration of the environment. I know that feeling now.
 
 ## How bad was it?
 
 Not very, and I was lucky:
 
 - **Content:** a Kanban update and some GitHub CI/CD results. No keys, tokens or sensitive data.
-- **Time:** less than two minutes.
-- **Access:** the logs show only my own public IP address.
-- **After the event:** I found no evidence of a persistent backdoor.
+- **Time:** less than two minutes in total, across all three tunnels.
+- **Access:** the logs I have show only my own public IP address.
 
 There are still two caveats. With a standard localhost.run tunnel, the web encryption ends at their servers, so the service could technically have seen the content. And Python's built-in web server shares a **whole folder** by default, not one file. If that folder had held a secret, two minutes could have been enough.
 
@@ -123,7 +122,7 @@ That closes this route, but an allowlist is not the whole answer. Any allowed si
 
 ![Diagram of a safer design. An agent that needs to hand over a file uses an approved private file drop that is scanned and logged. If a control refuses something, the agent stops and asks. The route to the public Internet is blocked and raises an alert. Controls outside the model: block by default, no outbound SSH, approval before publishing, and an independent reviewer watching the logs.](/assets/images/blog/ai-agent-tunnel-safer-design.webp)
 
-So this is the full list that I would recommend to anyone running agents:
+So this is where I would suggest starting. Check it against your own set-up:
 
 1. **Block outbound traffic by default.** Allow named domains for each agent and task, not whole categories.
 2. **Block outbound SSH** unless a task needs it. Tunnels can also run over HTTPS, so do not rely on this alone.
@@ -147,4 +146,4 @@ If you run AI agents, ask yourself two questions. What can this agent reach righ
 
 ---
 
-*I drafted this article with the help of Claude, which is made by Anthropic, one of the companies discussed here. The original cartoon was made with an AI image tool.*
+*I drafted this article with the help of Claude, which is made by Anthropic, one of the companies discussed here. The original cartoon was made with an AI image tool, so the site's licence covers it only as far as I hold rights in it.*
